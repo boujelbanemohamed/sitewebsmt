@@ -2,6 +2,12 @@ name: SMT — Modèle de contenu
 description: Types de contenu, taxonomies, champs et règles d'URL du site Monétique
   Tunisie.
 type: Content type
+recipes:
+- basic_html_format_editor
+- full_html_format_editor
+- page_content_type
+- article_content_type
+- article_tags
 install:
 - node
 - taxonomy
