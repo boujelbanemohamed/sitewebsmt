@@ -5,7 +5,7 @@ name: Solution
 type: solution
 description: Une solution ou un service de Monétique Tunisie (carte bancaire, switch,
   certification…).
-help: ''
+help: null
 new_revision: true
 preview_mode: 1
 display_submitted: false
