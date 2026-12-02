@@ -59,17 +59,20 @@ get posts                 'posts?per_page=100&_embed=wp:featuredmedia'
 
 # 3. Fichiers référencés (images, logos, PDF…).
 echo "→ Téléchargement des fichiers de wp-content/uploads"
-cat "$OUT"/*.json | sed 's#\\/#/#g' \
+# Dés-échappement JSON (\/ et \") avant extraction des URLs.
+cat "$OUT"/*.json | sed 's#\\/#/#g; s#\\"#"#g' \
   | grep -oE "https?://(www\.)?$HOST/wp-content/uploads/[^\"'<> )]+" \
   | sed 's/[?#].*//' | sort -u > "$WORK/files.txt"
 total=$(wc -l < "$WORK/files.txt" | tr -d ' ')
+# Pour les fichiers : pas de réessai sur 404 (fichier réellement absent).
+FILE_CURL="curl -fsS --retry 3 --retry-delay 3 --cacert $BUNDLE"
 ok=0; ko=0
 while IFS= read -r url; do
   rel=${url#*wp-content/uploads/}
   dest="$OUT/uploads/$rel"
   if [ -s "$dest" ]; then ok=$((ok+1)); continue; fi
   mkdir -p "$(dirname "$dest")"
-  if $CURL "$url" -o "$dest"; then ok=$((ok+1)); else ko=$((ko+1)); echo "  échec : $url"; rm -f "$dest"; fi
+  if $FILE_CURL "$url" -o "$dest" 2>/dev/null; then ok=$((ok+1)); else ko=$((ko+1)); echo "  échec : $url"; rm -f "$dest"; fi
   sleep 0.3
 done < "$WORK/files.txt"
 echo "  $ok / $total fichiers récupérés ($ko échecs)"
