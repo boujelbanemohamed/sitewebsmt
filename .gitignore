@@ -45,3 +45,5 @@
 .idea/
 .vscode/
 node_modules/
+/.editorconfig
+/.gitattributes
