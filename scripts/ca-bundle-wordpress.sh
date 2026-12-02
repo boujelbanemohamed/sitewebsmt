@@ -5,6 +5,10 @@
 # et crée un bundle = autorités système + intermédiaires manquants.
 #
 # Usage : ddev exec bash scripts/ca-bundle-wordpress.sh
+#
+# Si le conteneur ne peut pas joindre crt.sectigo.com, télécharger le
+# certificat depuis le Mac dans private/intermediaire.crt (voir README) :
+# le script l'utilisera à la place du téléchargement.
 set -euo pipefail
 
 HOST=monetiquetunisie.com
@@ -22,7 +26,12 @@ current="$WORK/cert0.pem"
 for level in 1 2 3; do
   url=$(openssl x509 -in "$current" -noout -text | grep -oP 'CA Issuers - URI:\K\S+' || true)
   [ -z "$url" ] && break
-  curl -fsS "$url" -o "$WORK/raw$level"
+  local_file=/var/www/html/private/intermediaire$([ "$level" -gt 1 ] && echo "$level").crt
+  if [ -f "$local_file" ]; then
+    cp "$local_file" "$WORK/raw$level"
+  else
+    curl -fsS --retry 3 --retry-delay 2 "$url" -o "$WORK/raw$level"
+  fi
   openssl x509 -inform DER -in "$WORK/raw$level" -out "$WORK/cert$level.pem" 2>/dev/null \
     || openssl x509 -in "$WORK/raw$level" -out "$WORK/cert$level.pem"
   echo "Ajouté : $(openssl x509 -in "$WORK/cert$level.pem" -noout -subject)"
