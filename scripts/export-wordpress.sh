@@ -31,13 +31,23 @@ for i in 1 2 3; do
   cat "$WORK/c$i.pem" >> "$BUNDLE"
   current="$WORK/c$i.pem"
 done
-CURL="curl -fsS --retry 3 --retry-delay 2 --cacert $BUNDLE"
+# Le serveur coupe parfois la connexion (pare-feu Wordfence) : réessais sur
+# toutes les erreurs et courte pause entre les requêtes.
+CURL="curl -fsS --retry 6 --retry-all-errors --retry-delay 4 --cacert $BUNDLE"
 
 # 2. Données (JSON).
 echo "→ Export des données"
 get() {
-  $CURL "https://$HOST/wp-json/wp/v2/$2" -o "$OUT/$1.json"
+  # Déjà exporté et complet (tableau JSON fermé) : on ne refait pas.
+  if [ -s "$OUT/$1.json" ] && [ "$(tail -c 1 "$OUT/$1.json")" = "]" ]; then
+    echo "  $1.json déjà présent"
+    return
+  fi
+  rm -f "$OUT/$1.json"
+  $CURL "https://$HOST/wp-json/wp/v2/$2" -o "$OUT/$1.json.part"
+  mv "$OUT/$1.json.part" "$OUT/$1.json"
   echo "  $1.json ($(wc -c < "$OUT/$1.json" | tr -d ' ') octets)"
+  sleep 2
 }
 get categories            'categories?per_page=100'
 get categorie-solution    'categorie-solution?per_page=100'
@@ -60,6 +70,7 @@ while IFS= read -r url; do
   if [ -s "$dest" ]; then ok=$((ok+1)); continue; fi
   mkdir -p "$(dirname "$dest")"
   if $CURL "$url" -o "$dest"; then ok=$((ok+1)); else ko=$((ko+1)); echo "  échec : $url"; rm -f "$dest"; fi
+  sleep 0.3
 done < "$WORK/files.txt"
 echo "  $ok / $total fichiers récupérés ($ko échecs)"
 echo "OK : export terminé dans $OUT"
