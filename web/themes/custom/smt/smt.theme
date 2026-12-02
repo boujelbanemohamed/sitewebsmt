@@ -7,11 +7,252 @@
 
 declare(strict_types=1);
 
+use Drupal\Core\Cache\CacheableMetadata;
+use Drupal\Core\Entity\FieldableEntityInterface;
+use Drupal\node\NodeInterface;
+use Drupal\paragraphs\ParagraphInterface;
+
 /**
  * Implements hook_preprocess_html().
  */
 function smt_preprocess_html(array &$variables): void {
   // Sens d'écriture pour la version arabe (/ar) — prévu pour le site trilingue.
   $language = \Drupal::languageManager()->getCurrentLanguage();
-  $variables['attributes']['dir'] = $language->getDirection();
+  $variables['html_attributes']->setAttribute('dir', $language->getDirection());
+}
+
+/**
+ * Implements hook_preprocess_paragraph().
+ *
+ * Prépare des variables simples (« smt ») pour les gabarits des sections :
+ * boutons, image, icône, vidéo, fond, etc.
+ */
+function smt_preprocess_paragraph(array &$variables): void {
+  /** @var \Drupal\paragraphs\ParagraphInterface $paragraph */
+  $paragraph = $variables['paragraph'];
+  $smt = [
+    'surtitre' => _smt_value($paragraph, 'field_surtitre'),
+    'titre' => _smt_value($paragraph, 'field_titre'),
+    'valeur' => _smt_value($paragraph, 'field_valeur'),
+    'fond' => _smt_value($paragraph, 'field_fond') ?: 'blanc',
+    'position' => _smt_value($paragraph, 'field_position_media') ?: 'droite',
+    'buttons' => _smt_links($paragraph, 'field_liens'),
+    'image' => _smt_image($paragraph, 'field_image'),
+    'icone' => _smt_image($paragraph, 'field_icone'),
+    'mots' => [],
+    'video' => NULL,
+  ];
+
+  if ($paragraph->hasField('field_mots_animes')) {
+    foreach ($paragraph->get('field_mots_animes') as $item) {
+      $smt['mots'][] = $item->value;
+    }
+  }
+
+  if ($paragraph->hasField('field_video') && !$paragraph->get('field_video')->isEmpty()) {
+    $url = $paragraph->get('field_video')->first()->getUrl()->toString();
+    if (preg_match('~(?:youtu\.be/|youtube\.com/(?:watch\?v=|embed/|shorts/))([\w-]{11})~', $url, $m)) {
+      $smt['video'] = ['type' => 'youtube', 'src' => 'https://www.youtube-nocookie.com/embed/' . $m[1]];
+    }
+    else {
+      $smt['video'] = ['type' => 'file', 'src' => $url];
+    }
+  }
+
+  // Éléments imbriqués (chiffres, cartes, questions, diapositives, points forts).
+  $smt['elements'] = [];
+  if ($paragraph->hasField('field_elements')) {
+    foreach ($paragraph->get('field_elements')->referencedEntities() as $element) {
+      if (!$element->isPublished()) {
+        continue;
+      }
+      $texte = NULL;
+      if ($element->hasField('field_texte') && !$element->get('field_texte')->isEmpty()) {
+        $texte = [
+          '#type' => 'processed_text',
+          '#text' => $element->get('field_texte')->value,
+          '#format' => $element->get('field_texte')->format,
+        ];
+      }
+      $smt['elements'][] = [
+        'id' => $element->id(),
+        'titre' => _smt_value($element, 'field_titre'),
+        'valeur' => _smt_value($element, 'field_valeur'),
+        'texte' => $texte,
+        'icone' => _smt_image($element, 'field_icone'),
+        'image' => _smt_image($element, 'field_image'),
+        'buttons' => _smt_links($element, 'field_liens'),
+      ];
+    }
+  }
+
+  $cache = CacheableMetadata::createFromRenderArray($variables);
+
+  switch ($paragraph->bundle()) {
+    case 'solutions_carousel':
+      $smt['items'] = _smt_solutions();
+      $cache->addCacheTags(['node_list:solution']);
+      break;
+
+    case 'news_tabs':
+      $limit = (int) (_smt_value($paragraph, 'field_nombre') ?: 3);
+      $smt['tabs'] = _smt_news_tabs($paragraph, $limit);
+      $cache->addCacheTags(['node_list:article', 'taxonomy_term_list:categorie_article']);
+      break;
+
+    case 'partners_carousel':
+      $tids = array_column($paragraph->get('field_categories_partenaire')->getValue(), 'target_id');
+      $smt['items'] = _smt_partners($tids);
+      $cache->addCacheTags(['node_list:partenaire']);
+      break;
+  }
+
+  $cache->applyTo($variables);
+  $variables['smt'] = $smt;
+}
+
+/**
+ * Valeur brute du premier élément d'un champ, ou NULL.
+ */
+function _smt_value(FieldableEntityInterface $entity, string $field): ?string {
+  if (!$entity->hasField($field) || $entity->get($field)->isEmpty()) {
+    return NULL;
+  }
+  $value = $entity->get($field)->first()->getValue();
+  return isset($value['value']) ? (string) $value['value'] : NULL;
+}
+
+/**
+ * Liste des liens d'un champ Lien : [url, title, external].
+ */
+function _smt_links(FieldableEntityInterface $entity, string $field): array {
+  $links = [];
+  if (!$entity->hasField($field)) {
+    return $links;
+  }
+  foreach ($entity->get($field) as $item) {
+    $url = $item->getUrl();
+    $links[] = [
+      'url' => $url->toString(),
+      'title' => $item->title ?: t('En savoir plus'),
+      'external' => $url->isExternal(),
+    ];
+  }
+  return $links;
+}
+
+/**
+ * URL et texte alternatif d'un champ image, ou NULL.
+ */
+function _smt_image(FieldableEntityInterface $entity, string $field): ?array {
+  if (!$entity->hasField($field) || $entity->get($field)->isEmpty()) {
+    return NULL;
+  }
+  $item = $entity->get($field)->first();
+  $file = $item->entity;
+  if (!$file) {
+    return NULL;
+  }
+  return [
+    'url' => \Drupal::service('file_url_generator')->generateString($file->getFileUri()),
+    'alt' => $item->alt ?? '',
+    'width' => $item->width,
+    'height' => $item->height,
+  ];
+}
+
+/**
+ * Solutions publiées, triées par ordre d'affichage.
+ */
+function _smt_solutions(): array {
+  $storage = \Drupal::entityTypeManager()->getStorage('node');
+  $ids = $storage->getQuery()
+    ->accessCheck(TRUE)
+    ->condition('type', 'solution')
+    ->condition('status', NodeInterface::PUBLISHED)
+    ->sort('field_poids', 'ASC')
+    ->sort('title', 'ASC')
+    ->execute();
+  $items = [];
+  foreach ($storage->loadMultiple($ids) as $node) {
+    $items[] = [
+      'title' => $node->label(),
+      'url' => $node->toUrl()->toString(),
+      'accroche' => _smt_value($node, 'field_accroche'),
+      'icone' => _smt_image($node, 'field_icone'),
+      'image' => _smt_image($node, 'field_image'),
+    ];
+  }
+  return $items;
+}
+
+/**
+ * Onglets d'actualités : un onglet par catégorie choisie (ou un seul onglet).
+ */
+function _smt_news_tabs(ParagraphInterface $paragraph, int $limit): array {
+  $tabs = [];
+  $terms = $paragraph->get('field_categories_article')->referencedEntities();
+  if (!$terms) {
+    return [['label' => t('Actualités'), 'items' => _smt_news(NULL, $limit)]];
+  }
+  foreach ($terms as $term) {
+    $tabs[] = ['label' => $term->label(), 'items' => _smt_news((int) $term->id(), $limit)];
+  }
+  return $tabs;
+}
+
+/**
+ * Dernières actualités publiées, éventuellement filtrées par catégorie.
+ */
+function _smt_news(?int $tid, int $limit): array {
+  $storage = \Drupal::entityTypeManager()->getStorage('node');
+  $query = $storage->getQuery()
+    ->accessCheck(TRUE)
+    ->condition('type', 'article')
+    ->condition('status', NodeInterface::PUBLISHED)
+    ->sort('created', 'DESC')
+    ->range(0, $limit);
+  if ($tid) {
+    $query->condition('field_categorie_article', $tid);
+  }
+  $items = [];
+  $formatter = \Drupal::service('date.formatter');
+  foreach ($storage->loadMultiple($query->execute()) as $node) {
+    $category = $node->get('field_categorie_article')->entity;
+    $items[] = [
+      'title' => $node->label(),
+      'url' => $node->toUrl()->toString(),
+      'date' => $formatter->format($node->getCreatedTime(), 'custom', 'd F Y'),
+      'chapo' => _smt_value($node, 'field_chapo'),
+      'image' => _smt_image($node, 'field_image'),
+      'categorie' => $category ? $category->label() : NULL,
+    ];
+  }
+  return $items;
+}
+
+/**
+ * Partenaires publiés, éventuellement filtrés par catégorie.
+ */
+function _smt_partners(array $tids): array {
+  $storage = \Drupal::entityTypeManager()->getStorage('node');
+  $query = $storage->getQuery()
+    ->accessCheck(TRUE)
+    ->condition('type', 'partenaire')
+    ->condition('status', NodeInterface::PUBLISHED)
+    ->sort('field_poids', 'ASC')
+    ->sort('title', 'ASC');
+  if ($tids) {
+    $query->condition('field_categorie_partenaire', $tids, 'IN');
+  }
+  $items = [];
+  foreach ($storage->loadMultiple($query->execute()) as $node) {
+    $link = _smt_links($node, 'field_lien');
+    $items[] = [
+      'title' => $node->label(),
+      'logo' => _smt_image($node, 'field_logo'),
+      'url' => $link[0]['url'] ?? NULL,
+    ];
+  }
+  return $items;
 }

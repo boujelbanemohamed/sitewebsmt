@@ -1,0 +1,17 @@
+<section class="smt-section smt-bg--{{ smt.fond }} smt-media-text">
+  <div class="smt-container smt-split smt-split--media-{{ smt.position }}">
+    <div class="smt-split__text">
+      {% include '@smt/includes/section-head.html.twig' %}
+      {% include '@smt/includes/buttons.html.twig' with { buttons: smt.buttons, variant: smt.fond == 'sombre' ? 'light' : null } only %}
+    </div>
+    <div class="smt-split__media">
+      {% if smt.video and smt.video.type == 'youtube' %}
+        <div class="smt-video"><iframe src="{{ smt.video.src }}" title="{{ smt.titre }}" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+      {% elseif smt.video %}
+        <video class="smt-video" src="{{ smt.video.src }}" controls preload="metadata"{% if smt.image %} poster="{{ smt.image.url }}"{% endif %}></video>
+      {% elseif smt.image %}
+        <img src="{{ smt.image.url }}" alt="{{ smt.image.alt }}" loading="lazy">
+      {% endif %}
+    </div>
+  </div>
+</section>

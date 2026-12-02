@@ -1,0 +1,13 @@
+<section class="smt-section smt-faq">
+  <div class="smt-container smt-container--narrow">
+    {% include '@smt/includes/section-head.html.twig' %}
+    <div class="smt-accordion">
+      {% for el in smt.elements %}
+        <details class="smt-accordion__item"{% if loop.first %} open{% endif %}>
+          <summary>{{ el.titre }}</summary>
+          <div class="smt-accordion__body">{{ el.texte }}</div>
+        </details>
+      {% endfor %}
+    </div>
+  </div>
+</section>

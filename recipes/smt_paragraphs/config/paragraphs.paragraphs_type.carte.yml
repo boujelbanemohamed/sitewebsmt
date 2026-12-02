@@ -1,0 +1,10 @@
+langcode: fr
+status: true
+dependencies: {}
+id: carte
+label: Élément — Carte
+icon_uuid: null
+icon_default: null
+description: Carte avec icône, titre, texte et lien.
+save_empty: false
+behavior_plugins: {}

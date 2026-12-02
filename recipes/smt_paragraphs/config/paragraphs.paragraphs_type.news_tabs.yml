@@ -1,0 +1,10 @@
+langcode: fr
+status: true
+dependencies: {}
+id: news_tabs
+label: Actualités
+icon_uuid: null
+icon_default: null
+description: Dernières actualités, en onglets par catégorie.
+save_empty: false
+behavior_plugins: {}

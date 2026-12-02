@@ -1,0 +1,125 @@
+name: SMT — Composants de page
+description: Types de paragraphes (sections) du site Monétique Tunisie et rattachement
+  aux pages et solutions.
+type: Content field
+install:
+- paragraphs
+- entity_reference_revisions
+- link
+- image
+- options
+- text
+- taxonomy
+config:
+  strict: false
+  actions:
+    field.field.node.page.field_sections:
+      setSettings:
+        handler: default:paragraph
+        handler_settings:
+          target_bundles:
+            hero: hero
+            key_figures: key_figures
+            availability: availability
+            solutions_carousel: solutions_carousel
+            media_text: media_text
+            international: international
+            news_tabs: news_tabs
+            cta: cta
+            partners_carousel: partners_carousel
+            faq: faq
+            text: text
+            cards: cards
+          negate: 0
+          target_bundles_drag_drop:
+            hero:
+              weight: 0
+              enabled: true
+            key_figures:
+              weight: 1
+              enabled: true
+            availability:
+              weight: 2
+              enabled: true
+            solutions_carousel:
+              weight: 3
+              enabled: true
+            media_text:
+              weight: 4
+              enabled: true
+            international:
+              weight: 5
+              enabled: true
+            news_tabs:
+              weight: 6
+              enabled: true
+            cta:
+              weight: 7
+              enabled: true
+            partners_carousel:
+              weight: 8
+              enabled: true
+            faq:
+              weight: 9
+              enabled: true
+            text:
+              weight: 10
+              enabled: true
+            cards:
+              weight: 11
+              enabled: true
+    field.field.node.solution.field_sections:
+      setSettings:
+        handler: default:paragraph
+        handler_settings:
+          target_bundles:
+            hero: hero
+            key_figures: key_figures
+            availability: availability
+            solutions_carousel: solutions_carousel
+            media_text: media_text
+            international: international
+            news_tabs: news_tabs
+            cta: cta
+            partners_carousel: partners_carousel
+            faq: faq
+            text: text
+            cards: cards
+          negate: 0
+          target_bundles_drag_drop:
+            hero:
+              weight: 0
+              enabled: true
+            key_figures:
+              weight: 1
+              enabled: true
+            availability:
+              weight: 2
+              enabled: true
+            solutions_carousel:
+              weight: 3
+              enabled: true
+            media_text:
+              weight: 4
+              enabled: true
+            international:
+              weight: 5
+              enabled: true
+            news_tabs:
+              weight: 6
+              enabled: true
+            cta:
+              weight: 7
+              enabled: true
+            partners_carousel:
+              weight: 8
+              enabled: true
+            faq:
+              weight: 9
+              enabled: true
+            text:
+              weight: 10
+              enabled: true
+            cards:
+              weight: 11
+              enabled: true

@@ -1,0 +1,48 @@
+langcode: fr
+status: true
+dependencies:
+  config:
+  - field.field.paragraph.news_tabs.field_categories_article
+  - field.field.paragraph.news_tabs.field_liens
+  - field.field.paragraph.news_tabs.field_nombre
+  - field.field.paragraph.news_tabs.field_titre
+  - paragraphs.paragraphs_type.news_tabs
+  module:
+  - link
+id: paragraph.news_tabs.default
+targetEntityType: paragraph
+bundle: news_tabs
+mode: default
+content:
+  field_titre:
+    type: string_textfield
+    settings:
+      size: 60
+      placeholder: ''
+    weight: 0
+    region: content
+    third_party_settings: {}
+  field_categories_article:
+    type: options_buttons
+    settings: {}
+    weight: 1
+    region: content
+    third_party_settings: {}
+  field_nombre:
+    type: number
+    settings:
+      placeholder: ''
+    weight: 2
+    region: content
+    third_party_settings: {}
+  field_liens:
+    type: link_default
+    settings:
+      placeholder_url: ''
+      placeholder_title: ''
+    weight: 3
+    region: content
+    third_party_settings: {}
+hidden:
+  created: true
+  status: true

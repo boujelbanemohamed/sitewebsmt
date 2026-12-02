@@ -1,0 +1,10 @@
+langcode: fr
+status: true
+dependencies: {}
+id: chiffre
+label: Élément — Chiffre clé
+icon_uuid: null
+icon_default: null
+description: Une valeur et son libellé (ex. « 99,99 % » / « disponibilité »).
+save_empty: false
+behavior_plugins: {}

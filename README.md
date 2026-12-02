@@ -6,6 +6,7 @@ Reconstruction sous Drupal du site [monetiquetunisie.com](https://monetiquetunis
 - `docs/modele-contenu.md` — modèle de contenu Drupal cible
 - `web/themes/custom/smt` — thème du site
 - `recipes/smt_content` — recipe du modèle de contenu (types, taxonomies, champs, URLs)
+- `recipes/smt_paragraphs` — recipe des composants de page (12 sections + 5 éléments)
 - `config/sync` — configuration Drupal exportée
 
 ## Prérequis (poste de développement)
@@ -25,6 +26,7 @@ ddev drush theme:enable smt
 ddev drush config:set system.theme default smt -y
 ddev drush en admin_toolbar paragraphs pathauto redirect metatag webform -y
 ddev drush recipe /var/www/html/recipes/smt_content
+ddev drush recipe /var/www/html/recipes/smt_paragraphs
 ddev drush cache:rebuild
 ddev launch
 ```

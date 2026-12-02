@@ -1,0 +1,10 @@
+langcode: fr
+status: true
+dependencies: {}
+id: availability
+label: Taux de disponibilité
+icon_uuid: null
+icon_default: null
+description: Mise en avant du taux de disponibilité du switch national.
+save_empty: false
+behavior_plugins: {}

@@ -1,0 +1,96 @@
+langcode: fr
+status: true
+dependencies:
+  config:
+  - field.field.paragraph.media_text.field_fond
+  - field.field.paragraph.media_text.field_image
+  - field.field.paragraph.media_text.field_liens
+  - field.field.paragraph.media_text.field_position_media
+  - field.field.paragraph.media_text.field_surtitre
+  - field.field.paragraph.media_text.field_texte
+  - field.field.paragraph.media_text.field_titre
+  - field.field.paragraph.media_text.field_video
+  - paragraphs.paragraphs_type.media_text
+  module:
+  - image
+  - link
+  - options
+  - text
+id: paragraph.media_text.default
+targetEntityType: paragraph
+bundle: media_text
+mode: default
+content:
+  field_surtitre:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    weight: 0
+    region: content
+    third_party_settings: {}
+  field_titre:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    weight: 1
+    region: content
+    third_party_settings: {}
+  field_texte:
+    type: text_default
+    label: hidden
+    settings: {}
+    weight: 2
+    region: content
+    third_party_settings: {}
+  field_liens:
+    type: link
+    label: hidden
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    weight: 3
+    region: content
+    third_party_settings: {}
+  field_image:
+    type: image
+    label: hidden
+    settings:
+      image_link: ''
+      image_style: ''
+      image_loading:
+        attribute: lazy
+    weight: 4
+    region: content
+    third_party_settings: {}
+  field_video:
+    type: link
+    label: hidden
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    weight: 5
+    region: content
+    third_party_settings: {}
+  field_position_media:
+    type: list_key
+    label: hidden
+    settings: {}
+    weight: 6
+    region: content
+    third_party_settings: {}
+  field_fond:
+    type: list_key
+    label: hidden
+    settings: {}
+    weight: 7
+    region: content
+    third_party_settings: {}
+hidden: {}

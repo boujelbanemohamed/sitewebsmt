@@ -34,7 +34,7 @@ config:
       - name: title
         options:
           type: string_textfield
-          settings: &id001
+          settings:
             size: 60
             placeholder: ''
           weight: 0
@@ -59,7 +59,7 @@ config:
       - name: field_image
         options:
           type: image_image
-          settings: &id002
+          settings:
             progress_indicator: throbber
             preview_image_style: thumbnail
           weight: 3
@@ -68,7 +68,7 @@ config:
       - name: body
         options:
           type: text_textarea_with_summary
-          settings: &id003
+          settings:
             rows: 9
             summary_rows: 3
             placeholder: ''
@@ -87,14 +87,14 @@ config:
       - name: path
         options:
           type: path
-          settings: &id004 {}
+          settings: {}
           weight: 30
           region: content
           third_party_settings: {}
       - name: status
         options:
           type: boolean_checkbox
-          settings: &id005
+          settings:
             display_label: true
           weight: 31
           region: content
@@ -122,7 +122,7 @@ config:
         options:
           type: text_default
           label: hidden
-          settings: &id006 {}
+          settings: {}
           weight: 1
           region: content
           third_party_settings: {}
@@ -145,21 +145,29 @@ config:
       - name: title
         options:
           type: string_textfield
-          settings: *id001
+          settings:
+            size: 60
+            placeholder: ''
           weight: 0
           region: content
           third_party_settings: {}
       - name: field_image_entete
         options:
           type: image_image
-          settings: *id002
+          settings:
+            progress_indicator: throbber
+            preview_image_style: thumbnail
           weight: 1
           region: content
           third_party_settings: {}
       - name: body
         options:
           type: text_textarea_with_summary
-          settings: *id003
+          settings:
+            rows: 9
+            summary_rows: 3
+            placeholder: ''
+            show_summary: false
           weight: 2
           region: content
           third_party_settings: {}
@@ -186,14 +194,15 @@ config:
       - name: path
         options:
           type: path
-          settings: *id004
+          settings: {}
           weight: 30
           region: content
           third_party_settings: {}
       - name: status
         options:
           type: boolean_checkbox
-          settings: *id005
+          settings:
+            display_label: true
           weight: 31
           region: content
           third_party_settings: {}
@@ -208,7 +217,7 @@ config:
         options:
           type: text_default
           label: hidden
-          settings: *id006
+          settings: {}
           weight: 1
           region: content
           third_party_settings: {}

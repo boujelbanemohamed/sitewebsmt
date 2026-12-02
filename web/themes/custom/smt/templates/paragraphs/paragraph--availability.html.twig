@@ -1,0 +1,12 @@
+<section class="smt-section smt-availability">
+  <div class="smt-container smt-split">
+    <div class="smt-split__text">
+      <h2 class="smt-section__title">{{ smt.titre }}</h2>
+      {% if smt.valeur %}<p class="smt-availability__value">{{ smt.valeur }}</p>{% endif %}
+      {% if content.field_texte|render|striptags|trim %}<div class="smt-section__text">{{ content.field_texte }}</div>{% endif %}
+    </div>
+    {% if smt.image %}
+      <div class="smt-split__media"><img src="{{ smt.image.url }}" alt="{{ smt.image.alt }}" loading="lazy"></div>
+    {% endif %}
+  </div>
+</section>

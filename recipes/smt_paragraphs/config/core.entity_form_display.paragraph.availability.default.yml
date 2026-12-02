@@ -1,0 +1,52 @@
+langcode: fr
+status: true
+dependencies:
+  config:
+  - field.field.paragraph.availability.field_image
+  - field.field.paragraph.availability.field_texte
+  - field.field.paragraph.availability.field_titre
+  - field.field.paragraph.availability.field_valeur
+  - paragraphs.paragraphs_type.availability
+  module:
+  - image
+  - text
+id: paragraph.availability.default
+targetEntityType: paragraph
+bundle: availability
+mode: default
+content:
+  field_titre:
+    type: string_textfield
+    settings:
+      size: 60
+      placeholder: ''
+    weight: 0
+    region: content
+    third_party_settings: {}
+  field_valeur:
+    type: string_textfield
+    settings:
+      size: 60
+      placeholder: ''
+    weight: 1
+    region: content
+    third_party_settings: {}
+  field_texte:
+    type: text_textarea
+    settings:
+      rows: 5
+      placeholder: ''
+    weight: 2
+    region: content
+    third_party_settings: {}
+  field_image:
+    type: image_image
+    settings:
+      progress_indicator: throbber
+      preview_image_style: thumbnail
+    weight: 3
+    region: content
+    third_party_settings: {}
+hidden:
+  created: true
+  status: true

@@ -1,0 +1,30 @@
+langcode: fr
+status: true
+dependencies:
+  config:
+  - field.storage.paragraph.field_elements
+  - paragraphs.paragraphs_type.chiffre
+  - paragraphs.paragraphs_type.key_figures
+  module:
+  - entity_reference_revisions
+id: paragraph.key_figures.field_elements
+field_name: field_elements
+entity_type: paragraph
+bundle: key_figures
+label: Chiffres
+description: ''
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings:
+  handler: default:paragraph
+  handler_settings:
+    target_bundles:
+      chiffre: chiffre
+    negate: 0
+    target_bundles_drag_drop:
+      chiffre:
+        weight: 0
+        enabled: true
+field_type: entity_reference_revisions

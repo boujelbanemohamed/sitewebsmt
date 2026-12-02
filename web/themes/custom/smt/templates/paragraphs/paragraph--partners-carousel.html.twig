@@ -1,0 +1,19 @@
+<section class="smt-section smt-partners">
+  <div class="smt-container">
+    {% include '@smt/includes/section-head.html.twig' with { align: 'center' } %}
+    {% if smt.items %}
+      <div class="smt-marquee" data-smt-marquee>
+        <ul class="smt-marquee__track">
+          {% for item in smt.items %}
+            <li class="smt-partner">
+              {% if item.url %}<a href="{{ item.url }}" target="_blank" rel="noopener nofollow" title="{{ item.title }}">{% endif %}
+              {% if item.logo %}<img src="{{ item.logo.url }}" alt="{{ item.logo.alt ?: item.title }}" loading="lazy">{% else %}<span>{{ item.title }}</span>{% endif %}
+              {% if item.url %}</a>{% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+    {% include '@smt/includes/buttons.html.twig' with { buttons: smt.buttons } only %}
+  </div>
+</section>

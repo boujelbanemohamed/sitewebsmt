@@ -1,0 +1,10 @@
+langcode: fr
+status: true
+dependencies: {}
+id: faq
+label: FAQ
+icon_uuid: null
+icon_default: null
+description: Questions / réponses en accordéon.
+save_empty: false
+behavior_plugins: {}

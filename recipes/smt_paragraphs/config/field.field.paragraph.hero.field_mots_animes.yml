@@ -1,0 +1,18 @@
+langcode: fr
+status: true
+dependencies:
+  config:
+  - field.storage.paragraph.field_mots_animes
+  - paragraphs.paragraphs_type.hero
+id: paragraph.hero.field_mots_animes
+field_name: field_mots_animes
+entity_type: paragraph
+bundle: hero
+label: Mots animés
+description: Mots qui défilent à la fin du titre, ex. innovantes / fiables / sécurisées.
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string

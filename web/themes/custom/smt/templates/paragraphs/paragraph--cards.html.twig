@@ -1,0 +1,15 @@
+<section class="smt-section smt-bg--{{ smt.fond }} smt-cards">
+  <div class="smt-container">
+    {% include '@smt/includes/section-head.html.twig' with { align: 'center' } %}
+    <div class="smt-grid smt-grid--3">
+      {% for el in smt.elements %}
+        <article class="smt-card">
+          {% if el.icone %}<img class="smt-card__icon" src="{{ el.icone.url }}" alt="" width="56" height="56" loading="lazy">{% endif %}
+          <h3 class="smt-card__title">{{ el.titre }}</h3>
+          {% if el.texte %}<div class="smt-card__text">{{ el.texte }}</div>{% endif %}
+          {% for b in el.buttons %}<a class="smt-card__more" href="{{ b.url }}">{{ b.title }} →</a>{% endfor %}
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

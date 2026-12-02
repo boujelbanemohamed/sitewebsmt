@@ -1,0 +1,18 @@
+langcode: fr
+status: true
+dependencies:
+  config:
+  - field.storage.paragraph.field_titre
+  - paragraphs.paragraphs_type.availability
+id: paragraph.availability.field_titre
+field_name: field_titre
+entity_type: paragraph
+bundle: availability
+label: Titre
+description: ''
+required: true
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string

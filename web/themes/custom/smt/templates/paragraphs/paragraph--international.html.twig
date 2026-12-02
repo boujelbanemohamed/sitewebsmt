@@ -1,0 +1,30 @@
+<section class="smt-section smt-bg--sombre smt-international">
+  <div class="smt-container smt-split">
+    <div class="smt-split__text">
+      {% include '@smt/includes/section-head.html.twig' %}
+      {% include '@smt/includes/buttons.html.twig' with { buttons: smt.buttons, variant: 'light' } only %}
+    </div>
+    {% if smt.elements %}
+      <div class="smt-split__media smt-slider" data-smt-slider>
+        {% for el in smt.elements %}
+          <figure class="smt-slide{{ loop.first ? ' is-active' }}">
+            {% if el.image %}<img src="{{ el.image.url }}" alt="{{ el.image.alt }}" loading="lazy">{% endif %}
+            {% if el.titre or el.texte %}
+              <figcaption>
+                {% if el.titre %}<strong>{{ el.titre }}</strong>{% endif %}
+                {{ el.texte }}
+              </figcaption>
+            {% endif %}
+          </figure>
+        {% endfor %}
+        {% if smt.elements|length > 1 %}
+          <div class="smt-slider__dots">
+            {% for el in smt.elements %}
+              <button type="button" class="{{ loop.first ? 'is-active' }}" aria-label="{{ 'Diapositive @n'|t({'@n': loop.index}) }}"></button>
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+</section>

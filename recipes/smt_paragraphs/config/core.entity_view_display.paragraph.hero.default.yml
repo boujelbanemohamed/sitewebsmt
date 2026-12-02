@@ -1,0 +1,86 @@
+langcode: fr
+status: true
+dependencies:
+  config:
+  - field.field.paragraph.hero.field_elements
+  - field.field.paragraph.hero.field_image
+  - field.field.paragraph.hero.field_liens
+  - field.field.paragraph.hero.field_mots_animes
+  - field.field.paragraph.hero.field_surtitre
+  - field.field.paragraph.hero.field_texte
+  - field.field.paragraph.hero.field_titre
+  - paragraphs.paragraphs_type.hero
+  module:
+  - entity_reference_revisions
+  - image
+  - link
+  - text
+id: paragraph.hero.default
+targetEntityType: paragraph
+bundle: hero
+mode: default
+content:
+  field_surtitre:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    weight: 0
+    region: content
+    third_party_settings: {}
+  field_titre:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    weight: 1
+    region: content
+    third_party_settings: {}
+  field_mots_animes:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    weight: 2
+    region: content
+    third_party_settings: {}
+  field_texte:
+    type: text_default
+    label: hidden
+    settings: {}
+    weight: 3
+    region: content
+    third_party_settings: {}
+  field_liens:
+    type: link
+    label: hidden
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    weight: 4
+    region: content
+    third_party_settings: {}
+  field_elements:
+    type: entity_reference_revisions_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: ''
+    weight: 5
+    region: content
+    third_party_settings: {}
+  field_image:
+    type: image
+    label: hidden
+    settings:
+      image_link: ''
+      image_style: ''
+      image_loading:
+        attribute: lazy
+    weight: 6
+    region: content
+    third_party_settings: {}
+hidden: {}

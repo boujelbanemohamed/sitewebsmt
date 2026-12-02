@@ -1,0 +1,34 @@
+langcode: fr
+status: true
+dependencies:
+  config:
+  - field.field.paragraph.point_fort.field_icone
+  - field.field.paragraph.point_fort.field_titre
+  - paragraphs.paragraphs_type.point_fort
+  module:
+  - image
+id: paragraph.point_fort.default
+targetEntityType: paragraph
+bundle: point_fort
+mode: default
+content:
+  field_icone:
+    type: image
+    label: hidden
+    settings:
+      image_link: ''
+      image_style: ''
+      image_loading:
+        attribute: lazy
+    weight: 0
+    region: content
+    third_party_settings: {}
+  field_titre:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    weight: 1
+    region: content
+    third_party_settings: {}
+hidden: {}

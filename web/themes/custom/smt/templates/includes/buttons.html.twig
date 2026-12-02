@@ -1,0 +1,15 @@
+{#
+/**
+ * Boutons d'une section. Variables : buttons, variant (optionnel).
+ */
+#}
+{% if buttons %}
+  <div class="smt-buttons">
+    {% for button in buttons %}
+      <a class="smt-btn{{ loop.index > 1 ? ' smt-btn--outline' }}{{ variant|default(null) ? ' smt-btn--' ~ variant }}" href="{{ button.url }}"{% if button.external %} target="_blank" rel="noopener"{% endif %}>
+        {{ button.title }}
+        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.2 5.3 19.9 12l-6.7 6.7-1.4-1.4 4.3-4.3H4v-2h12.1l-4.3-4.3z"/></svg>
+      </a>
+    {% endfor %}
+  </div>
+{% endif %}

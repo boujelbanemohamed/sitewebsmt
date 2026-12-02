@@ -1,0 +1,23 @@
+langcode: fr
+status: true
+dependencies:
+  config:
+  - field.storage.paragraph.field_nombre
+  - paragraphs.paragraphs_type.news_tabs
+id: paragraph.news_tabs.field_nombre
+field_name: field_nombre
+entity_type: paragraph
+bundle: news_tabs
+label: Nombre d'éléments affichés
+description: ''
+required: false
+translatable: false
+default_value:
+- value: 3
+default_value_callback: ''
+settings:
+  min: 1
+  max: 24
+  prefix: ''
+  suffix: ''
+field_type: integer

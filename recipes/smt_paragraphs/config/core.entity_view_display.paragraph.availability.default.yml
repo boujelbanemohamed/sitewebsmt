@@ -1,0 +1,52 @@
+langcode: fr
+status: true
+dependencies:
+  config:
+  - field.field.paragraph.availability.field_image
+  - field.field.paragraph.availability.field_texte
+  - field.field.paragraph.availability.field_titre
+  - field.field.paragraph.availability.field_valeur
+  - paragraphs.paragraphs_type.availability
+  module:
+  - image
+  - text
+id: paragraph.availability.default
+targetEntityType: paragraph
+bundle: availability
+mode: default
+content:
+  field_titre:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    weight: 0
+    region: content
+    third_party_settings: {}
+  field_valeur:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    weight: 1
+    region: content
+    third_party_settings: {}
+  field_texte:
+    type: text_default
+    label: hidden
+    settings: {}
+    weight: 2
+    region: content
+    third_party_settings: {}
+  field_image:
+    type: image
+    label: hidden
+    settings:
+      image_link: ''
+      image_style: ''
+      image_loading:
+        attribute: lazy
+    weight: 3
+    region: content
+    third_party_settings: {}
+hidden: {}

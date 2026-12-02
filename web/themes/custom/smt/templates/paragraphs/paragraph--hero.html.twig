@@ -1,0 +1,39 @@
+{# Bannière d'accueil — titre avec mots animés, boutons, points forts. #}
+<section class="smt-hero" data-smt-section="hero">
+  <div class="smt-container smt-hero__inner">
+    <div class="smt-hero__content">
+      {% if smt.surtitre %}<p class="smt-eyebrow">{{ smt.surtitre }}</p>{% endif %}
+      <h1 class="smt-hero__title">
+        {{ smt.titre }}
+        {% if smt.mots %}
+          <span class="smt-rotator" data-smt-rotator aria-live="polite">
+            {% for mot in smt.mots %}
+              <span class="smt-rotator__word{{ loop.first ? ' is-active' }}">{{ mot }}</span>
+            {% endfor %}
+          </span>
+        {% endif %}
+      </h1>
+      {% if content.field_texte|render|striptags|trim %}
+        <div class="smt-hero__text">{{ content.field_texte }}</div>
+      {% endif %}
+      {% include '@smt/includes/buttons.html.twig' with { buttons: smt.buttons } only %}
+    </div>
+    {% if smt.image %}
+      <div class="smt-hero__media">
+        <img src="{{ smt.image.url }}" alt="{{ smt.image.alt }}" width="{{ smt.image.width }}" height="{{ smt.image.height }}" fetchpriority="high">
+      </div>
+    {% endif %}
+  </div>
+  {% if smt.elements %}
+    <div class="smt-container">
+      <ul class="smt-hero__features">
+        {% for el in smt.elements %}
+          <li class="smt-feature">
+            {% if el.icone %}<img class="smt-feature__icon" src="{{ el.icone.url }}" alt="" width="40" height="40">{% endif %}
+            <span>{{ el.titre }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+</section>

@@ -1,0 +1,10 @@
+langcode: fr
+status: true
+dependencies: {}
+id: cards
+label: Grille de cartes
+icon_uuid: null
+icon_default: null
+description: Grille de cartes (ex. domaines d'expertise).
+save_empty: false
+behavior_plugins: {}

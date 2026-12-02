@@ -1,0 +1,11 @@
+<section class="smt-section smt-cta-wrap">
+  <div class="smt-container">
+    <div class="smt-cta smt-bg--{{ smt.fond == 'blanc' ? 'clair' : smt.fond }}">
+      <div class="smt-cta__text">
+        {% include '@smt/includes/section-head.html.twig' %}
+        {% include '@smt/includes/buttons.html.twig' with { buttons: smt.buttons, variant: smt.fond == 'sombre' ? 'light' : 'secondary' } only %}
+      </div>
+      {% if smt.image %}<div class="smt-cta__media"><img src="{{ smt.image.url }}" alt="{{ smt.image.alt }}" loading="lazy"></div>{% endif %}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,33 @@
+langcode: fr
+status: true
+dependencies:
+  config:
+  - field.field.paragraph.text.field_texte
+  - field.field.paragraph.text.field_titre
+  - paragraphs.paragraphs_type.text
+  module:
+  - text
+id: paragraph.text.default
+targetEntityType: paragraph
+bundle: text
+mode: default
+content:
+  field_titre:
+    type: string_textfield
+    settings:
+      size: 60
+      placeholder: ''
+    weight: 0
+    region: content
+    third_party_settings: {}
+  field_texte:
+    type: text_textarea
+    settings:
+      rows: 5
+      placeholder: ''
+    weight: 1
+    region: content
+    third_party_settings: {}
+hidden:
+  created: true
+  status: true

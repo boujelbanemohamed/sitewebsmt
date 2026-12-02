@@ -1,0 +1,54 @@
+langcode: fr
+status: true
+dependencies:
+  config:
+  - field.field.paragraph.news_tabs.field_categories_article
+  - field.field.paragraph.news_tabs.field_liens
+  - field.field.paragraph.news_tabs.field_nombre
+  - field.field.paragraph.news_tabs.field_titre
+  - paragraphs.paragraphs_type.news_tabs
+  module:
+  - link
+id: paragraph.news_tabs.default
+targetEntityType: paragraph
+bundle: news_tabs
+mode: default
+content:
+  field_titre:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    weight: 0
+    region: content
+    third_party_settings: {}
+  field_categories_article:
+    type: entity_reference_label
+    label: hidden
+    settings:
+      link: false
+    weight: 1
+    region: content
+    third_party_settings: {}
+  field_nombre:
+    type: number_integer
+    label: hidden
+    settings:
+      thousand_separator: ''
+      prefix_suffix: false
+    weight: 2
+    region: content
+    third_party_settings: {}
+  field_liens:
+    type: link
+    label: hidden
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    weight: 3
+    region: content
+    third_party_settings: {}
+hidden: {}

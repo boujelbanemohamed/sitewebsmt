@@ -1,0 +1,10 @@
+langcode: fr
+status: true
+dependencies: {}
+id: slide
+label: Élément — Diapositive
+icon_uuid: null
+icon_default: null
+description: Une diapositive (image, titre, texte, lien).
+save_empty: false
+behavior_plugins: {}

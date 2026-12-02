@@ -1,0 +1,17 @@
+<section class="smt-section smt-bg--{{ smt.fond }} smt-figures">
+  <div class="smt-container">
+    {% include '@smt/includes/section-head.html.twig' with { align: 'center' } %}
+    {% if smt.elements %}
+      <ul class="smt-figures__list">
+        {% for el in smt.elements %}
+          <li class="smt-figure">
+            {% if el.icone %}<img class="smt-figure__icon" src="{{ el.icone.url }}" alt="" width="48" height="48" loading="lazy">{% endif %}
+            <span class="smt-figure__value" data-smt-count>{{ el.valeur }}</span>
+            <span class="smt-figure__label">{{ el.titre }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+    {% include '@smt/includes/buttons.html.twig' with { buttons: smt.buttons } only %}
+  </div>
+</section>

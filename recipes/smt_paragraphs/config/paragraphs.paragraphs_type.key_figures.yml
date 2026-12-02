@@ -1,0 +1,10 @@
+langcode: fr
+status: true
+dependencies: {}
+id: key_figures
+label: Chiffres clés
+icon_uuid: null
+icon_default: null
+description: Bandeau de chiffres clés.
+save_empty: false
+behavior_plugins: {}

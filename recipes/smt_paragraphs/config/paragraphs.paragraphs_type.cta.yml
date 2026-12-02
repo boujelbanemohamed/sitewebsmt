@@ -1,0 +1,11 @@
+langcode: fr
+status: true
+dependencies: {}
+id: cta
+label: Appel à l'action
+icon_uuid: null
+icon_default: null
+description: Bloc de mise en avant avec bouton (ex. « Votre assistance à portée de
+  main »).
+save_empty: false
+behavior_plugins: {}

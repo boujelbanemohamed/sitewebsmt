@@ -1,0 +1,32 @@
+langcode: fr
+status: true
+dependencies:
+  config:
+  - field.field.paragraph.faq.field_elements
+  - field.field.paragraph.faq.field_titre
+  - paragraphs.paragraphs_type.faq
+  module:
+  - entity_reference_revisions
+id: paragraph.faq.default
+targetEntityType: paragraph
+bundle: faq
+mode: default
+content:
+  field_titre:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    weight: 0
+    region: content
+    third_party_settings: {}
+  field_elements:
+    type: entity_reference_revisions_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: ''
+    weight: 1
+    region: content
+    third_party_settings: {}
+hidden: {}

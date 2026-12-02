@@ -1,0 +1,42 @@
+langcode: fr
+status: true
+dependencies:
+  config:
+  - field.field.paragraph.chiffre.field_icone
+  - field.field.paragraph.chiffre.field_titre
+  - field.field.paragraph.chiffre.field_valeur
+  - paragraphs.paragraphs_type.chiffre
+  module:
+  - image
+id: paragraph.chiffre.default
+targetEntityType: paragraph
+bundle: chiffre
+mode: default
+content:
+  field_valeur:
+    type: string_textfield
+    settings:
+      size: 60
+      placeholder: ''
+    weight: 0
+    region: content
+    third_party_settings: {}
+  field_titre:
+    type: string_textfield
+    settings:
+      size: 60
+      placeholder: ''
+    weight: 1
+    region: content
+    third_party_settings: {}
+  field_icone:
+    type: image_image
+    settings:
+      progress_indicator: throbber
+      preview_image_style: thumbnail
+    weight: 2
+    region: content
+    third_party_settings: {}
+hidden:
+  created: true
+  status: true

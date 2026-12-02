@@ -1,0 +1,52 @@
+langcode: fr
+status: true
+dependencies:
+  config:
+  - field.field.paragraph.solutions_carousel.field_liens
+  - field.field.paragraph.solutions_carousel.field_surtitre
+  - field.field.paragraph.solutions_carousel.field_texte
+  - field.field.paragraph.solutions_carousel.field_titre
+  - paragraphs.paragraphs_type.solutions_carousel
+  module:
+  - link
+  - text
+id: paragraph.solutions_carousel.default
+targetEntityType: paragraph
+bundle: solutions_carousel
+mode: default
+content:
+  field_surtitre:
+    type: string_textfield
+    settings:
+      size: 60
+      placeholder: ''
+    weight: 0
+    region: content
+    third_party_settings: {}
+  field_titre:
+    type: string_textfield
+    settings:
+      size: 60
+      placeholder: ''
+    weight: 1
+    region: content
+    third_party_settings: {}
+  field_texte:
+    type: text_textarea
+    settings:
+      rows: 5
+      placeholder: ''
+    weight: 2
+    region: content
+    third_party_settings: {}
+  field_liens:
+    type: link_default
+    settings:
+      placeholder_url: ''
+      placeholder_title: ''
+    weight: 3
+    region: content
+    third_party_settings: {}
+hidden:
+  created: true
+  status: true

@@ -1,0 +1,21 @@
+langcode: fr
+status: true
+dependencies:
+  config:
+  - field.storage.paragraph.field_fond
+  - paragraphs.paragraphs_type.media_text
+  module:
+  - options
+id: paragraph.media_text.field_fond
+field_name: field_fond
+entity_type: paragraph
+bundle: media_text
+label: Couleur de fond
+description: ''
+required: false
+translatable: false
+default_value:
+- value: blanc
+default_value_callback: ''
+settings: {}
+field_type: list_string

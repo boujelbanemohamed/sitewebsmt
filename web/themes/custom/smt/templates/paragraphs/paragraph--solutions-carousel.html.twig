@@ -1,0 +1,26 @@
+<section class="smt-section smt-bg--clair smt-solutions">
+  <div class="smt-container">
+    <div class="smt-section__bar">
+      {% include '@smt/includes/section-head.html.twig' %}
+      {% include '@smt/includes/buttons.html.twig' with { buttons: smt.buttons } only %}
+    </div>
+    {% if smt.items %}
+      <div class="smt-carousel" data-smt-carousel>
+        <div class="smt-carousel__track">
+          {% for item in smt.items %}
+            <a class="smt-card smt-card--solution" href="{{ item.url }}">
+              {% if item.icone %}<img class="smt-card__icon" src="{{ item.icone.url }}" alt="" width="56" height="56" loading="lazy">{% endif %}
+              <h3 class="smt-card__title">{{ item.title }}</h3>
+              {% if item.accroche %}<p class="smt-card__text">{{ item.accroche }}</p>{% endif %}
+              <span class="smt-card__more">{{ 'Découvrir'|t }} →</span>
+            </a>
+          {% endfor %}
+        </div>
+        <div class="smt-carousel__nav">
+          <button type="button" class="smt-carousel__prev" aria-label="{{ 'Précédent'|t }}">←</button>
+          <button type="button" class="smt-carousel__next" aria-label="{{ 'Suivant'|t }}">→</button>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</section>

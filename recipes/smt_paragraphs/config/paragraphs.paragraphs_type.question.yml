@@ -1,0 +1,10 @@
+langcode: fr
+status: true
+dependencies: {}
+id: question
+label: Élément — Question / réponse
+icon_uuid: null
+icon_default: null
+description: Une entrée de FAQ.
+save_empty: false
+behavior_plugins: {}

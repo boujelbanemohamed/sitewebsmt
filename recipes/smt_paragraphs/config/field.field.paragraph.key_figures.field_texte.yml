@@ -1,0 +1,21 @@
+langcode: fr
+status: true
+dependencies:
+  config:
+  - field.storage.paragraph.field_texte
+  - paragraphs.paragraphs_type.key_figures
+  module:
+  - text
+id: paragraph.key_figures.field_texte
+field_name: field_texte
+entity_type: paragraph
+bundle: key_figures
+label: Texte
+description: ''
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings:
+  allowed_formats: []
+field_type: text_long

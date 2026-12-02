@@ -1,0 +1,16 @@
+{#
+/**
+ * En-tête de section : surtitre, titre, texte.
+ * Variables : smt, content, heading (h1/h2, défaut h2), align (center/left).
+ */
+#}
+{% set tag = heading|default('h2') %}
+{% if smt.surtitre or smt.titre or content.field_texte|render|striptags|trim %}
+  <div class="smt-section__head{{ align|default('') == 'center' ? ' smt-section__head--center' }}">
+    {% if smt.surtitre %}<p class="smt-eyebrow">{{ smt.surtitre }}</p>{% endif %}
+    {% if smt.titre %}<{{ tag }} class="smt-section__title">{{ smt.titre }}</{{ tag }}>{% endif %}
+    {% if content.field_texte|render|striptags|trim %}
+      <div class="smt-section__text">{{ content.field_texte }}</div>
+    {% endif %}
+  </div>
+{% endif %}

@@ -1,0 +1,21 @@
+langcode: fr
+status: true
+dependencies:
+  config:
+  - field.storage.paragraph.field_texte
+  - paragraphs.paragraphs_type.slide
+  module:
+  - text
+id: paragraph.slide.field_texte
+field_name: field_texte
+entity_type: paragraph
+bundle: slide
+label: Texte
+description: ''
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings:
+  allowed_formats: []
+field_type: text_long

@@ -1,0 +1,37 @@
+<section class="smt-section smt-news">
+  <div class="smt-container">
+    <div class="smt-section__bar">
+      {% include '@smt/includes/section-head.html.twig' %}
+      {% include '@smt/includes/buttons.html.twig' with { buttons: smt.buttons } only %}
+    </div>
+    <div class="smt-tabs" data-smt-tabs>
+      {% if smt.tabs|length > 1 %}
+        <div class="smt-tabs__list" role="tablist">
+          {% for tab in smt.tabs %}
+            <button type="button" role="tab" id="tab-{{ paragraph.id() }}-{{ loop.index }}" aria-controls="panel-{{ paragraph.id() }}-{{ loop.index }}" aria-selected="{{ loop.first ? 'true' : 'false' }}">{{ tab.label }}</button>
+          {% endfor %}
+        </div>
+      {% endif %}
+      {% for tab in smt.tabs %}
+        <div class="smt-tabs__panel" role="tabpanel" id="panel-{{ paragraph.id() }}-{{ loop.index }}" aria-labelledby="tab-{{ paragraph.id() }}-{{ loop.index }}"{% if not loop.first %} hidden{% endif %}>
+          {% if tab.items %}
+            <div class="smt-grid smt-grid--3">
+              {% for item in tab.items %}
+                <a class="smt-card smt-card--news" href="{{ item.url }}">
+                  {% if item.image %}<img class="smt-card__image" src="{{ item.image.url }}" alt="{{ item.image.alt }}" loading="lazy">{% endif %}
+                  <div class="smt-card__body">
+                    <p class="smt-card__meta">{% if item.categorie %}<span>{{ item.categorie }}</span> · {% endif %}{{ item.date }}</p>
+                    <h3 class="smt-card__title">{{ item.title }}</h3>
+                    {% if item.chapo %}<p class="smt-card__text">{{ item.chapo }}</p>{% endif %}
+                  </div>
+                </a>
+              {% endfor %}
+            </div>
+          {% else %}
+            <p class="smt-empty">{{ 'Aucune actualité pour le moment.'|t }}</p>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>

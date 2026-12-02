@@ -1,0 +1,30 @@
+langcode: fr
+status: true
+dependencies:
+  config:
+  - field.field.paragraph.question.field_texte
+  - field.field.paragraph.question.field_titre
+  - paragraphs.paragraphs_type.question
+  module:
+  - text
+id: paragraph.question.default
+targetEntityType: paragraph
+bundle: question
+mode: default
+content:
+  field_titre:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    weight: 0
+    region: content
+    third_party_settings: {}
+  field_texte:
+    type: text_default
+    label: hidden
+    settings: {}
+    weight: 1
+    region: content
+    third_party_settings: {}
+hidden: {}

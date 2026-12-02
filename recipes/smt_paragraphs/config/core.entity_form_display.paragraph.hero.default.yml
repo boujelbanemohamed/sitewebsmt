@@ -1,0 +1,92 @@
+langcode: fr
+status: true
+dependencies:
+  config:
+  - field.field.paragraph.hero.field_elements
+  - field.field.paragraph.hero.field_image
+  - field.field.paragraph.hero.field_liens
+  - field.field.paragraph.hero.field_mots_animes
+  - field.field.paragraph.hero.field_surtitre
+  - field.field.paragraph.hero.field_texte
+  - field.field.paragraph.hero.field_titre
+  - paragraphs.paragraphs_type.hero
+  module:
+  - entity_reference_revisions
+  - image
+  - link
+  - text
+id: paragraph.hero.default
+targetEntityType: paragraph
+bundle: hero
+mode: default
+content:
+  field_surtitre:
+    type: string_textfield
+    settings:
+      size: 60
+      placeholder: ''
+    weight: 0
+    region: content
+    third_party_settings: {}
+  field_titre:
+    type: string_textfield
+    settings:
+      size: 60
+      placeholder: ''
+    weight: 1
+    region: content
+    third_party_settings: {}
+  field_mots_animes:
+    type: string_textfield
+    settings:
+      size: 60
+      placeholder: ''
+    weight: 2
+    region: content
+    third_party_settings: {}
+  field_texte:
+    type: text_textarea
+    settings:
+      rows: 5
+      placeholder: ''
+    weight: 3
+    region: content
+    third_party_settings: {}
+  field_liens:
+    type: link_default
+    settings:
+      placeholder_url: ''
+      placeholder_title: ''
+    weight: 4
+    region: content
+    third_party_settings: {}
+  field_elements:
+    type: paragraphs
+    settings:
+      title: Élément
+      title_plural: Éléments
+      edit_mode: open
+      closed_mode: summary
+      autocollapse: none
+      closed_mode_threshold: 0
+      add_mode: button
+      form_display_mode: default
+      default_paragraph_type: _none
+      features:
+        add_above: '0'
+        collapse_edit_all: collapse_edit_all
+        duplicate: duplicate
+    weight: 5
+    region: content
+    third_party_settings: {}
+  field_image:
+    type: image_image
+    settings:
+      progress_indicator: throbber
+      preview_image_style: thumbnail
+    weight: 6
+    region: content
+    third_party_settings: {}
+hidden:
+  created: true
+  status: true
