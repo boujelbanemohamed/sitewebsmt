@@ -1,0 +1,38 @@
+id: smt_terms_categorie_solution
+label: 'Catégories de solution'
+migration_tags:
+  - smt
+source:
+  plugin: url
+  data_fetcher_plugin: http
+  data_parser_plugin: json
+  urls:
+    - 'https://monetiquetunisie.com/wp-json/wp/v2/categorie-solution?per_page=100'
+  item_selector: ''
+  fields:
+    - { name: id, label: 'ID WordPress', selector: id }
+    - { name: name, label: Nom, selector: name }
+    - { name: slug, label: Slug, selector: slug }
+    - { name: description, label: Description, selector: description }
+  ids:
+    id:
+      type: integer
+process:
+  skip_uncategorized:
+    plugin: skip_on_value
+    source: slug
+    method: row
+    value: uncategorized
+  vid:
+    plugin: default_value
+    default_value: categorie_solution
+  name:
+    plugin: callback
+    callable: html_entity_decode
+    source: name
+  description/value: description
+  description/format:
+    plugin: default_value
+    default_value: plain_text
+destination:
+  plugin: 'entity:taxonomy_term'

@@ -1,0 +1,101 @@
+id: smt_articles
+label: 'Actualités et appels d''offres'
+migration_tags:
+  - smt
+source:
+  plugin: url
+  data_fetcher_plugin: http
+  data_parser_plugin: json
+  urls:
+    - 'https://monetiquetunisie.com/wp-json/wp/v2/posts?per_page=100&_embed=wp:featuredmedia'
+  item_selector: ''
+  constants:
+    slash: '/'
+  fields:
+    - { name: id, label: 'ID WordPress', selector: id }
+    - { name: slug, label: Slug, selector: slug }
+    - { name: title, label: Titre, selector: title/rendered }
+    - { name: content, label: Contenu, selector: content/rendered }
+    - { name: excerpt, label: Extrait, selector: excerpt/rendered }
+    - { name: date, label: Date, selector: date_gmt }
+    - { name: modified, label: Modification, selector: modified_gmt }
+    - { name: sticky, label: 'Épinglé', selector: sticky }
+    - { name: categories, label: Catégories, selector: categories }
+    - { name: image, label: Image, selector: '_embedded/wp:featuredmedia/0/source_url' }
+    - { name: image_alt, label: 'Texte alternatif', selector: '_embedded/wp:featuredmedia/0/alt_text' }
+  ids:
+    id:
+      type: integer
+process:
+  type:
+    plugin: default_value
+    default_value: article
+  title:
+    plugin: callback
+    callable: html_entity_decode
+    source: title
+  status:
+    plugin: default_value
+    default_value: 1
+  uid:
+    plugin: default_value
+    default_value: 1
+  promote:
+    plugin: default_value
+    default_value: 0
+  sticky: sticky
+  created:
+    plugin: format_date
+    from_format: 'Y-m-d\TH:i:s'
+    to_format: U
+    from_timezone: UTC
+    source: date
+  changed:
+    plugin: format_date
+    from_format: 'Y-m-d\TH:i:s'
+    to_format: U
+    from_timezone: UTC
+    source: modified
+  body/value:
+    plugin: smt_clean_html
+    source: content
+  body/format:
+    plugin: default_value
+    default_value: full_html
+  field_chapo:
+    - plugin: callback
+      callable: strip_tags
+      source: excerpt
+    - plugin: callback
+      callable: html_entity_decode
+    - plugin: callback
+      callable: trim
+  field_image/target_id:
+    plugin: smt_remote_file
+    source: image
+    destination: 'public://actualites'
+  field_image/alt: image_alt
+  field_categorie_article:
+    - plugin: extract
+      source: categories
+      index: [0]
+      default: null
+    - plugin: skip_on_empty
+      method: process
+    - plugin: migration_lookup
+      migration: smt_terms_categorie_article
+      no_stub: true
+  # URL identique au site actuel : les articles WordPress sont à la racine.
+  path/alias:
+    plugin: concat
+    source:
+      - constants/slash
+      - slug
+  path/pathauto:
+    plugin: default_value
+    default_value: 0
+destination:
+  plugin: 'entity:node'
+migration_dependencies:
+  required:
+    - smt_terms_categorie_article

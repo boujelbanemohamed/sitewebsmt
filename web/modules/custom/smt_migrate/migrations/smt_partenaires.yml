@@ -1,0 +1,68 @@
+id: smt_partenaires
+label: 'Partenaires'
+migration_tags:
+  - smt
+source:
+  plugin: url
+  data_fetcher_plugin: http
+  data_parser_plugin: json
+  urls:
+    - 'https://monetiquetunisie.com/wp-json/wp/v2/partenaire?per_page=100&_embed=wp:featuredmedia'
+  item_selector: ''
+  fields:
+    - { name: id, label: 'ID WordPress', selector: id }
+    - { name: slug, label: Slug, selector: slug }
+    - { name: title, label: Nom, selector: title/rendered }
+    - { name: date, label: Date, selector: date_gmt }
+    - { name: categories, label: Catégorie, selector: categorie-partenaire }
+    - { name: pays, label: Pays, selector: pays-partenaire }
+    - { name: logo, label: Logo, selector: '_embedded/wp:featuredmedia/0/source_url' }
+  ids:
+    id:
+      type: integer
+process:
+  type:
+    plugin: default_value
+    default_value: partenaire
+  title:
+    plugin: callback
+    callable: html_entity_decode
+    source: title
+  status:
+    plugin: default_value
+    default_value: 1
+  uid:
+    plugin: default_value
+    default_value: 1
+  created:
+    plugin: format_date
+    from_format: 'Y-m-d\TH:i:s'
+    to_format: U
+    from_timezone: UTC
+    source: date
+  field_logo/target_id:
+    plugin: smt_remote_file
+    source: logo
+    destination: 'public://partenaires'
+  field_logo/alt: '@title'
+  field_categorie_partenaire:
+    - plugin: extract
+      source: categories
+      index: [0]
+      default: null
+    - plugin: skip_on_empty
+      method: process
+    - plugin: migration_lookup
+      migration: smt_terms_categorie_partenaire
+      no_stub: true
+  field_pays:
+    plugin: migration_lookup
+    migration: smt_terms_pays
+    source: pays
+    no_stub: true
+destination:
+  plugin: 'entity:node'
+migration_dependencies:
+  required:
+    - smt_terms_categorie_partenaire
+    - smt_terms_pays

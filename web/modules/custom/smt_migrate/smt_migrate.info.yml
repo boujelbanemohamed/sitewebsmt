@@ -1,0 +1,14 @@
+name: 'SMT — Migration WordPress'
+type: module
+description: "Reprise du contenu du site WordPress monetiquetunisie.com (API REST) : taxonomies, solutions, partenaires, actualités et fichiers."
+package: Custom
+core_version_requirement: ^11
+dependencies:
+  - drupal:migrate
+  - migrate_plus:migrate_plus
+  - migrate_tools:migrate_tools
+  - drupal:node
+  - drupal:taxonomy
+  - drupal:file
+  - drupal:image
+  - drupal:path
