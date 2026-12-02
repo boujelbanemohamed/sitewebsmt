@@ -1,0 +1,26 @@
+uuid: a7c7158e-0ec6-4ef5-96f6-4bcb5bf400ca
+langcode: fr
+status: true
+dependencies:
+  config:
+    - node.type.article
+  module:
+    - node
+_core:
+  default_config_hash: QlVANN2zCMA1I7zc_313XSFuhRjCyhnvku2VJsoxkL4
+id: article
+label: Actualités
+type: 'canonical_entities:node'
+pattern: '/actualites/[node:title]'
+selection_criteria:
+  f5437115-8efb-5306-8bde-6e145c6b33bb:
+    id: 'entity_bundle:node'
+    negate: false
+    context_mapping:
+      node: node
+    bundles:
+      article: article
+    uuid: f5437115-8efb-5306-8bde-6e145c6b33bb
+selection_logic: and
+weight: -9
+relationships: {  }

@@ -1,0 +1,11 @@
+uuid: 3bbeb08c-70c7-4a2e-9635-1de6a07249c5
+langcode: fr
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: XcJeeTKHnKRQSSOAp1Cg83p1KyqOKQF9pGaZzx0LHQE
+name: 'Catégorie de solution'
+vid: categorie_solution
+description: 'Classement des solutions Monétique Tunisie.'
+weight: 0
+new_revision: false

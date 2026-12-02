@@ -1,0 +1,26 @@
+uuid: 1ff5d507-21ae-460e-a4f4-eb794067653b
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.body
+    - node.type.page
+  module:
+    - text
+_core:
+  default_config_hash: m-RrTog68q3dlh-ehTYs7J9r8KU82I7D5YpKqUYPQxs
+id: node.page.body
+field_name: body
+entity_type: node
+bundle: page
+label: Texte
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  display_summary: true
+  required_summary: false
+  allowed_formats: {  }
+field_type: text_with_summary

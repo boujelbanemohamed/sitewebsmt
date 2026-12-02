@@ -1,0 +1,22 @@
+uuid: ef3444ed-245a-47e1-8378-ae06a88eda05
+langcode: fr
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - smt
+_core:
+  default_config_hash: eYL19CLDyinGTWYQfBD1DswWzglEotE_kHnHx3AxTXM
+id: smt_powered
+theme: smt
+region: footer_bottom
+weight: 0
+provider: null
+plugin: system_powered_by_block
+settings:
+  id: system_powered_by_block
+  label: 'Propulsé par Drupal'
+  label_display: '0'
+  provider: system
+visibility: {  }

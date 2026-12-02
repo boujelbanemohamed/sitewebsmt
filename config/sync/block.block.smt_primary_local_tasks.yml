@@ -1,0 +1,22 @@
+uuid: b477505a-fac0-4968-ac80-d273234bba7f
+langcode: fr
+status: true
+dependencies:
+  theme:
+    - smt
+_core:
+  default_config_hash: nGE3EoPQQaQCuqTUtZgw0-KIzmrqdKDzdNQf2JyPUt4
+id: smt_primary_local_tasks
+theme: smt
+region: highlighted
+weight: -4
+provider: null
+plugin: local_tasks_block
+settings:
+  id: local_tasks_block
+  label: 'Onglets principaux'
+  label_display: '0'
+  provider: core
+  primary: true
+  secondary: false
+visibility: {  }

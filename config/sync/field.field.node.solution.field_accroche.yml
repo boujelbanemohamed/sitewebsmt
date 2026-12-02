@@ -1,0 +1,21 @@
+uuid: a754db09-7e6f-4337-a8a2-8c09629078e2
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_accroche
+    - node.type.solution
+_core:
+  default_config_hash: TL9dyhXeMEfmMX0z-r0s3FK_ingobvwntmZno-_6aaw
+id: node.solution.field_accroche
+field_name: field_accroche
+entity_type: node
+bundle: solution
+label: Accroche
+description: 'Phrase courte affichée dans le carrousel des solutions.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

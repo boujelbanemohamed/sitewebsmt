@@ -1,0 +1,22 @@
+uuid: 2a891584-1584-48af-8337-c399794fb1fe
+langcode: fr
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - smt
+_core:
+  default_config_hash: erQSEZF2XUjNmgTl0uNRBzmg18ZGXwUcw2FhApoeuHk
+id: smt_content
+theme: smt
+region: content
+weight: 0
+provider: null
+plugin: system_main_block
+settings:
+  id: system_main_block
+  label: 'Contenu de la page principale'
+  label_display: '0'
+  provider: system
+visibility: {  }

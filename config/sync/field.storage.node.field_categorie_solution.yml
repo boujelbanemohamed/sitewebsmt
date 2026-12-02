@@ -1,0 +1,22 @@
+uuid: 0561e3fc-0240-4ab1-9532-56f748ed05dd
+langcode: fr
+status: true
+dependencies:
+  module:
+    - node
+    - taxonomy
+_core:
+  default_config_hash: MSfkfxo-2J530Y9f1VMrsHrZg8XBV1EktH2wBx6KeNI
+id: node.field_categorie_solution
+field_name: field_categorie_solution
+entity_type: node
+type: entity_reference
+settings:
+  target_type: taxonomy_term
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

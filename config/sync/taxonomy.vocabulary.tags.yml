@@ -1,0 +1,11 @@
+uuid: 5cdb7774-6e52-416f-96c2-ab52483d2197
+langcode: fr
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: PWTsHiwkIfp5TW-iTBc9AhBtvbYY6wrp3MopazQ-95o
+name: Étiquettes
+vid: tags
+description: 'Use tags to group content on similar topics into categories.'
+weight: 0
+new_revision: false

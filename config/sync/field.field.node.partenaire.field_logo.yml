@@ -1,0 +1,40 @@
+uuid: 1c601509-6b62-4fc0-8c19-2f675240ee73
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_logo
+    - node.type.partenaire
+  module:
+    - image
+_core:
+  default_config_hash: 8HETf-7JDU8j0mHuik-itsKUuVaBlYf3Tkr-Sg1kdGM
+id: node.partenaire.field_logo
+field_name: field_logo
+entity_type: node
+bundle: partenaire
+label: Logo
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:file'
+  handler_settings: {  }
+  file_directory: partenaires
+  file_extensions: 'svg png jpg jpeg webp'
+  max_filesize: ''
+  max_resolution: ''
+  min_resolution: ''
+  alt_field: true
+  alt_field_required: true
+  title_field: false
+  title_field_required: false
+  default_image:
+    uuid: null
+    alt: ''
+    title: ''
+    width: null
+    height: null
+field_type: image

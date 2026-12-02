@@ -1,0 +1,22 @@
+uuid: 2c5fbd6e-6f6d-4cc3-877a-12a51bf40bf1
+langcode: fr
+status: true
+dependencies:
+  module:
+    - help
+  theme:
+    - smt
+_core:
+  default_config_hash: VfPFqqxfkomud5CO8DUijw85QIl9GIxh_nIxLOYESxg
+id: smt_help
+theme: smt
+region: topbar
+weight: 0
+provider: null
+plugin: help_block
+settings:
+  id: help_block
+  label: Aide
+  label_display: '0'
+  provider: help
+visibility: {  }

@@ -1,0 +1,13 @@
+uuid: f8ca7f0b-7f84-46e5-a5ac-b88b3b91b6d7
+langcode: fr
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: dsGnWLVnuq1M2SjwUrXNgbYd5u773R6vcYgQzEx4dPM
+name: Page
+type: page
+description: 'Pages institutionnelles du site, composées de sections.'
+help: null
+new_revision: true
+preview_mode: 1
+display_submitted: false

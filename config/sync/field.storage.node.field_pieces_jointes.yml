@@ -1,0 +1,25 @@
+uuid: 0b9c0d55-3bcf-4f13-8b36-576e7f4eaa22
+langcode: fr
+status: true
+dependencies:
+  module:
+    - file
+    - node
+_core:
+  default_config_hash: c7jLvLdVQ9RMMsxZDJzDf5srSDoFpltkKRFJAKIEjQI
+id: node.field_pieces_jointes
+field_name: field_pieces_jointes
+entity_type: node
+type: file
+settings:
+  target_type: file
+  display_field: false
+  display_default: false
+  uri_scheme: public
+module: file
+locked: false
+cardinality: -1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -1,0 +1,31 @@
+uuid: 2ad7dc05-fdbd-49eb-b82c-55ff3f0cee48
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_pays
+    - node.type.partenaire
+    - taxonomy.vocabulary.pays
+_core:
+  default_config_hash: VvB_VvZ4mAC-I_0o0TSkWaTXnBeWfvYBrxg7JUPmEGY
+id: node.partenaire.field_pays
+field_name: field_pays
+entity_type: node
+bundle: partenaire
+label: Pays
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      pays: pays
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

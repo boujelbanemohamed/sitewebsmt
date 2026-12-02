@@ -1,0 +1,13 @@
+uuid: efb013ac-7bd1-4953-a556-ce9eedc1a908
+langcode: fr
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: KoQwwUtDKnN6UF8gZF5sGl-p3FhD1nJssiuVcvUTcbY
+name: Solution
+type: solution
+description: 'Une solution ou un service de Monétique Tunisie (carte bancaire, switch, certification…).'
+help: null
+new_revision: true
+preview_mode: 1
+display_submitted: false

@@ -1,0 +1,31 @@
+uuid: e908bb43-b5bd-429c-ac84-cc3fdd056fcf
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_categorie_solution
+    - node.type.solution
+    - taxonomy.vocabulary.categorie_solution
+_core:
+  default_config_hash: '-evmFq4lr_eS5KDbp2oPvQPG409vqipNDZWpPBqDvjc'
+id: node.solution.field_categorie_solution
+field_name: field_categorie_solution
+entity_type: node
+bundle: solution
+label: Catégorie
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      categorie_solution: categorie_solution
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

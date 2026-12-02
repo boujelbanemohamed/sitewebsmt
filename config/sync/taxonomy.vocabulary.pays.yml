@@ -1,0 +1,11 @@
+uuid: 5132a19b-0124-426d-8a40-291a5105b378
+langcode: fr
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: lpOEa-O6usEwY1dwzR4itfvh5dg8a_HI0jCE5bHCUzk
+name: Pays
+vid: pays
+description: 'Pays des partenaires internationaux.'
+weight: 0
+new_revision: false

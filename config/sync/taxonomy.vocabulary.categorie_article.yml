@@ -1,0 +1,11 @@
+uuid: fe5f9987-bece-47d3-b987-d4f084a1f4e2
+langcode: fr
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: IdPfZcqrLCS6El13lMu9_7JruTZ4tfZ2UVQHVcLGmPw
+name: "Catégorie d'actualité"
+vid: categorie_article
+description: "Actualités, Appels d'offres, Annonces, Évènements."
+weight: 0
+new_revision: false

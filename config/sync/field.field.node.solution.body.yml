@@ -1,0 +1,26 @@
+uuid: 7f1d2c7a-9692-481d-90b8-69cde974db6c
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.body
+    - node.type.solution
+  module:
+    - text
+_core:
+  default_config_hash: 33TjfP79_pI-yMw8yXw42lsz1IeL4OgY6Xif99OijVw
+id: node.solution.body
+field_name: body
+entity_type: node
+bundle: solution
+label: Description
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  display_summary: true
+  required_summary: false
+  allowed_formats: {  }
+field_type: text_with_summary

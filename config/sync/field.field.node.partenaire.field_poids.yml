@@ -1,0 +1,25 @@
+uuid: 03fa1b26-f5af-4741-8976-093b74a6d363
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_poids
+    - node.type.partenaire
+_core:
+  default_config_hash: kDrMZ3ZShwJRXauZMOzoJls160F5OuyTcyTJdzw0CzI
+id: node.partenaire.field_poids
+field_name: field_poids
+entity_type: node
+bundle: partenaire
+label: "Ordre d'affichage"
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

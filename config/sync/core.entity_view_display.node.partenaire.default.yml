@@ -1,0 +1,55 @@
+uuid: f44774f4-159f-4d75-a052-642e4c75c875
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.field.node.partenaire.field_categorie_partenaire
+    - field.field.node.partenaire.field_lien
+    - field.field.node.partenaire.field_logo
+    - field.field.node.partenaire.field_pays
+    - field.field.node.partenaire.field_poids
+    - node.type.partenaire
+  module:
+    - link
+    - svg_image
+    - user
+_core:
+  default_config_hash: tgZGQA8nS54n39LVpNY6QUAc5shVxK-Kr7G4wCJHp48
+id: node.partenaire.default
+targetEntityType: node
+bundle: partenaire
+mode: default
+content:
+  field_lien:
+    type: link
+    label: hidden
+    settings:
+      trim_length: 80
+      url_only: true
+      url_plain: false
+      rel: nofollow
+      target: _blank
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_logo:
+    type: image
+    label: hidden
+    settings:
+      image_link: ''
+      image_style: ''
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  field_categorie_partenaire: true
+  field_pays: true
+  field_poids: true
+  langcode: true

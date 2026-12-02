@@ -1,0 +1,21 @@
+uuid: c3c0794a-97cd-48bc-9a06-33e6fe2984a7
+langcode: fr
+status: true
+dependencies:
+  module:
+    - link
+    - node
+_core:
+  default_config_hash: 3bvAGpHobFna3oHpi0_AlcGexiMyZd2TEjf_oAgE2nY
+id: node.field_lien
+field_name: field_lien
+entity_type: node
+type: link
+settings: {  }
+module: link
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

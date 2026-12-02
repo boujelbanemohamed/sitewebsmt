@@ -1,0 +1,63 @@
+uuid: 14c42852-63de-4582-bfd2-5dd1979b96df
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.field.node.solution.body
+    - field.field.node.solution.field_accroche
+    - field.field.node.solution.field_categorie_solution
+    - field.field.node.solution.field_icone
+    - field.field.node.solution.field_image
+    - field.field.node.solution.field_poids
+    - field.field.node.solution.field_sections
+    - node.type.solution
+  module:
+    - entity_reference_revisions
+    - svg_image
+    - text
+    - user
+_core:
+  default_config_hash: nG-7Q3NAnORBwJWVsln-ta4dSpTtzlm-BqSoMZt0Y-U
+id: node.solution.default
+targetEntityType: node
+bundle: solution
+mode: default
+content:
+  body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_image:
+    type: image
+    label: hidden
+    settings:
+      image_link: ''
+      image_style: ''
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_sections:
+    type: entity_reference_revisions_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  field_accroche: true
+  field_categorie_solution: true
+  field_icone: true
+  field_poids: true
+  langcode: true

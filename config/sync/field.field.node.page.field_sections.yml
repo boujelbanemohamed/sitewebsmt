@@ -1,0 +1,28 @@
+uuid: ad357c75-2cf6-492e-92fa-c48204bd7679
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_sections
+    - node.type.page
+  module:
+    - entity_reference_revisions
+_core:
+  default_config_hash: tffr4v1vCm0rBmXf-7Uxv6mLlX8rbqzDlOEuYj25FGU
+id: node.page.field_sections
+field_name: field_sections
+entity_type: node
+bundle: page
+label: Sections
+description: 'Composez la page avec les sections disponibles.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles: null
+    negate: 0
+    target_bundles_drag_drop: {  }
+field_type: entity_reference_revisions

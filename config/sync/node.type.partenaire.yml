@@ -1,0 +1,13 @@
+uuid: 82fe0c12-1cd2-48a5-8549-d913127fe817
+langcode: fr
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: Yc4PClrAbIXrl2Z3Gc5TV_ZGQejPxi27t7_NcjCLrrI
+name: Partenaire
+type: partenaire
+description: 'Banque, institution ou client partenaire de Monétique Tunisie.'
+help: null
+new_revision: true
+preview_mode: 1
+display_submitted: false

@@ -1,0 +1,11 @@
+uuid: bee3951a-a191-4b1b-93c9-65336119f831
+langcode: fr
+status: true
+dependencies:
+  module:
+    - block_content
+id: block_content.token
+label: Token
+description: null
+targetEntityType: block_content
+cache: true

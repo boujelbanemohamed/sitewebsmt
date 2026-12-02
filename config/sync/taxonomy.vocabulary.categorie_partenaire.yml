@@ -1,0 +1,11 @@
+uuid: b57e9e48-09fd-4523-9afc-836caf6e9d4e
+langcode: fr
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: pKXWEu9nsBlt_SnIJMNJPIPk0sfQOOpl5CYg7eENkVg
+name: 'Catégorie de partenaire'
+vid: categorie_partenaire
+description: 'Banques tunisiennes, Banques étrangères, Partenaires, Clients privatifs.'
+weight: 0
+new_revision: false

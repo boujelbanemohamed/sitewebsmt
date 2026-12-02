@@ -1,0 +1,22 @@
+uuid: 07f4eec0-f1d1-4a85-85db-8f79075b855d
+langcode: fr
+status: true
+dependencies:
+  module:
+    - node
+    - taxonomy
+_core:
+  default_config_hash: pkQ2njcJ9HYYk7-4hpqIM8spEThJ9Deil-4tHaAMM_s
+id: node.field_pays
+field_name: field_pays
+entity_type: node
+type: entity_reference
+settings:
+  target_type: taxonomy_term
+module: core
+locked: false
+cardinality: -1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

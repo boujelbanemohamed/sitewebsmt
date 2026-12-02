@@ -1,0 +1,25 @@
+uuid: c4afdd4a-dbc6-41f0-8c55-ad36b1f0de6c
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_poids
+    - node.type.solution
+_core:
+  default_config_hash: 3LxJ3ib4OK6zUchysU5lB42CkI01WyIM2cfz6hd54oE
+id: node.solution.field_poids
+field_name: field_poids
+entity_type: node
+bundle: solution
+label: "Ordre d'affichage"
+description: "Les plus petits nombres s'affichent en premier."
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

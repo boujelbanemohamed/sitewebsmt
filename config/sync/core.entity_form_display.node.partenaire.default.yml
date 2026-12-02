@@ -1,0 +1,96 @@
+uuid: 02563d25-0c5e-4037-9909-3c1f10149bae
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.field.node.partenaire.field_categorie_partenaire
+    - field.field.node.partenaire.field_lien
+    - field.field.node.partenaire.field_logo
+    - field.field.node.partenaire.field_pays
+    - field.field.node.partenaire.field_poids
+    - image.style.thumbnail
+    - node.type.partenaire
+  module:
+    - link
+    - path
+    - svg_image
+_core:
+  default_config_hash: peHM1Z9F6IaruSrJ69TN655BFtDD1Hn51PRvLWs34hM
+id: node.partenaire.default
+targetEntityType: node
+bundle: partenaire
+mode: default
+content:
+  field_categorie_partenaire:
+    type: options_select
+    weight: 3
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_lien:
+    type: link_default
+    weight: 2
+    region: content
+    settings:
+      placeholder_url: 'https://'
+      placeholder_title: ''
+    third_party_settings: {  }
+  field_logo:
+    type: image_image
+    weight: 1
+    region: content
+    settings:
+      progress_indicator: throbber
+      preview_image_style: thumbnail
+    third_party_settings: {  }
+  field_pays:
+    type: options_buttons
+    weight: 4
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_poids:
+    type: number
+    weight: 5
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
+  langcode:
+    type: language_select
+    weight: 2
+    region: content
+    settings:
+      include_locked: true
+    third_party_settings: {  }
+  path:
+    type: path
+    weight: 6
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  status:
+    type: boolean_checkbox
+    weight: 7
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  title:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  url_redirects:
+    weight: 50
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+hidden:
+  created: true
+  promote: true
+  sticky: true
+  uid: true

@@ -1,0 +1,21 @@
+uuid: fe389e5a-f1bb-4baa-86db-42185466cc6d
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_chapo
+    - node.type.article
+_core:
+  default_config_hash: lT92PXVPCyddbi7AeVt5y0Cu0bZ6J4NNZVBtuCtpzUA
+id: node.article.field_chapo
+field_name: field_chapo
+entity_type: node
+bundle: article
+label: Chapô
+description: "Résumé affiché dans les listes d'actualités."
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

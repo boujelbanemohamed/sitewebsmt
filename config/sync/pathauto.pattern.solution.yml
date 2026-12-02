@@ -1,0 +1,26 @@
+uuid: 7726ea27-a519-4061-a9cc-a04c35f56475
+langcode: fr
+status: true
+dependencies:
+  config:
+    - node.type.solution
+  module:
+    - node
+_core:
+  default_config_hash: FDehAjp-PwD3dxDpo3sb32MSgd8xyWHg_fCX6FALlkA
+id: solution
+label: Solutions
+type: 'canonical_entities:node'
+pattern: '/solutions/[node:title]'
+selection_criteria:
+  c4dedb42-60ab-5ce8-ac00-cbc51263d2c0:
+    id: 'entity_bundle:node'
+    negate: false
+    context_mapping:
+      node: node
+    bundles:
+      solution: solution
+    uuid: c4dedb42-60ab-5ce8-ac00-cbc51263d2c0
+selection_logic: and
+weight: -8
+relationships: {  }
