@@ -1,0 +1,21 @@
+langcode: fr
+status: true
+dependencies:
+  module:
+  - node
+id: solution
+label: Solutions
+type: canonical_entities:node
+pattern: solutions/[node:title]
+selection_criteria:
+  c4dedb42-60ab-5ce8-ac00-cbc51263d2c0:
+    id: entity_bundle:node
+    negate: false
+    uuid: c4dedb42-60ab-5ce8-ac00-cbc51263d2c0
+    context_mapping:
+      node: node
+    bundles:
+      solution: solution
+selection_logic: and
+weight: -8
+relationships: {}

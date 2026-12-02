@@ -5,6 +5,7 @@ Reconstruction sous Drupal du site [monetiquetunisie.com](https://monetiquetunis
 - `docs/inventaire.md` — inventaire du site WordPress actuel
 - `docs/modele-contenu.md` — modèle de contenu Drupal cible
 - `web/themes/custom/smt` — thème du site
+- `recipes/smt_content` — recipe du modèle de contenu (types, taxonomies, champs, URLs)
 - `config/sync` — configuration Drupal exportée
 
 ## Prérequis (poste de développement)
@@ -23,6 +24,8 @@ ddev drush site:install standard --account-name=admin --site-name="Monétique Tu
 ddev drush theme:enable smt
 ddev drush config:set system.theme default smt -y
 ddev drush en admin_toolbar paragraphs pathauto redirect metatag webform -y
+ddev drush recipe /var/www/html/recipes/smt_content
+ddev drush cache:rebuild
 ddev launch
 ```
 

@@ -1,0 +1,21 @@
+langcode: fr
+status: true
+dependencies:
+  module:
+  - node
+id: article
+label: Actualités
+type: canonical_entities:node
+pattern: actualites/[node:title]
+selection_criteria:
+  f5437115-8efb-5306-8bde-6e145c6b33bb:
+    id: entity_bundle:node
+    negate: false
+    uuid: f5437115-8efb-5306-8bde-6e145c6b33bb
+    context_mapping:
+      node: node
+    bundles:
+      article: article
+selection_logic: and
+weight: -9
+relationships: {}

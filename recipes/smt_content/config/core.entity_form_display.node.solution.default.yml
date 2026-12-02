@@ -1,0 +1,113 @@
+langcode: fr
+status: true
+dependencies:
+  config:
+  - field.field.node.solution.body
+  - field.field.node.solution.field_accroche
+  - field.field.node.solution.field_categorie_solution
+  - field.field.node.solution.field_icone
+  - field.field.node.solution.field_image
+  - field.field.node.solution.field_poids
+  - field.field.node.solution.field_sections
+  - node.type.solution
+  module:
+  - entity_reference_revisions
+  - image
+  - paragraphs
+  - path
+  - text
+id: node.solution.default
+targetEntityType: node
+bundle: solution
+mode: default
+content:
+  title:
+    type: string_textfield
+    settings:
+      size: 60
+      placeholder: ''
+    weight: 0
+    region: content
+    third_party_settings: {}
+  field_accroche:
+    type: string_textarea
+    settings:
+      rows: 3
+      placeholder: ''
+    weight: 1
+    region: content
+    third_party_settings: {}
+  field_icone:
+    type: image_image
+    settings: &id001
+      progress_indicator: throbber
+      preview_image_style: thumbnail
+    weight: 2
+    region: content
+    third_party_settings: {}
+  field_image:
+    type: image_image
+    settings: *id001
+    weight: 3
+    region: content
+    third_party_settings: {}
+  body:
+    type: text_textarea_with_summary
+    settings:
+      rows: 9
+      summary_rows: 3
+      placeholder: ''
+      show_summary: false
+    weight: 4
+    region: content
+    third_party_settings: {}
+  field_sections:
+    type: paragraphs
+    settings:
+      title: Section
+      title_plural: Sections
+      edit_mode: closed
+      closed_mode: summary
+      autocollapse: none
+      closed_mode_threshold: 0
+      add_mode: modal
+      form_display_mode: default
+      default_paragraph_type: _none
+      features:
+        add_above: '0'
+        collapse_edit_all: collapse_edit_all
+        duplicate: duplicate
+    weight: 5
+    region: content
+    third_party_settings: {}
+  field_categorie_solution:
+    type: options_select
+    settings: {}
+    weight: 6
+    region: content
+    third_party_settings: {}
+  field_poids:
+    type: number
+    settings:
+      placeholder: ''
+    weight: 7
+    region: content
+    third_party_settings: {}
+  path:
+    type: path
+    settings: {}
+    weight: 8
+    region: content
+    third_party_settings: {}
+  status:
+    type: boolean_checkbox
+    settings:
+      display_label: true
+    weight: 9
+    region: content
+    third_party_settings: {}
+hidden:
+  created: true
+  promote: true
+  sticky: true
+  uid: true

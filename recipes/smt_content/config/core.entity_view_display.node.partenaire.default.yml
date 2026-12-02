@@ -1,0 +1,49 @@
+langcode: fr
+status: true
+dependencies:
+  config:
+  - field.field.node.partenaire.field_categorie_partenaire
+  - field.field.node.partenaire.field_lien
+  - field.field.node.partenaire.field_logo
+  - field.field.node.partenaire.field_pays
+  - field.field.node.partenaire.field_poids
+  - node.type.partenaire
+  module:
+  - image
+  - link
+  - options
+  - user
+id: node.partenaire.default
+targetEntityType: node
+bundle: partenaire
+mode: default
+content:
+  field_logo:
+    type: image
+    label: hidden
+    settings:
+      image_link: ''
+      image_style: ''
+      image_loading:
+        attribute: lazy
+    weight: 0
+    region: content
+    third_party_settings: {}
+  field_lien:
+    type: link
+    label: hidden
+    settings:
+      trim_length: 80
+      url_only: true
+      url_plain: false
+      rel: nofollow
+      target: _blank
+    weight: 1
+    region: content
+    third_party_settings: {}
+  links:
+    settings: {}
+    third_party_settings: {}
+    weight: 100
+    region: content
+hidden: {}

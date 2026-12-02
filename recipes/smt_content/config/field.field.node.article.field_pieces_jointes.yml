@@ -1,0 +1,26 @@
+langcode: fr
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_pieces_jointes
+  - node.type.article
+  module:
+  - file
+id: node.article.field_pieces_jointes
+field_name: field_pieces_jointes
+entity_type: node
+bundle: article
+label: Pièces jointes
+description: Cahiers des charges, avis d'appel d'offres…
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings:
+  handler: default:file
+  handler_settings: {}
+  file_directory: documents/[date:custom:Y]-[date:custom:m]
+  file_extensions: pdf doc docx xls xlsx ppt pptx zip
+  max_filesize: ''
+  description_field: true
+field_type: file

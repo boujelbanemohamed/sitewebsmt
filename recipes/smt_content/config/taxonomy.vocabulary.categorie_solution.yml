@@ -1,0 +1,8 @@
+langcode: fr
+status: true
+dependencies: {}
+name: Catégorie de solution
+vid: categorie_solution
+description: Classement des solutions Monétique Tunisie.
+weight: 0
+new_revision: false

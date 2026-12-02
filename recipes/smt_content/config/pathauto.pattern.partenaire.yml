@@ -1,0 +1,21 @@
+langcode: fr
+status: true
+dependencies:
+  module:
+  - node
+id: partenaire
+label: Partenaires
+type: canonical_entities:node
+pattern: partenaires/[node:title]
+selection_criteria:
+  1c2e5d38-fed7-5b55-b14f-2ce5c964f295:
+    id: entity_bundle:node
+    negate: false
+    uuid: 1c2e5d38-fed7-5b55-b14f-2ce5c964f295
+    context_mapping:
+      node: node
+    bundles:
+      partenaire: partenaire
+selection_logic: and
+weight: -7
+relationships: {}

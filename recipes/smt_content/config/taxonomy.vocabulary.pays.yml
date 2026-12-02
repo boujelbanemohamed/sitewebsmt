@@ -1,0 +1,8 @@
+langcode: fr
+status: true
+dependencies: {}
+name: Pays
+vid: pays
+description: Pays des partenaires internationaux.
+weight: 0
+new_revision: false

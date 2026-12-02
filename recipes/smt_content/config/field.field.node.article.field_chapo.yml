@@ -1,0 +1,18 @@
+langcode: fr
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_chapo
+  - node.type.article
+id: node.article.field_chapo
+field_name: field_chapo
+entity_type: node
+bundle: article
+label: Chapô
+description: Résumé affiché dans les listes d'actualités.
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string_long

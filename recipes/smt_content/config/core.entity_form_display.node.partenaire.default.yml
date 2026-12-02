@@ -1,0 +1,81 @@
+langcode: fr
+status: true
+dependencies:
+  config:
+  - field.field.node.partenaire.field_categorie_partenaire
+  - field.field.node.partenaire.field_lien
+  - field.field.node.partenaire.field_logo
+  - field.field.node.partenaire.field_pays
+  - field.field.node.partenaire.field_poids
+  - node.type.partenaire
+  module:
+  - image
+  - link
+  - options
+  - path
+id: node.partenaire.default
+targetEntityType: node
+bundle: partenaire
+mode: default
+content:
+  title:
+    type: string_textfield
+    settings:
+      size: 60
+      placeholder: ''
+    weight: 0
+    region: content
+    third_party_settings: {}
+  field_logo:
+    type: image_image
+    settings:
+      progress_indicator: throbber
+      preview_image_style: thumbnail
+    weight: 1
+    region: content
+    third_party_settings: {}
+  field_lien:
+    type: link_default
+    settings:
+      placeholder_url: https://
+      placeholder_title: ''
+    weight: 2
+    region: content
+    third_party_settings: {}
+  field_categorie_partenaire:
+    type: options_select
+    settings: {}
+    weight: 3
+    region: content
+    third_party_settings: {}
+  field_pays:
+    type: options_buttons
+    settings: {}
+    weight: 4
+    region: content
+    third_party_settings: {}
+  field_poids:
+    type: number
+    settings:
+      placeholder: ''
+    weight: 5
+    region: content
+    third_party_settings: {}
+  path:
+    type: path
+    settings: {}
+    weight: 6
+    region: content
+    third_party_settings: {}
+  status:
+    type: boolean_checkbox
+    settings:
+      display_label: true
+    weight: 7
+    region: content
+    third_party_settings: {}
+hidden:
+  created: true
+  promote: true
+  sticky: true
+  uid: true

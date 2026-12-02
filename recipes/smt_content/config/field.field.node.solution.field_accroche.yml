@@ -1,0 +1,18 @@
+langcode: fr
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_accroche
+  - node.type.solution
+id: node.solution.field_accroche
+field_name: field_accroche
+entity_type: node
+bundle: solution
+label: Accroche
+description: Phrase courte affichée dans le carrousel des solutions.
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string_long

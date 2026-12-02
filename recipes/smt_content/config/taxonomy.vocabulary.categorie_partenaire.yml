@@ -1,0 +1,8 @@
+langcode: fr
+status: true
+dependencies: {}
+name: Catégorie de partenaire
+vid: categorie_partenaire
+description: Banques tunisiennes, Banques étrangères, Partenaires, Clients privatifs.
+weight: 0
+new_revision: false

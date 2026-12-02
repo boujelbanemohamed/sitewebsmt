@@ -1,0 +1,56 @@
+langcode: fr
+status: true
+dependencies:
+  config:
+  - field.field.node.solution.body
+  - field.field.node.solution.field_accroche
+  - field.field.node.solution.field_categorie_solution
+  - field.field.node.solution.field_icone
+  - field.field.node.solution.field_image
+  - field.field.node.solution.field_poids
+  - field.field.node.solution.field_sections
+  - node.type.solution
+  module:
+  - entity_reference_revisions
+  - image
+  - paragraphs
+  - text
+  - user
+id: node.solution.default
+targetEntityType: node
+bundle: solution
+mode: default
+content:
+  field_image:
+    type: image
+    label: hidden
+    settings:
+      image_link: ''
+      image_style: ''
+      image_loading:
+        attribute: lazy
+    weight: 0
+    region: content
+    third_party_settings: {}
+  body:
+    type: text_default
+    label: hidden
+    settings: {}
+    weight: 1
+    region: content
+    third_party_settings: {}
+  field_sections:
+    type: entity_reference_revisions_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: ''
+    weight: 2
+    region: content
+    third_party_settings: {}
+  links:
+    settings: {}
+    third_party_settings: {}
+    weight: 100
+    region: content
+hidden: {}

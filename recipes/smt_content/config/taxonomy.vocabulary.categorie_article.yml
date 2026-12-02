@@ -1,0 +1,8 @@
+langcode: fr
+status: true
+dependencies: {}
+name: Catégorie d'actualité
+vid: categorie_article
+description: Actualités, Appels d'offres, Annonces, Évènements.
+weight: 0
+new_revision: false
