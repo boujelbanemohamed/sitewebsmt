@@ -29,6 +29,14 @@ ddev drush cache:rebuild
 ddev launch
 ```
 
+Puis ajouter dans `web/sites/default/settings.php` (avant l'inclusion de `settings.ddev.php`) :
+
+```php
+$settings['config_sync_directory'] = '../config/sync';
+```
+
+La configuration exportée va ainsi dans `config/sync`, hors de la racine web et versionnée dans Git (même réglage à faire sur le serveur de production).
+
 Le mot de passe admin est affiché à la fin de `site:install`.
 Pour obtenir un lien de connexion : `ddev drush user:login`.
 
