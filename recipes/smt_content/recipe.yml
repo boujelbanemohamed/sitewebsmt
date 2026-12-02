@@ -2,12 +2,6 @@ name: SMT — Modèle de contenu
 description: Types de contenu, taxonomies, champs et règles d'URL du site Monétique
   Tunisie.
 type: Content type
-recipes:
-- ../web/core/recipes/basic_html_format_editor
-- ../web/core/recipes/full_html_format_editor
-- ../web/core/recipes/page_content_type
-- ../web/core/recipes/article_content_type
-- ../web/core/recipes/article_tags
 install:
 - node
 - taxonomy
@@ -31,7 +25,21 @@ config:
   strict: false
   actions:
     core.entity_form_display.node.article.default:
+      createIfNotExists:
+        targetEntityType: node
+        bundle: article
+        mode: default
+        status: true
       setComponents:
+      - name: title
+        options:
+          type: string_textfield
+          settings: &id001
+            size: 60
+            placeholder: ''
+          weight: 0
+          region: content
+          third_party_settings: {}
       - name: field_chapo
         options:
           type: string_textarea
@@ -48,6 +56,26 @@ config:
           weight: 2
           region: content
           third_party_settings: {}
+      - name: field_image
+        options:
+          type: image_image
+          settings: &id002
+            progress_indicator: throbber
+            preview_image_style: thumbnail
+          weight: 3
+          region: content
+          third_party_settings: {}
+      - name: body
+        options:
+          type: text_textarea_with_summary
+          settings: &id003
+            rows: 9
+            summary_rows: 3
+            placeholder: ''
+            show_summary: false
+          weight: 4
+          region: content
+          third_party_settings: {}
       - name: field_pieces_jointes
         options:
           type: file_generic
@@ -56,8 +84,48 @@ config:
           weight: 6
           region: content
           third_party_settings: {}
+      - name: path
+        options:
+          type: path
+          settings: &id004 {}
+          weight: 30
+          region: content
+          third_party_settings: {}
+      - name: status
+        options:
+          type: boolean_checkbox
+          settings: &id005
+            display_label: true
+          weight: 31
+          region: content
+          third_party_settings: {}
     core.entity_view_display.node.article.default:
+      createIfNotExists:
+        targetEntityType: node
+        bundle: article
+        mode: default
+        status: true
       setComponents:
+      - name: field_image
+        options:
+          type: image
+          label: hidden
+          settings:
+            image_link: ''
+            image_style: ''
+            image_loading:
+              attribute: lazy
+          weight: 0
+          region: content
+          third_party_settings: {}
+      - name: body
+        options:
+          type: text_default
+          label: hidden
+          settings: &id006 {}
+          weight: 1
+          region: content
+          third_party_settings: {}
       - name: field_pieces_jointes
         options:
           type: file_default
@@ -68,14 +136,31 @@ config:
           region: content
           third_party_settings: {}
     core.entity_form_display.node.page.default:
+      createIfNotExists:
+        targetEntityType: node
+        bundle: page
+        mode: default
+        status: true
       setComponents:
+      - name: title
+        options:
+          type: string_textfield
+          settings: *id001
+          weight: 0
+          region: content
+          third_party_settings: {}
       - name: field_image_entete
         options:
           type: image_image
-          settings:
-            progress_indicator: throbber
-            preview_image_style: thumbnail
+          settings: *id002
           weight: 1
+          region: content
+          third_party_settings: {}
+      - name: body
+        options:
+          type: text_textarea_with_summary
+          settings: *id003
+          weight: 2
           region: content
           third_party_settings: {}
       - name: field_sections
@@ -98,8 +183,35 @@ config:
           weight: 3
           region: content
           third_party_settings: {}
+      - name: path
+        options:
+          type: path
+          settings: *id004
+          weight: 30
+          region: content
+          third_party_settings: {}
+      - name: status
+        options:
+          type: boolean_checkbox
+          settings: *id005
+          weight: 31
+          region: content
+          third_party_settings: {}
     core.entity_view_display.node.page.default:
+      createIfNotExists:
+        targetEntityType: node
+        bundle: page
+        mode: default
+        status: true
       setComponents:
+      - name: body
+        options:
+          type: text_default
+          label: hidden
+          settings: *id006
+          weight: 1
+          region: content
+          third_party_settings: {}
       - name: field_sections
         options:
           type: entity_reference_revisions_entity_view
