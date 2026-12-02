@@ -3,11 +3,11 @@ description: Types de contenu, taxonomies, champs et règles d'URL du site Moné
   Tunisie.
 type: Content type
 recipes:
-- basic_html_format_editor
-- full_html_format_editor
-- page_content_type
-- article_content_type
-- article_tags
+- ../web/core/recipes/basic_html_format_editor
+- ../web/core/recipes/full_html_format_editor
+- ../web/core/recipes/page_content_type
+- ../web/core/recipes/article_content_type
+- ../web/core/recipes/article_tags
 install:
 - node
 - taxonomy
