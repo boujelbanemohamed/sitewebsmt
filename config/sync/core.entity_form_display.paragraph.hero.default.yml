@@ -10,6 +10,7 @@ dependencies:
     - field.field.paragraph.hero.field_surtitre
     - field.field.paragraph.hero.field_texte
     - field.field.paragraph.hero.field_titre
+    - field.field.paragraph.hero.field_video
     - image.style.thumbnail
     - paragraphs.paragraphs_type.hero
   module:
@@ -90,6 +91,14 @@ content:
     settings:
       size: 60
       placeholder: ''
+    third_party_settings: {  }
+  field_video:
+    type: link_default
+    weight: 7
+    region: content
+    settings:
+      placeholder_url: ''
+      placeholder_title: ''
     third_party_settings: {  }
 hidden:
   created: true

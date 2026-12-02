@@ -1,0 +1,25 @@
+uuid: c52b1a7c-8c00-41d5-8dc4-5d67b2179c37
+langcode: fr
+status: true
+dependencies:
+  config:
+    - system.menu.footer-mt
+  module:
+    - system
+  theme:
+    - smt
+id: smt_menu_footer_mt
+theme: smt
+region: footer_first
+weight: 0
+provider: null
+plugin: 'system_menu_block:footer-mt'
+settings:
+  id: 'system_menu_block:footer-mt'
+  label: 'Monétique Tunisie'
+  label_display: visible
+  provider: system
+  level: 1
+  depth: 1
+  expand_all_items: false
+visibility: {  }

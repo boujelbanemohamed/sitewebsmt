@@ -1,4 +1,4 @@
-<section class="smt-section smt-bg--{{ smt.fond }} smt-figures">
+<section{% if smt.anchor %} id="{{ smt.anchor }}"{% endif %} class="smt-section smt-bg--{{ smt.fond }} smt-figures">
   <div class="smt-container">
     {% include '@smt/includes/section-head.html.twig' with { align: 'center' } %}
     {% if smt.elements %}

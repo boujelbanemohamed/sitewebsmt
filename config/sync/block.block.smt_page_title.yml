@@ -2,14 +2,16 @@ uuid: 574c8f5a-acc3-419e-9ceb-b15ab24fd728
 langcode: fr
 status: true
 dependencies:
+  module:
+    - system
   theme:
     - smt
 _core:
   default_config_hash: 6aOgWsNTXjqrDm98TXSAjP6qd2nCijD1xw45MrnbK-Y
 id: smt_page_title
 theme: smt
-region: topbar
-weight: -5
+region: content
+weight: -20
 provider: null
 plugin: page_title_block
 settings:
@@ -17,4 +19,8 @@ settings:
   label: 'Titre de la page'
   label_display: '0'
   provider: core
-visibility: {  }
+visibility:
+  request_path:
+    id: request_path
+    negate: true
+    pages: '<front>'

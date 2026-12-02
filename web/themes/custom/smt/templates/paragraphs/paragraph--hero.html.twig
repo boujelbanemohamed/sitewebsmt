@@ -1,5 +1,12 @@
-{# Bannière d'accueil — titre avec mots animés, boutons, points forts. #}
-<section class="smt-hero" data-smt-section="hero">
+{# Bannière d'accueil — fond bleu nuit ou vidéo, titre avec mots animés, boutons, points forts. #}
+<section class="smt-hero{{ smt.video ? ' smt-hero--video' }}" data-smt-section="hero">
+  {% if smt.video %}
+    <div class="smt-hero__bg" aria-hidden="true">
+      <iframe src="{{ smt.video.background }}" title="" tabindex="-1" allow="autoplay; encrypted-media" loading="eager"></iframe>
+    </div>
+  {% elseif smt.image %}
+    <div class="smt-hero__bg" aria-hidden="true"><img src="{{ smt.image.url }}" alt=""></div>
+  {% endif %}
   <div class="smt-container smt-hero__inner">
     <div class="smt-hero__content">
       {% if smt.surtitre %}<p class="smt-eyebrow">{{ smt.surtitre }}</p>{% endif %}
@@ -16,24 +23,17 @@
       {% if content.field_texte|render|striptags|trim %}
         <div class="smt-hero__text">{{ content.field_texte }}</div>
       {% endif %}
-      {% include '@smt/includes/buttons.html.twig' with { buttons: smt.buttons } only %}
+      {% include '@smt/includes/buttons.html.twig' with { buttons: smt.buttons, variant: 'light' } only %}
     </div>
-    {% if smt.image %}
-      <div class="smt-hero__media">
-        <img src="{{ smt.image.url }}" alt="{{ smt.image.alt }}" width="{{ smt.image.width }}" height="{{ smt.image.height }}" fetchpriority="high">
-      </div>
+    {% if smt.elements %}
+      <aside class="smt-hero__aside">
+        {% for el in smt.elements %}
+          <div class="smt-hero__card">
+            {% if el.icone %}<img src="{{ el.icone.url }}" alt="" width="40" height="40">{% endif %}
+            <p class="smt-hero__card-title">{{ el.titre }}</p>
+          </div>
+        {% endfor %}
+      </aside>
     {% endif %}
   </div>
-  {% if smt.elements %}
-    <div class="smt-container">
-      <ul class="smt-hero__features">
-        {% for el in smt.elements %}
-          <li class="smt-feature">
-            {% if el.icone %}<img class="smt-feature__icon" src="{{ el.icone.url }}" alt="" width="40" height="40">{% endif %}
-            <span>{{ el.titre }}</span>
-          </li>
-        {% endfor %}
-      </ul>
-    </div>
-  {% endif %}
 </section>

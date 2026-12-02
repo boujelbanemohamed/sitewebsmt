@@ -7,14 +7,16 @@
 #}
 {{ attach_library('smt/fonts') }}
 
-<header class="smt-header" role="banner">
+<header class="smt-header{{ smt_has_hero ? ' smt-header--overlay' }}" role="banner">
   {% if page.topbar %}
     <div class="smt-header__topbar">
       <div class="smt-container">{{ page.topbar }}</div>
     </div>
   {% endif %}
   <div class="smt-container smt-header__inner">
-    <div class="smt-header__brand">{{ page.branding }}</div>
+    <a class="smt-header__brand" href="{{ path('<front>') }}" rel="home">
+      <img src="{{ smt_logo }}" alt="{{ 'Monétique Tunisie — accueil'|t }}" width="132" height="55">
+    </a>
 
     <button class="smt-header__toggle" type="button" aria-expanded="false" aria-controls="smt-nav">
       <span class="visually-hidden">{{ 'Menu'|t }}</span>
@@ -33,11 +35,13 @@
 
 {{ page.highlighted }}
 
-<main id="main-content" class="smt-main" role="main">
+<main id="main-content" class="smt-main{{ smt_has_hero ? ' smt-main--hero' }}" role="main">
   {{ page.hero }}
 
-  {% if page.breadcrumb %}
-    <div class="smt-container smt-breadcrumb">{{ page.breadcrumb }}</div>
+  {% if page.breadcrumb and not smt_has_hero and not is_front %}
+    <div class="smt-page-head">
+      <div class="smt-container">{{ page.breadcrumb }}</div>
+    </div>
   {% endif %}
 
   {{ page.content }}
@@ -46,13 +50,23 @@
 <footer class="smt-footer" role="contentinfo">
   <div class="smt-container">
     <div class="smt-footer__grid">
-      <div class="smt-footer__brand">{{ page.footer_brand }}</div>
-      <div>{{ page.footer_first }}</div>
-      <div>{{ page.footer_second }}</div>
-      <div>{{ page.footer_third }}</div>
-      <div>{{ page.footer_fourth }}</div>
+      <div class="smt-footer__brand">
+        <img src="{{ smt_logo }}" alt="Monétique Tunisie" width="150" height="63" loading="lazy">
+        <p>{{ 'Monétique Tunisie est une société anonyme de droit privé tunisien spécialisée dans les solutions de paiement digital en Tunisie. Pionnière dans le secteur des solutions de paiement, Monétique Tunisie est le switch national monétique et Mobile.'|t }}</p>
+        <div class="smt-footer__badges">
+          <img src="{{ smt_theme_path }}/images/pci-dss.svg" alt="PCI DSS" height="40" loading="lazy" onerror="this.remove()">
+          <img src="{{ smt_theme_path }}/images/ServiceProviderBadge-1.png" alt="Visa — Service Provider" height="40" loading="lazy" onerror="this.remove()">
+        </div>
+        {{ page.footer_brand }}
+      </div>
+      <div class="smt-footer__col">{{ page.footer_first }}</div>
+      <div class="smt-footer__col">{{ page.footer_second }}</div>
+      <div class="smt-footer__col">{{ page.footer_third }}</div>
+      <div class="smt-footer__col">{{ page.footer_fourth }}</div>
+      <div class="smt-footer__col">{{ page.footer_fifth }}</div>
     </div>
     <div class="smt-footer__bottom">
+      <p>© {{ smt_year }} – Monétique Tunisie</p>
       {{ page.footer_bottom }}
     </div>
   </div>

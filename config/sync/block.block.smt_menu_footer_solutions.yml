@@ -1,0 +1,25 @@
+uuid: b3687a0e-5e3b-4e72-acee-c98a88faf769
+langcode: fr
+status: true
+dependencies:
+  config:
+    - system.menu.footer-solutions
+  module:
+    - system
+  theme:
+    - smt
+id: smt_menu_footer_solutions
+theme: smt
+region: footer_third
+weight: 0
+provider: null
+plugin: 'system_menu_block:footer-solutions'
+settings:
+  id: 'system_menu_block:footer-solutions'
+  label: 'Solutions bancaires'
+  label_display: visible
+  provider: system
+  level: 1
+  depth: 1
+  expand_all_items: false
+visibility: {  }

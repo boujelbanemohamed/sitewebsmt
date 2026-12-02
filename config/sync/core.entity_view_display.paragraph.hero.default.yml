@@ -10,6 +10,7 @@ dependencies:
     - field.field.paragraph.hero.field_surtitre
     - field.field.paragraph.hero.field_texte
     - field.field.paragraph.hero.field_titre
+    - field.field.paragraph.hero.field_video
     - paragraphs.paragraphs_type.hero
   module:
     - entity_reference_revisions
@@ -86,4 +87,5 @@ content:
     third_party_settings: {  }
     weight: 1
     region: content
-hidden: {  }
+hidden:
+  field_video: true

@@ -1,6 +1,6 @@
 uuid: ef3444ed-245a-47e1-8378-ae06a88eda05
 langcode: fr
-status: true
+status: false
 dependencies:
   module:
     - system

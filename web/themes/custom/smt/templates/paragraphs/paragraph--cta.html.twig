@@ -1,4 +1,4 @@
-<section class="smt-section smt-cta-wrap">
+<section{% if smt.anchor %} id="{{ smt.anchor }}"{% endif %} class="smt-section smt-cta-wrap">
   <div class="smt-container">
     <div class="smt-cta smt-bg--{{ smt.fond == 'blanc' ? 'clair' : smt.fond }}">
       <div class="smt-cta__text">

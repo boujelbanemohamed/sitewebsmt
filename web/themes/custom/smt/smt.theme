@@ -22,6 +22,22 @@ function smt_preprocess_html(array &$variables): void {
 }
 
 /**
+ * Implements hook_preprocess_page().
+ */
+function smt_preprocess_page(array &$variables): void {
+  $variables['smt_logo'] = '/' . \Drupal::service('extension.list.theme')->getPath('smt') . '/logo.svg';
+  $variables['smt_theme_path'] = '/' . \Drupal::service('extension.list.theme')->getPath('smt');
+  $variables['smt_year'] = date('Y');
+  // Page dont la première section est une bannière : en-tête transparent.
+  $node = \Drupal::routeMatch()->getParameter('node');
+  $variables['smt_has_hero'] = FALSE;
+  if ($node instanceof NodeInterface && $node->hasField('field_sections') && !$node->get('field_sections')->isEmpty()) {
+    $first = $node->get('field_sections')->first()->entity;
+    $variables['smt_has_hero'] = $first && $first->bundle() === 'hero';
+  }
+}
+
+/**
  * Implements hook_preprocess_paragraph().
  *
  * Prépare des variables simples (« smt ») pour les gabarits des sections :
@@ -42,6 +58,11 @@ function smt_preprocess_paragraph(array &$variables): void {
     'mots' => [],
     'video' => NULL,
   ];
+  // Ancre (ex. surtitre « Innovations » → #innovations) pour les liens internes.
+  $smt['anchor'] = $smt['surtitre'] ? \Drupal::service('transliteration')->transliterate(mb_strtolower($smt['surtitre']), 'fr') : NULL;
+  if ($smt['anchor']) {
+    $smt['anchor'] = trim(preg_replace('/[^a-z0-9]+/', '-', $smt['anchor']), '-');
+  }
 
   if ($paragraph->hasField('field_mots_animes')) {
     foreach ($paragraph->get('field_mots_animes') as $item) {
@@ -52,7 +73,19 @@ function smt_preprocess_paragraph(array &$variables): void {
   if ($paragraph->hasField('field_video') && !$paragraph->get('field_video')->isEmpty()) {
     $url = $paragraph->get('field_video')->first()->getUrl()->toString();
     if (preg_match('~(?:youtu\.be/|youtube\.com/(?:watch\?v=|embed/|shorts/))([\w-]{11})~', $url, $m)) {
-      $smt['video'] = ['type' => 'youtube', 'src' => 'https://www.youtube-nocookie.com/embed/' . $m[1]];
+      $smt['video'] = [
+        'type' => 'youtube',
+        'src' => 'https://www.youtube-nocookie.com/embed/' . $m[1],
+        // Version « fond animé » (muet, en boucle, sans contrôles) pour la bannière.
+        'background' => 'https://www.youtube-nocookie.com/embed/' . $m[1] . '?autoplay=1&mute=1&loop=1&controls=0&playsinline=1&modestbranding=1&rel=0&playlist=' . $m[1],
+      ];
+    }
+    elseif (preg_match('~vimeo\.com/(?:video/)?(\d+)~', $url, $m)) {
+      $smt['video'] = [
+        'type' => 'youtube',
+        'src' => 'https://player.vimeo.com/video/' . $m[1] . '?dnt=1',
+        'background' => 'https://player.vimeo.com/video/' . $m[1] . '?background=1&dnt=1',
+      ];
     }
     else {
       $smt['video'] = ['type' => 'file', 'src' => $url];

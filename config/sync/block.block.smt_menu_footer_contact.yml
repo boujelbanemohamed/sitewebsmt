@@ -1,0 +1,25 @@
+uuid: 4f79e8b3-820a-47fd-b5ab-901d902abdb8
+langcode: fr
+status: false
+dependencies:
+  config:
+    - system.menu.footer-contact
+  module:
+    - system
+  theme:
+    - smt
+id: smt_menu_footer_contact
+theme: smt
+region: topbar
+weight: 0
+provider: null
+plugin: 'system_menu_block:footer-contact'
+settings:
+  id: 'system_menu_block:footer-contact'
+  label: Contact
+  label_display: visible
+  provider: system
+  level: 1
+  depth: 1
+  expand_all_items: false
+visibility: {  }

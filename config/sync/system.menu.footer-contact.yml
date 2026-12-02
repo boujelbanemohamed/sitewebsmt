@@ -1,0 +1,8 @@
+uuid: 8d227897-ce8f-491d-8a35-189f9a3fc5f6
+langcode: fr
+status: true
+dependencies: {  }
+id: footer-contact
+label: Contact
+description: 'Menu du site Monétique Tunisie'
+locked: false

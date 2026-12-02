@@ -23,6 +23,17 @@
     },
   };
 
+  // En-tête transparent sur la bannière : fond plein dès qu'on défile.
+  Drupal.behaviors.smtHeaderScroll = {
+    attach(context) {
+      once('smt-header-scroll', '.smt-header--overlay', context).forEach((header) => {
+        const update = () => header.classList.toggle('is-scrolled', window.scrollY > 40);
+        update();
+        window.addEventListener('scroll', update, { passive: true });
+      });
+    },
+  };
+
   // Mots animés de la bannière.
   Drupal.behaviors.smtRotator = {
     attach(context) {

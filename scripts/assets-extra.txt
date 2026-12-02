@@ -1,0 +1,18 @@
+# Fichiers du site actuel utilisés par la page d'accueil, les solutions et le pied de page
+# (non référencés par l'API REST). Téléchargés par scripts/export-wordpress.sh.
+https://monetiquetunisie.com/wp-content/uploads/2025/06/taux-de-disponibilite-du-switch-national-monetique.png
+https://monetiquetunisie.com/wp-content/uploads/2025/06/taux-de-disponibilite-du-switch-national-monetique-mobile.png
+https://monetiquetunisie.com/wp-content/uploads/2025/06/Pin-sender-1.jpg
+https://monetiquetunisie.com/wp-content/uploads/2024/12/SoftPOS-2.png
+https://monetiquetunisie.com/wp-content/uploads/2024/11/Payfac-2.jpg
+https://monetiquetunisie.com/wp-content/uploads/2024/05/support-client.png.webp
+https://monetiquetunisie.com/wp-content/uploads/2024/04/credit-card-icon.svg
+https://monetiquetunisie.com/wp-content/uploads/2024/04/switch-icon.svg
+https://monetiquetunisie.com/wp-content/uploads/2024/04/switch-mobile-icon.svg
+https://monetiquetunisie.com/wp-content/uploads/2024/04/paysmart-icon.svg
+https://monetiquetunisie.com/wp-content/uploads/2024/04/certification-icon.svg
+https://monetiquetunisie.com/wp-content/uploads/2024/04/securite-fraude-et-monitoring-icon.svg
+https://monetiquetunisie.com/wp-content/uploads/2024/04/hebergement-securise-icon.svg
+https://monetiquetunisie.com/wp-content/uploads/2024/04/assitance-technique-icons.svg
+https://monetiquetunisie.com/wp-content/uploads/2024/04/ServiceProviderBadge-1.png
+https://monetiquetunisie.com/wp-content/uploads/2024/04/pci-dss.svg

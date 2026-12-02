@@ -1,4 +1,4 @@
-<section class="smt-section smt-bg--sombre smt-international">
+<section{% if smt.anchor %} id="{{ smt.anchor }}"{% endif %} class="smt-section smt-bg--sombre smt-international">
   <div class="smt-container smt-split">
     <div class="smt-split__text">
       {% include '@smt/includes/section-head.html.twig' %}

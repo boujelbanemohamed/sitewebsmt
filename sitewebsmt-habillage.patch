@@ -1,0 +1,1098 @@
+From 88ecbff17385fed247452820baf0a6b32bf2e59e Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 2 Dec 2026 16:20:37 +0100
+Subject: [PATCH] =?UTF-8?q?Habillage=20et=20page=20d'accueil=20:=20logo,?=
+ =?UTF-8?q?=20en-t=C3=AAte,=20pied=20de=20page,=20menus,=20script=20de=20c?=
+ =?UTF-8?q?onstruction?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+- logo SVG du site actuel, en-tête bleu nuit (transparent sur la bannière),
+  menu principal avec sous-menu Solutions, pied de page en 5 colonnes + badges
+- bannière avec vidéo de fond (YouTube/Vimeo), ancres de sections
+- scripts/build-site.php : menus, blocs, page d'accueil en 12 sections reprises
+  du site actuel, pages de premier niveau, icônes des solutions
+- scripts/assets-extra.txt : images de l'accueil, icônes et badges à exporter
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01MmnfAxEuhYjd87L2cBo7ZB
+---
+ scripts/assets-extra.txt                      |  18 +
+ scripts/build-site.php                        | 454 ++++++++++++++++++
+ scripts/export-wordpress.sh                   |   5 +-
+ web/themes/custom/smt/css/components.css      |  69 +--
+ web/themes/custom/smt/css/layout.css          | 105 +++-
+ web/themes/custom/smt/js/smt.js               |  11 +
+ web/themes/custom/smt/logo.svg                |   1 +
+ web/themes/custom/smt/smt.info.yml            |   5 +-
+ web/themes/custom/smt/smt.theme               |  35 +-
+ .../smt/templates/layout/page.html.twig       |  34 +-
+ .../paragraphs/paragraph--cards.html.twig     |   2 +-
+ .../paragraphs/paragraph--cta.html.twig       |   2 +-
+ .../paragraphs/paragraph--hero.html.twig      |  38 +-
+ .../paragraph--international.html.twig        |   2 +-
+ .../paragraph--key-figures.html.twig          |   2 +-
+ .../paragraph--media-text.html.twig           |   2 +-
+ 16 files changed, 695 insertions(+), 90 deletions(-)
+ create mode 100644 scripts/assets-extra.txt
+ create mode 100644 scripts/build-site.php
+ create mode 100644 web/themes/custom/smt/logo.svg
+
+diff --git a/scripts/assets-extra.txt b/scripts/assets-extra.txt
+new file mode 100644
+index 0000000..677bbf7
+--- /dev/null
++++ b/scripts/assets-extra.txt
+@@ -0,0 +1,18 @@
++# Fichiers du site actuel utilisés par la page d'accueil, les solutions et le pied de page
++# (non référencés par l'API REST). Téléchargés par scripts/export-wordpress.sh.
++https://monetiquetunisie.com/wp-content/uploads/2025/06/taux-de-disponibilite-du-switch-national-monetique.png
++https://monetiquetunisie.com/wp-content/uploads/2025/06/taux-de-disponibilite-du-switch-national-monetique-mobile.png
++https://monetiquetunisie.com/wp-content/uploads/2025/06/Pin-sender-1.jpg
++https://monetiquetunisie.com/wp-content/uploads/2024/12/SoftPOS-2.png
++https://monetiquetunisie.com/wp-content/uploads/2024/11/Payfac-2.jpg
++https://monetiquetunisie.com/wp-content/uploads/2024/05/support-client.png.webp
++https://monetiquetunisie.com/wp-content/uploads/2024/04/credit-card-icon.svg
++https://monetiquetunisie.com/wp-content/uploads/2024/04/switch-icon.svg
++https://monetiquetunisie.com/wp-content/uploads/2024/04/switch-mobile-icon.svg
++https://monetiquetunisie.com/wp-content/uploads/2024/04/paysmart-icon.svg
++https://monetiquetunisie.com/wp-content/uploads/2024/04/certification-icon.svg
++https://monetiquetunisie.com/wp-content/uploads/2024/04/securite-fraude-et-monitoring-icon.svg
++https://monetiquetunisie.com/wp-content/uploads/2024/04/hebergement-securise-icon.svg
++https://monetiquetunisie.com/wp-content/uploads/2024/04/assitance-technique-icons.svg
++https://monetiquetunisie.com/wp-content/uploads/2024/04/ServiceProviderBadge-1.png
++https://monetiquetunisie.com/wp-content/uploads/2024/04/pci-dss.svg
+diff --git a/scripts/build-site.php b/scripts/build-site.php
+new file mode 100644
+index 0000000..1df565a
+--- /dev/null
++++ b/scripts/build-site.php
+@@ -0,0 +1,454 @@
++<?php
++
++/**
++ * @file
++ * Construit l'habillage et les pages du site à partir du site actuel :
++ * menus, blocs du thème, page d'accueil en composants, pages de premier
++ * niveau, icônes des solutions. Relançable sans doublons.
++ *
++ * Usage : ddev drush php:script scripts/build-site.php
++ *
++ * Prérequis : recipes smt_content et smt_paragraphs appliquées, migration
++ * smt_migrate importée, export local à jour (bash scripts/export-wordpress.sh).
++ */
++
++declare(strict_types=1);
++
++use Drupal\block\Entity\Block;
++use Drupal\Core\Entity\Entity\EntityFormDisplay;
++use Drupal\field\Entity\FieldConfig;
++use Drupal\menu_link_content\Entity\MenuLinkContent;
++use Drupal\node\Entity\Node;
++use Drupal\paragraphs\Entity\Paragraph;
++use Drupal\smt_migrate\Plugin\migrate\process\RemoteFile;
++use Drupal\system\Entity\Menu;
++
++$etm = \Drupal::entityTypeManager();
++$say = static fn(string $m) => print("• $m\n");
++
++// ---------------------------------------------------------------------------
++// 0. Modules nécessaires.
++// ---------------------------------------------------------------------------
++\Drupal::service('module_installer')->install(['block', 'menu_link_content', 'menu_ui', 'breakpoint']);
++
++const WP = 'https://monetiquetunisie.com/wp-content/uploads/';
++
++/** Importe un fichier du site actuel (copie locale d'abord) et renvoie son ID. */
++function smt_file(string $path, string $dir = 'public://accueil'): ?int {
++  return RemoteFile::import(WP . $path, $dir);
++}
++
++/** Crée un paragraphe et renvoie la référence à insérer dans un champ. */
++function smt_p(string $type, array $values): array {
++  foreach (['field_texte'] as $text) {
++    if (isset($values[$text]) && is_string($values[$text])) {
++      $values[$text] = ['value' => $values[$text], 'format' => 'full_html'];
++    }
++  }
++  $p = Paragraph::create(['type' => $type] + $values);
++  $p->save();
++  return ['target_id' => $p->id(), 'target_revision_id' => $p->getRevisionId()];
++}
++
++/** Lien(s) pour un champ field_liens. */
++function smt_links(array $links): array {
++  $out = [];
++  foreach ($links as $title => $path) {
++    $uri = preg_match('~^https?://~', $path) ? $path : 'internal:' . $path;
++    $out[] = ['uri' => $uri, 'title' => $title];
++  }
++  return $out;
++}
++
++/** Image pour un champ image. */
++function smt_img(?int $fid, string $alt = ''): array {
++  return $fid ? [['target_id' => $fid, 'alt' => $alt]] : [];
++}
++
++/** Retrouve (ou crée) une page par son alias et la met à jour. */
++function smt_page(string $alias, string $title, array $sections = [], ?string $body = NULL): Node {
++  $path = \Drupal::service('path_alias.manager')->getPathByAlias($alias);
++  $node = NULL;
++  if (preg_match('~^/node/(\d+)$~', $path, $m)) {
++    $node = Node::load($m[1]);
++  }
++  if (!$node || $node->bundle() !== 'page') {
++    $node = Node::create(['type' => 'page', 'uid' => 1, 'status' => 1]);
++  }
++  $node->setTitle($title);
++  $node->set('field_sections', $sections);
++  if ($body !== NULL) {
++    $node->set('body', ['value' => $body, 'format' => 'full_html']);
++  }
++  $node->set('path', ['alias' => $alias, 'pathauto' => 0]);
++  $node->save();
++  return $node;
++}
++
++/** Retrouve un nœud par alias. */
++function smt_node_by_alias(string $alias): ?Node {
++  $path = \Drupal::service('path_alias.manager')->getPathByAlias($alias);
++  return preg_match('~^/node/(\d+)$~', $path, $m) ? Node::load($m[1]) : NULL;
++}
++
++// ---------------------------------------------------------------------------
++// 1. Vidéo de fond pour la bannière.
++// ---------------------------------------------------------------------------
++if (!FieldConfig::load('paragraph.hero.field_video')) {
++  FieldConfig::create([
++    'field_name' => 'field_video',
++    'entity_type' => 'paragraph',
++    'bundle' => 'hero',
++    'label' => 'Vidéo de fond (YouTube ou Vimeo)',
++    'settings' => ['title' => 0, 'link_type' => 17],
++  ])->save();
++  EntityFormDisplay::load('paragraph.hero.default')
++    ?->setComponent('field_video', ['type' => 'link_default', 'weight' => 7])
++    ->save();
++  $say('Champ « Vidéo de fond » ajouté à la bannière');
++}
++
++// ---------------------------------------------------------------------------
++// 2. Icônes des solutions (méga-menu du site actuel).
++// ---------------------------------------------------------------------------
++$icons = [
++  'carte-bancaire' => '2024/04/credit-card-icon.svg',
++  'switch-monetique' => '2024/04/switch-icon.svg',
++  'switch-mobile' => '2024/04/switch-mobile-icon.svg',
++  'agregateur-de-facturier' => '2024/04/paysmart-icon.svg',
++  'certification' => '2024/04/certification-icon.svg',
++  'securite-fraude-et-monitoring' => '2024/04/securite-fraude-et-monitoring-icon.svg',
++  'hebergement-securise' => '2024/04/hebergement-securise-icon.svg',
++  'assitance-technique' => '2024/04/assitance-technique-icons.svg',
++];
++$solutions = [];
++foreach ($icons as $slug => $icon) {
++  $node = smt_node_by_alias('/solutions/' . $slug);
++  if (!$node) {
++    continue;
++  }
++  $solutions[$slug] = $node;
++  if ($fid = smt_file($icon, 'public://solutions/icones')) {
++    $node->set('field_icone', [['target_id' => $fid, 'alt' => '']]);
++    $node->save();
++  }
++}
++$say(count($solutions) . ' solutions : icônes mises à jour');
++
++// ---------------------------------------------------------------------------
++// 3. Pages de premier niveau.
++// ---------------------------------------------------------------------------
++$todo = '<p><em>Contenu en cours de reprise depuis le site actuel.</em></p>';
++
++// Catégories pour les listes.
++$terms = static function (string $vid) use ($etm): array {
++  $out = [];
++  foreach ($etm->getStorage('taxonomy_term')->loadByProperties(['vid' => $vid]) as $t) {
++    $out[$t->label()] = (int) $t->id();
++  }
++  return $out;
++};
++$cat_articles = $terms('categorie_article');
++$cat_partenaires = $terms('categorie_partenaire');
++$tabs = array_values(array_filter($cat_articles, static fn($id, $name) => preg_match('/actualit|appel/i', $name), ARRAY_FILTER_USE_BOTH));
++
++smt_page('/solutions', 'Solutions', [
++  smt_p('solutions_carousel', [
++    'field_surtitre' => 'Solutions bancaires',
++    'field_titre' => 'Nos solutions',
++    'field_texte' => '<p>Monétique Tunisie accompagne les banques, les institutions financières et les fintechs avec des solutions de paiement digital fiables et sécurisées.</p>',
++  ]),
++]);
++smt_page('/actualites', 'Actualités', [
++  smt_p('news_tabs', [
++    'field_titre' => 'Actualités et appels d’offres',
++    'field_categories_article' => array_map(static fn($id) => ['target_id' => $id], $tabs),
++    'field_nombre' => 12,
++  ]),
++]);
++$partner_sections = [];
++foreach (['Banques tunisiennes', 'Banques étrangères', 'Partenaires', 'Clients privatifs'] as $name) {
++  if (isset($cat_partenaires[$name])) {
++    $partner_sections[] = smt_p('partners_carousel', [
++      'field_titre' => $name,
++      'field_categories_partenaire' => [['target_id' => $cat_partenaires[$name]]],
++    ]);
++  }
++}
++smt_page('/partenaires', 'Partenaires', $partner_sections);
++foreach ([
++  '/monetique-tunisie' => 'Monétique Tunisie',
++  '/expertise' => 'Expertise',
++  '/statistiques' => 'Statistiques',
++  '/faq' => 'FAQ',
++  '/contact' => 'Contact',
++  '/gouvernance' => 'Gouvernance',
++  '/mentions-legales' => 'Mentions légales',
++  '/protection-des-donnees' => 'Protection des données',
++  '/cookies' => 'Cookies',
++] as $alias => $title) {
++  // Ne pas écraser une page déjà complétée.
++  $existing = smt_node_by_alias($alias);
++  if (!$existing) {
++    smt_page($alias, $title, [], $todo);
++  }
++}
++$say('Pages de premier niveau prêtes');
++
++// ---------------------------------------------------------------------------
++// 4. Page d'accueil (reprise du site actuel, section par section).
++// ---------------------------------------------------------------------------
++$home = smt_page('/accueil', 'Accueil', [
++  smt_p('hero', [
++    'field_titre' => 'Solutions de paiement digital',
++    'field_mots_animes' => [['value' => 'innovantes'], ['value' => 'fiables'], ['value' => 'sécurisées']],
++    'field_texte' => '<p>Nous accompagnons nos partenaires et clients dans leur croissance en leur fournissant des solutions de paiement de qualité supérieure, tout en contribuant au développement continu du paysage des paiements digitaux en Tunisie et en Afrique.</p>',
++    'field_liens' => smt_links(['Nos solutions' => '/solutions', 'Expertise Monétique' => '/expertise', 'Innovations' => '/#innovations']),
++    'field_elements' => [smt_p('point_fort', [
++      'field_titre' => 'Leader des systèmes de paiement digital en Tunisie — Monétique Tunisie est le switch national monétique, mobile et agrégateur de facturier (Paysmart).',
++    ])],
++    'field_video' => [['uri' => 'https://www.youtube.com/watch?v=ux6knWTFiN4']],
++  ]),
++  smt_p('key_figures', [
++    'field_titre' => 'Chiffres clés',
++    'field_texte' => '<p>Septembre 2026</p>',
++    'field_elements' => [
++      smt_p('chiffre', ['field_valeur' => '135,6 M', 'field_titre' => 'Nombre d’opérations — ↑ 10,52 %']),
++      smt_p('chiffre', ['field_valeur' => '6,4 M', 'field_titre' => 'Nombre de cartes bancaires — ↑ 10,99 %']),
++      smt_p('chiffre', ['field_valeur' => '45 912', 'field_titre' => 'Nombre de TPE — ↑ 6,48 %']),
++      smt_p('chiffre', ['field_valeur' => '719 000', 'field_titre' => 'Nombre de wallets']),
++    ],
++    'field_liens' => smt_links(['Statistiques' => '/statistiques']),
++    'field_fond' => 'sombre',
++  ]),
++  smt_p('availability', [
++    'field_titre' => 'Taux de disponibilité du switch national Monétique',
++    'field_valeur' => '99,98 %',
++    'field_texte' => '<p>Avril 2025</p>',
++    'field_image' => smt_img(smt_file('2025/06/taux-de-disponibilite-du-switch-national-monetique.png'), 'Taux de disponibilité du switch national'),
++  ]),
++  smt_p('solutions_carousel', [
++    'field_titre' => 'Nos solutions',
++    'field_liens' => smt_links(['Toutes nos solutions' => '/solutions']),
++  ]),
++  smt_p('media_text', [
++    'field_surtitre' => 'Innovations',
++    'field_titre' => 'Simplifier vos paiements avec le Wallet',
++    'field_liens' => smt_links(['Plus d’informations' => '/%D8%B3%D9%87%D9%91%D9%84-%D8%AE%D9%84%D8%A7%D8%B5%D8%A7%D8%AA%D9%83-%D9%85%D8%B9-%D8%A7%D9%84%D9%80-wallet']),
++    'field_video' => [['uri' => 'https://player.vimeo.com/video/1057572276']],
++    'field_position_media' => 'droite',
++    'field_fond' => 'clair',
++  ]),
++  smt_p('media_text', [
++    'field_surtitre' => 'Découvrez nos innovations',
++    'field_titre' => 'PIN Sender : une solution rapide, sécurisée et écoresponsable',
++    'field_texte' => '<p>Avec PIN Sender, Monétique Tunisie offre une alternative moderne et sécurisée à l’envoi traditionnel des codes PIN. Cette solution 100 % digitale permet la transmission instantanée du code confidentiel (PIN) par SMS dès la réception de la carte. En éliminant l’usage du papier et les contraintes logistiques, elle facilite l’accès au service tout en réduisant son impact sur l’environnement. Une solution innovante qui allie performance, modernité et engagement responsable.</p>',
++    'field_image' => smt_img(smt_file('2025/06/Pin-sender-1.jpg'), 'PIN Sender'),
++    'field_position_media' => 'droite',
++    'field_fond' => 'blanc',
++  ]),
++  smt_p('media_text', [
++    'field_titre' => 'SoftPOS',
++    'field_texte' => '<p>Le SoftPos, également connu sous le nom de Tap to Pay ou Tap to Phone, est une solution basée sur un logiciel qui s’exécute sur des appareils permettant de transformer les smartphones et tablettes Android compatibles NFC en terminaux d’acceptation de paiement. Il représente une avancée significative dans le domaine des transactions électroniques, contrairement aux TPE classiques.</p>',
++    'field_image' => smt_img(smt_file('2024/12/SoftPOS-2.png'), 'SoftPOS'),
++    'field_position_media' => 'gauche',
++    'field_fond' => 'blanc',
++  ]),
++  smt_p('media_text', [
++    'field_titre' => 'Payfac',
++    'field_texte' => '<p>Un facilitateur de paiement, également appelé PayFac, est un prestataire de services qui permet aux commerçants de traiter les paiements par carte bancaire de manière rapide, efficace et sécurisée. Il agit comme un intermédiaire entre ses clients et les institutions financières. Il propose une solution de paiement facilement intégrable aux plateformes et aux systèmes de gestion existants.</p>',
++    'field_image' => smt_img(smt_file('2024/11/Payfac-2.jpg'), 'Payfac'),
++    'field_position_media' => 'droite',
++    'field_fond' => 'blanc',
++  ]),
++  smt_p('international', [
++    'field_surtitre' => 'Monétique Tunisie',
++    'field_titre' => 'Expertise à l’international',
++    'field_texte' => '<p>Monétique Tunisie dispose d’une expertise « monétique » particulièrement développée qu’elle a su mettre à profit de projets à forte valeur ajoutée, en Tunisie mais également au Maghreb (Algérie, Libye, Mauritanie) et en Afrique (Rwanda, Congo, Cap-Vert).</p><p>Monétique Tunisie est idéalement placée pour offrir des solutions parfaitement intégrées permettant de garantir un haut niveau de performance et de sécurité totale. Ainsi, Monétique Tunisie est partenaire de 14 banques africaines.</p>',
++    'field_liens' => smt_links(['Découvrez nos expertises' => '/expertise']),
++  ]),
++  smt_p('news_tabs', [
++    'field_titre' => 'Actualités',
++    'field_categories_article' => array_map(static fn($id) => ['target_id' => $id], $tabs),
++    'field_nombre' => 3,
++    'field_liens' => smt_links(['Toutes les actualités' => '/actualites']),
++  ]),
++  smt_p('cta', [
++    'field_surtitre' => 'Support client',
++    'field_titre' => 'Votre assistance à portée de main',
++    'field_texte' => '<p>Notre centre d’appel est à votre disposition pour répondre à toutes vos questions, vos demandes d’informations et vos besoins d’assistance technique. Nous sommes disponibles toute la semaine, 7j/7 et 24h/24.</p><p><strong>Adresse</strong> : Centre urbain Nord, Sana Center, bloc C – 1082 Tunis<br><strong>E-mail</strong> : <a href="mailto:direction.commerciale@monetiquetunisie.com">direction.commerciale@monetiquetunisie.com</a><br><strong>Numéro vert</strong> : <a href="tel:+21680100115">+216 80 100 115</a></p>',
++    'field_liens' => smt_links(['Nous contacter' => '/contact']),
++    'field_image' => smt_img(smt_file('2024/05/support-client.png.webp'), 'Support client'),
++    'field_fond' => 'clair',
++  ]),
++  smt_p('partners_carousel', [
++    'field_titre' => 'Partenaires et clients',
++    'field_liens' => smt_links(['Tous nos partenaires' => '/partenaires']),
++  ]),
++]);
++\Drupal::configFactory()->getEditable('system.site')
++  ->set('page.front', '/node/' . $home->id())
++  ->set('name', 'Monétique Tunisie')
++  ->set('slogan', 'Solutions de paiement digital innovantes, fiables, sécurisées')
++  ->save();
++$say('Page d\'accueil construite (12 sections) et définie comme page d\'accueil du site');
++
++// ---------------------------------------------------------------------------
++// 5. Menus.
++// ---------------------------------------------------------------------------
++$solution_links = [];
++foreach ($solutions as $slug => $node) {
++  $solution_links[$node->label()] = '/solutions/' . $slug;
++}
++
++$menus = [
++  'main' => ['Navigation principale', [
++    'Monétique Tunisie' => '/monetique-tunisie',
++    'Expertise' => '/expertise',
++    'Solutions' => ['/solutions', $solution_links],
++    'Statistiques' => '/statistiques',
++    'Actualités' => '/actualites',
++    'Contact' => '/contact',
++  ]],
++  'footer-mt' => ['Monétique Tunisie', [
++    'À propos' => '/monetique-tunisie',
++    'Partenaires' => '/partenaires',
++    'Statistiques' => '/statistiques',
++    'Gouvernance' => '/gouvernance',
++  ]],
++  'footer-expertise' => ['Expertise', [
++    'Monétique' => '/expertise',
++    'E-commerce' => '/expertise#e-commerce',
++    'Mobile payment' => '/expertise#mobile-payment',
++    'Sécurité' => '/expertise#securite',
++    'Formation & conseil' => '/expertise#formation-conseil',
++  ]],
++  'footer-solutions' => ['Solutions bancaires', $solution_links],
++  'footer-ressources' => ['Actualités', [
++    'Publications et évènements' => '/actualites',
++    'Appels d’offres' => '/actualites',
++    'FAQ' => '/faq',
++  ]],
++  'footer-contact' => ['Contact', [
++    'Formulaire de contact' => '/contact',
++    'Coordonnées & plan d’accès' => '/contact#coordonnees',
++  ]],
++  'footer' => ['Pied de page', [
++    'Mentions légales' => '/mentions-legales',
++    'Sécurité' => '/protection-des-donnees',
++    'Cookies' => '/cookies',
++  ]],
++];
++
++$link_storage = $etm->getStorage('menu_link_content');
++foreach ($menus as $menu_id => [$label, $items]) {
++  if (!Menu::load($menu_id)) {
++    Menu::create(['id' => $menu_id, 'label' => $label, 'description' => 'Menu du site Monétique Tunisie'])->save();
++  }
++  // Repartir d'un menu vide (relançable).
++  $link_storage->delete($link_storage->loadByProperties(['menu_name' => $menu_id]));
++  $weight = 0;
++  foreach ($items as $title => $target) {
++    $children = [];
++    if (is_array($target)) {
++      [$target, $children] = $target;
++    }
++    $parent = MenuLinkContent::create([
++      'title' => $title,
++      'link' => ['uri' => 'internal:' . $target],
++      'menu_name' => $menu_id,
++      'weight' => $weight++,
++      'expanded' => (bool) $children,
++    ]);
++    $parent->save();
++    $cw = 0;
++    foreach ($children as $ctitle => $ctarget) {
++      MenuLinkContent::create([
++        'title' => $ctitle,
++        'link' => ['uri' => 'internal:' . $ctarget],
++        'menu_name' => $menu_id,
++        'parent' => 'menu_link_content:' . $parent->uuid(),
++        'weight' => $cw++,
++      ])->save();
++    }
++  }
++}
++$say(count($menus) . ' menus construits');
++
++// ---------------------------------------------------------------------------
++// 6. Blocs du thème SMT.
++// ---------------------------------------------------------------------------
++$place = [
++  'smt_main_menu' => ['primary_menu', 0],
++  'smt_breadcrumbs' => ['breadcrumb', 0],
++  'smt_messages' => ['highlighted', 0],
++  'smt_page_title' => ['content', -20],
++  'smt_primary_local_tasks' => ['content', -19],
++  'smt_secondary_local_tasks' => ['content', -18],
++  'smt_primary_admin_actions' => ['content', -17],
++  'smt_help' => ['content', -16],
++  'smt_content' => ['content', 0],
++];
++$disable = ['smt_site_branding', 'smt_account_menu', 'smt_powered'];
++foreach ($etm->getStorage('block')->loadByProperties(['theme' => 'smt']) as $id => $block) {
++  if (isset($place[$id])) {
++    $block->setRegion($place[$id][0])->setWeight($place[$id][1])->enable();
++    if ($id === 'smt_main_menu') {
++      $block->set('settings', ['level' => 1, 'depth' => 2, 'expand_all_items' => TRUE] + $block->get('settings'));
++    }
++    $block->save();
++  }
++  elseif (in_array($id, $disable, TRUE)) {
++    $block->disable()->save();
++  }
++}
++// Le titre est déjà porté par la bannière sur l'accueil.
++if ($title_block = Block::load('smt_page_title')) {
++  $title_block->setVisibilityConfig('request_path', ['id' => 'request_path', 'pages' => '<front>', 'negate' => TRUE]);
++  $title_block->save();
++}
++// Menus du pied de page.
++$footer_blocks = [
++  'footer-mt' => ['footer_first', 'Monétique Tunisie', 'visible'],
++  'footer-expertise' => ['footer_second', 'Expertise', 'visible'],
++  'footer-solutions' => ['footer_third', 'Solutions bancaires', 'visible'],
++  'footer-ressources' => ['footer_fourth', 'Actualités', 'visible'],
++  'footer-contact' => ['footer_fifth', 'Contact', 'visible'],
++  'footer' => ['footer_bottom', 'Liens légaux', '0'],
++];
++foreach ($footer_blocks as $menu_id => [$region, $label, $display]) {
++  $id = 'smt_menu_' . str_replace('-', '_', $menu_id);
++  $block = Block::load($id) ?? Block::create([
++    'id' => $id,
++    'theme' => 'smt',
++    'plugin' => 'system_menu_block:' . $menu_id,
++  ]);
++  $block->setRegion($region);
++  $block->set('settings', [
++    'id' => 'system_menu_block:' . $menu_id,
++    'label' => $label,
++    'label_display' => $display,
++    'provider' => 'system',
++    'level' => 1,
++    'depth' => 1,
++    'expand_all_items' => FALSE,
++  ]);
++  $block->enable()->save();
++}
++$say('Blocs du thème placés (menu principal, pied de page, fil d\'Ariane)');
++
++// ---------------------------------------------------------------------------
++// 7. Badges du pied de page (copiés dans le thème, à versionner).
++// ---------------------------------------------------------------------------
++$theme_images = DRUPAL_ROOT . '/themes/custom/smt/images';
++@mkdir($theme_images, 0775, TRUE);
++foreach (['2024/04/pci-dss.svg', '2024/04/ServiceProviderBadge-1.png'] as $badge) {
++  $src = DRUPAL_ROOT . '/../private/wp-export/uploads/' . $badge;
++  if (is_file($src)) {
++    copy($src, $theme_images . '/' . basename($badge));
++  }
++}
++$say('Badges PCI DSS / Visa copiés dans le thème (web/themes/custom/smt/images)');
++
++drupal_flush_all_caches();
++$say('Terminé. Page d\'accueil : /');
+diff --git a/scripts/export-wordpress.sh b/scripts/export-wordpress.sh
+index 644f76d..37ad629 100755
+--- a/scripts/export-wordpress.sh
++++ b/scripts/export-wordpress.sh
+@@ -62,7 +62,10 @@ echo "→ Téléchargement des fichiers de wp-content/uploads"
+ # Dés-échappement JSON (\/ et \") avant extraction des URLs.
+ cat "$OUT"/*.json | sed 's#\\/#/#g; s#\\"#"#g' \
+   | grep -oE "https?://(www\.)?$HOST/wp-content/uploads/[^\"'<> )]+" \
+-  | sed 's/[?#].*//' | sort -u > "$WORK/files.txt"
++  | sed 's/[?#].*//' > "$WORK/files-raw.txt"
++# + fichiers de la page d'accueil, des icônes et du pied de page.
++grep -E '^https?://' scripts/assets-extra.txt >> "$WORK/files-raw.txt" || true
++sort -u "$WORK/files-raw.txt" > "$WORK/files.txt"
+ total=$(wc -l < "$WORK/files.txt" | tr -d ' ')
+ # Pour les fichiers : pas de réessai sur 404 (fichier réellement absent).
+ FILE_CURL="curl -fsS --retry 3 --retry-delay 3 --cacert $BUNDLE"
+diff --git a/web/themes/custom/smt/css/components.css b/web/themes/custom/smt/css/components.css
+index dd2eecd..d37e779 100644
+--- a/web/themes/custom/smt/css/components.css
++++ b/web/themes/custom/smt/css/components.css
+@@ -42,21 +42,44 @@
+ /* ---------- Bannière ---------- */
+ .smt-hero {
+   position: relative;
+-  padding-block: clamp(3rem, 9vw, 7rem) clamp(2rem, 5vw, 3.5rem);
++  min-height: min(92vh, 860px);
++  display: flex;
++  align-items: center;
++  padding-block: calc(92px + clamp(3rem, 8vw, 6rem)) clamp(3rem, 6vw, 5rem);
+   background:
+-    radial-gradient(circle at 85% 20%, rgba(27, 178, 232, 0.18), transparent 45%),
+-    linear-gradient(180deg, #f2f7fd 0%, var(--smt-white) 100%);
++    radial-gradient(circle at 80% 20%, rgba(27, 178, 232, 0.25), transparent 45%),
++    var(--smt-night);
++  color: rgba(255, 255, 255, 0.88);
+   overflow: hidden;
+ }
++.smt-hero__bg { position: absolute; inset: 0; pointer-events: none; }
++.smt-hero__bg iframe,
++.smt-hero__bg img {
++  position: absolute;
++  top: 50%;
++  left: 50%;
++  width: max(100%, 177.78vh);
++  height: max(100%, 56.25vw);
++  transform: translate(-50%, -50%);
++  border: 0;
++  object-fit: cover;
++}
++.smt-hero__bg::after {
++  content: "";
++  position: absolute;
++  inset: 0;
++  background: linear-gradient(90deg, rgba(10, 36, 78, 0.92) 0%, rgba(10, 36, 78, 0.7) 55%, rgba(10, 36, 78, 0.45) 100%);
++}
+ .smt-hero__inner {
++  position: relative;
+   display: grid;
+-  grid-template-columns: 1.1fr 0.9fr;
++  grid-template-columns: 1.4fr 0.6fr;
+   gap: 3rem;
+-  align-items: center;
++  align-items: end;
+ }
+-.smt-hero__title { font-size: clamp(2.4rem, 5.5vw, 4rem); line-height: 1.08; }
+-.smt-hero__text { font-size: 1.15rem; max-width: 560px; }
+-.smt-rotator { display: inline-grid; color: var(--smt-accent); }
++.smt-hero__title { font-size: clamp(2.4rem, 5.5vw, 4.25rem); line-height: 1.08; color: var(--smt-white); }
++.smt-hero__text { font-size: 1.15rem; max-width: 620px; }
++.smt-rotator { display: inline-grid; color: var(--smt-secondary); }
+ .smt-rotator__word {
+   grid-area: 1 / 1;
+   opacity: 0;
+@@ -64,26 +87,16 @@
+   transition: opacity 0.45s ease, transform 0.45s ease;
+ }
+ .smt-rotator__word.is-active { opacity: 1; transform: none; }
+-.smt-hero__features {
+-  display: grid;
+-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+-  gap: 1rem;
+-  list-style: none;
+-  margin: 3rem 0 0;
+-  padding: 0;
+-}
+-.smt-feature {
+-  display: flex;
+-  align-items: center;
+-  gap: 0.85rem;
+-  padding: 1rem 1.25rem;
+-  background: var(--smt-white);
+-  border-radius: var(--smt-radius);
+-  box-shadow: var(--smt-shadow);
+-  font-family: var(--smt-font-alt);
+-  font-weight: 500;
+-  color: var(--smt-night);
++.smt-hero__aside { display: grid; gap: 1rem; }
++.smt-hero__card {
++  padding: 1.5rem;
++  border-radius: var(--smt-radius-lg);
++  background: rgba(255, 255, 255, 0.08);
++  border: 1px solid rgba(255, 255, 255, 0.14);
++  backdrop-filter: blur(8px);
+ }
++.smt-hero__card-title { margin: 0; color: var(--smt-white); }
++.smt-hero__card-title strong { display: block; font-family: var(--smt-font-heading); font-size: 1.15rem; margin-bottom: 0.35rem; }
+ 
+ /* ---------- Chiffres clés ---------- */
+ .smt-figures__list {
+@@ -300,7 +313,7 @@ a.smt-card:focus { transform: translateY(-4px); box-shadow: var(--smt-shadow); c
+ 
+ /* ---------- Responsive ---------- */
+ @media (max-width: 1024px) {
+-  .smt-hero__inner,
++  .smt-hero__inner { grid-template-columns: 1fr; }
+   .smt-split,
+   .smt-cta { grid-template-columns: 1fr; }
+   .smt-split--media-gauche .smt-split__media { order: 0; }
+diff --git a/web/themes/custom/smt/css/layout.css b/web/themes/custom/smt/css/layout.css
+index 87bd135..3dc5e63 100644
+--- a/web/themes/custom/smt/css/layout.css
++++ b/web/themes/custom/smt/css/layout.css
+@@ -5,35 +5,62 @@
+   padding-inline: var(--smt-gutter);
+ }
+ 
+-/* En-tête */
++/* En-tête (fond bleu nuit, logo blanc — comme le site actuel) */
+ .smt-header {
+   position: sticky;
+   top: 0;
+   z-index: 100;
+-  background: var(--smt-white);
+-  box-shadow: 0 1px 0 rgba(4, 67, 125, 0.08);
++  background: var(--smt-night);
++  color: var(--smt-white);
++  transition: background 0.3s ease, box-shadow 0.3s ease;
+ }
++.smt-header--overlay { position: fixed; left: 0; right: 0; background: transparent; }
++.smt-header--overlay.is-scrolled,
++.smt-menu-open .smt-header { background: var(--smt-night); box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18); }
++.toolbar-fixed .smt-header--overlay,
++.toolbar-horizontal .smt-header--overlay { top: var(--drupal-displace-offset-top, 0); }
+ .smt-header__inner {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   gap: 2rem;
+-  min-height: 84px;
+-}
+-.smt-header__nav ul {
+-  display: flex;
+-  gap: 2rem;
+-  list-style: none;
+-  margin: 0;
+-  padding: 0;
++  min-height: 92px;
+ }
++.smt-header__brand img { display: block; width: 132px; height: auto; }
++.smt-header__nav ul { list-style: none; margin: 0; padding: 0; }
++.smt-header__nav > * > ul,
++.smt-header__nav ul.menu:first-of-type { display: flex; gap: 2.25rem; align-items: center; }
++.smt-header__nav li { position: relative; }
+ .smt-header__nav a {
+   font-family: var(--smt-font-alt);
+   font-weight: 500;
+-  color: var(--smt-night);
++  color: var(--smt-white);
++  padding-block: 0.5rem;
++  display: inline-block;
+ }
+ .smt-header__nav a:hover,
+-.smt-header__nav a.is-active { color: var(--smt-primary); }
++.smt-header__nav a.is-active { color: var(--smt-secondary); }
++/* Sous-menu (Solutions) */
++.smt-header__nav li ul {
++  position: absolute;
++  top: 100%;
++  left: -1.25rem;
++  min-width: 300px;
++  display: block !important;
++  padding: 0.75rem 0 !important;
++  background: var(--smt-white);
++  border-radius: var(--smt-radius);
++  box-shadow: 0 20px 40px rgba(10, 36, 78, 0.18);
++  opacity: 0;
++  visibility: hidden;
++  transform: translateY(8px);
++  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
++}
++.smt-header__nav li:hover > ul,
++.smt-header__nav li:focus-within > ul { opacity: 1; visibility: visible; transform: none; }
++.smt-header__nav li ul a { display: block; padding: 0.55rem 1.25rem; color: var(--smt-night); font-size: 0.95rem; }
++.smt-header__nav li ul a:hover { color: var(--smt-primary); background: var(--smt-surface); }
++.smt-header__nav .menu-item--expanded > a::after { content: " ▾"; font-size: 0.75em; }
+ 
+ .smt-header__toggle {
+   display: none;
+@@ -41,54 +68,84 @@
+   border: 0;
+   padding: 0.5rem;
+   cursor: pointer;
+-  color: var(--smt-primary);
++  color: var(--smt-white);
+ }
+ 
+ @media (max-width: 1024px) {
+   .smt-header__toggle { display: block; }
+   .smt-header__nav {
+     position: fixed;
+-    inset: 84px 0 0 0;
+-    background: var(--smt-white);
++    inset: 92px 0 0 0;
++    background: var(--smt-night);
+     padding: 2rem var(--smt-gutter);
+     transform: translateX(100%);
+     transition: transform 0.3s ease;
+     overflow-y: auto;
+   }
+   .smt-header__nav.is-open { transform: none; }
+-  .smt-header__nav ul { flex-direction: column; gap: 1.25rem; }
++  .smt-header__nav > * > ul,
++  .smt-header__nav ul.menu:first-of-type { flex-direction: column; align-items: flex-start; gap: 1rem; }
++  .smt-header__nav li ul {
++    position: static;
++    opacity: 1;
++    visibility: visible;
++    transform: none;
++    background: transparent;
++    box-shadow: none;
++    padding: 0.25rem 0 0 1rem !important;
++  }
++  .smt-header__nav li ul a { color: rgba(255, 255, 255, 0.8); padding: 0.35rem 0; }
+ }
+ 
+ /* Contenu */
+ .smt-main { min-height: 50vh; }
+ .smt-section { padding-block: var(--smt-section-y); }
+ 
++/* Fil d'Ariane / en-tête des pages internes */
++.smt-page-head { background: var(--smt-night); color: rgba(255, 255, 255, 0.8); padding-block: 1rem; }
++.smt-page-head a { color: rgba(255, 255, 255, 0.8); }
++.smt-page-head ol { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: 0; padding: 0; font-size: 0.9rem; }
++.smt-page-head li + li::before { content: "›"; margin-right: 0.5rem; opacity: 0.6; }
++
+ /* Pied de page */
+ .smt-footer {
+   background: var(--smt-night);
+-  color: rgba(255, 255, 255, 0.8);
++  color: rgba(255, 255, 255, 0.75);
+   padding-top: 4.5rem;
++  font-size: 0.95rem;
+ }
+-.smt-footer a { color: rgba(255, 255, 255, 0.8); }
++.smt-footer a { color: rgba(255, 255, 255, 0.75); }
+ .smt-footer a:hover { color: var(--smt-secondary); }
+ .smt-footer h2,
+-.smt-footer h3 { color: var(--smt-white); font-size: 1.05rem; }
++.smt-footer h3 { color: var(--smt-white); font-size: 1rem; margin-bottom: 1.1rem; }
+ .smt-footer ul { list-style: none; margin: 0; padding: 0; }
+ .smt-footer li { margin-bottom: 0.6rem; }
+ .smt-footer__grid {
+   display: grid;
+-  grid-template-columns: 1.4fr repeat(4, 1fr);
++  grid-template-columns: 1.6fr repeat(5, 1fr);
+   gap: 2.5rem;
+ }
++.smt-footer__brand img:first-child { width: 150px; height: auto; margin-bottom: 1.25rem; }
++.smt-footer__badges { display: flex; gap: 1rem; align-items: center; margin-top: 1.25rem; }
++.smt-footer__badges img { height: 40px; width: auto; }
+ .smt-footer__bottom {
++  display: flex;
++  flex-wrap: wrap;
++  justify-content: space-between;
++  align-items: center;
++  gap: 1rem;
+   margin-top: 3.5rem;
+   padding-block: 1.5rem;
+   border-top: 1px solid rgba(255, 255, 255, 0.12);
+   font-size: 0.9rem;
+ }
+-@media (max-width: 1024px) {
+-  .smt-footer__grid { grid-template-columns: repeat(2, 1fr); }
++.smt-footer__bottom p { margin: 0; }
++.smt-footer__bottom ul { display: flex; gap: 1.5rem; }
++.smt-footer__bottom li { margin: 0; }
++@media (max-width: 1200px) {
++  .smt-footer__grid { grid-template-columns: repeat(3, 1fr); }
++  .smt-footer__brand { grid-column: 1 / -1; max-width: 640px; }
+ }
+ @media (max-width: 767px) {
+-  .smt-footer__grid { grid-template-columns: 1fr; }
++  .smt-footer__grid { grid-template-columns: 1fr 1fr; }
+ }
+diff --git a/web/themes/custom/smt/js/smt.js b/web/themes/custom/smt/js/smt.js
+index 0990f1d..188ac49 100644
+--- a/web/themes/custom/smt/js/smt.js
++++ b/web/themes/custom/smt/js/smt.js
+@@ -23,6 +23,17 @@
+     },
+   };
+ 
++  // En-tête transparent sur la bannière : fond plein dès qu'on défile.
++  Drupal.behaviors.smtHeaderScroll = {
++    attach(context) {
++      once('smt-header-scroll', '.smt-header--overlay', context).forEach((header) => {
++        const update = () => header.classList.toggle('is-scrolled', window.scrollY > 40);
++        update();
++        window.addEventListener('scroll', update, { passive: true });
++      });
++    },
++  };
++
+   // Mots animés de la bannière.
+   Drupal.behaviors.smtRotator = {
+     attach(context) {
+diff --git a/web/themes/custom/smt/logo.svg b/web/themes/custom/smt/logo.svg
+new file mode 100644
+index 0000000..e51bfd5
+--- /dev/null
++++ b/web/themes/custom/smt/logo.svg
+@@ -0,0 +1 @@
++<svg width="165" height="69" viewBox="0 0 165 69" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M83.9926 29.2793C83.47 28.8704 82.8375 28.516 82.0674 28.2434C82.8925 26.4441 84.1301 24.8084 85.6977 23.4998V28.3252H83.9926V29.2793ZM156.214 36.0403H153.134V33.5867C153.134 32.8234 153.134 31.7602 154.674 31.7602C156.214 31.7602 156.214 32.8234 156.214 33.5867V36.0403ZM85.6702 42.1742H83.3325L82.4524 40.1841H85.6702V42.1742ZM115.153 46.3998C114.493 46.3998 113.805 46.0727 113.805 44.9277V33.5595C113.805 32.6326 114.52 32.1964 115.153 32.1964C116.555 32.1964 116.885 33.6685 116.885 35.0316V42.7467C116.885 44.3007 116.885 46.3998 115.153 46.3998ZM85.7527 47.7629L85.5877 47.3813C85.6152 47.3267 85.6702 47.245 85.6977 47.1904C85.6977 47.3813 85.7252 47.5721 85.7527 47.7629ZM96.6437 26.6077H103.409V22.4638H96.6437V26.6077ZM96.6437 50.4891H103.409V28.0525H96.6437V50.4891ZM126.704 28.0798V46.1545C126.704 48.8534 128.326 50.9526 131.544 50.9526C134.129 50.9526 135.477 49.8894 136.687 48.0083H136.77V50.4891H143.288V28.0525H136.522V43.401C136.522 43.919 136.522 45.5275 134.982 45.5275C133.442 45.5275 133.442 44.1916 133.442 43.401V28.0525H126.704M103.877 69C98.6788 69 93.6734 65.9739 91.5007 60.9577L86.6603 49.7803C87.6229 50.7345 89.1905 50.9526 90.9782 50.9526H94.251V46.3998H93.3709C92.4633 46.3998 92.4633 45.2276 92.4633 44.6823V32.6871H94.1409V28.3252H92.4633V23.4453H85.7527C86.7153 22.6547 87.7879 21.9731 88.9705 21.4824L136.715 1.09048C138.42 0.354405 140.235 0 141.995 0C147.193 0 152.199 3.02608 154.371 8.04228L163.915 30.0154C165.702 34.132 165.207 38.6847 162.979 42.256V42.1742H156.214V44.9822C156.214 45.7456 156.214 46.8088 154.674 46.8088C153.134 46.8088 153.134 45.7456 153.134 44.9822V40.1841H162.979V33.9957C162.979 31.3785 161.439 27.6164 154.674 27.6164C147.908 27.6164 146.368 31.3785 146.368 33.9957V44.5733C146.368 46.5362 147.221 49.0988 150.411 50.2983L123.624 61.7483V28.0798H116.858V30.1245H116.775C115.758 28.407 114.383 27.6436 111.935 27.6436C108.635 27.6436 107.012 29.7428 107.012 33.3414V44.3007C107.012 48.499 108.855 51.0071 112.045 51.0071C114.245 51.0071 115.95 50.0257 116.775 48.3082H116.858V64.6654L109.13 67.964C107.425 68.6456 105.637 69 103.877 69Z" fill="white"></path> <path d="M42.1334 55.6963H40.0982V54.4695H42.1334V55.6963ZM66.1155 55.6963H64.0803V54.4695H66.1155V55.6963ZM3.63 62.9207H1.45731V56.1052H0.0546875V54.4695H5.06013V56.1052H3.6575V62.9207M31.2974 62.9207H29.2623V58.2862C29.2623 58.0408 29.2623 57.6319 28.7947 57.6319C28.3272 57.6319 28.3272 58.1226 28.3272 58.2862V62.9207H26.292V56.1597H28.2722V56.9231H28.2997C28.6572 56.3506 29.0697 56.0234 29.8673 56.0234C30.8299 56.0234 31.3249 56.6504 31.3249 57.4683V62.9207M42.1334 62.9207H40.0982V56.1597H42.1334V62.9207ZM66.1155 62.9207H64.0803V56.1597H66.1155V62.9207ZM14.1359 63.057C13.1733 63.057 12.6783 62.43 12.6783 61.6121V56.1597H14.7135V60.7943C14.7135 61.0396 14.7135 61.4485 15.181 61.4485C15.6486 61.4485 15.6486 60.9578 15.6486 60.7943V56.1597H17.6837V62.9207H15.7311V62.1574H15.7036C15.3185 62.7299 14.906 63.057 14.1359 63.057ZM53.1069 63.057C51.3192 63.057 50.7692 62.3482 50.7692 61.2304V60.7943H52.5843V61.2032C52.5843 61.4758 52.6668 61.8029 53.1069 61.8029C53.4094 61.8029 53.5469 61.6121 53.5469 61.3122C53.5469 60.767 52.8318 60.4398 52.1718 59.9764C51.5117 59.5129 50.7967 58.9677 50.7967 57.959C50.7967 56.6777 51.7317 56.0234 53.0794 56.0234C54.427 56.0234 55.3346 56.5414 55.3346 57.7954V58.1498H53.5194V57.7954C53.5194 57.6319 53.5194 57.2775 53.0794 57.2775C52.8043 57.2775 52.6393 57.441 52.6393 57.7409C52.6393 58.2862 53.4369 58.586 54.0419 59.0768C54.7295 59.5402 55.4446 60.0582 55.4446 61.0941C55.4446 61.6121 55.3346 63.057 53.1069 63.057ZM77.419 57.2502C76.9515 57.2502 76.9514 57.5773 76.9514 57.7954V58.5315H77.8865V57.7954C77.859 57.5773 77.859 57.2502 77.419 57.2502ZM77.419 63.057C75.3838 63.057 74.9163 61.912 74.9163 61.1487V57.959C74.9163 57.1684 75.3838 56.0507 77.419 56.0507C79.4542 56.0507 79.9217 57.1957 79.9217 57.959V59.8128H76.9514V61.2577C76.9514 61.5031 76.9515 61.8029 77.419 61.8029C77.8865 61.8029 77.8865 61.4758 77.8865 61.2577V60.4126H79.9217V61.1214C79.9217 61.912 79.4542 63.057 77.419 63.057Z" fill="white"></path> <path d="M79.097 26.3897H75.3291L77.1718 21.6189H83.2773L79.097 26.3897ZM26.8974 50.4893H20.1318V35.4407C20.1318 34.6228 20.1318 33.0144 18.4816 33.0144C16.8315 33.0144 16.8315 34.9227 16.8315 35.4407V50.4893H10.0659V35.4407C10.0659 34.6228 10.0659 33.0144 8.41574 33.0144C6.7656 33.0144 6.7656 34.9227 6.7656 35.4407V50.4893H0V28.0527H6.51807V30.8334H6.60058C7.86569 28.7888 9.1308 27.6165 11.881 27.6165C14.0537 27.6165 16.0064 28.4889 16.5565 30.8334C17.8491 28.7888 18.8392 27.6165 21.9469 27.6165C25.2197 27.6165 26.8974 29.6612 26.8974 32.4146V50.4893ZM66.5559 50.4893H59.7903V35.1408C59.7903 34.3502 59.7903 33.0144 58.2501 33.0144C56.71 33.0144 56.71 34.6228 56.71 35.1408V50.4893H49.9444V28.0527H56.4625V30.5336H56.545C57.7551 28.6252 59.1027 27.5893 61.6879 27.5893C64.9057 27.5893 66.5284 29.6884 66.5284 32.3874V50.4893M38.5859 31.7603C37.0458 31.7603 37.0458 32.8236 37.0458 33.5869V44.9824C37.0458 45.7457 37.0458 46.8089 38.5859 46.8089C40.126 46.8089 40.126 45.7457 40.126 44.9824V33.5869C40.126 32.8236 40.126 31.7603 38.5859 31.7603ZM38.5859 50.9528C31.8203 50.9528 30.2802 47.1906 30.2802 44.5735V33.9958C30.2802 31.3787 31.8203 27.6165 38.5859 27.6165C45.3515 27.6165 46.8916 31.3787 46.8916 33.9958V44.5735C46.8916 47.1906 45.3515 50.9528 38.5859 50.9528ZM77.9144 31.7603C76.3742 31.7603 76.3742 32.8236 76.3742 33.5869V36.0405H79.4545V33.5869C79.4545 32.8236 79.4545 31.7603 77.9144 31.7603ZM77.9144 50.9528C71.1488 50.9528 69.6086 47.1906 69.6086 44.5735V33.9958C69.6086 31.3787 71.1488 27.6165 77.9144 27.6165C79.592 27.6165 80.9396 27.8346 82.0397 28.2435C82.8098 28.5162 83.4423 28.8706 83.9649 29.2795C85.6975 30.6153 86.1926 32.4964 86.1926 34.0231V40.2115H76.4017V45.0097C76.4017 45.773 76.4017 46.8362 77.9419 46.8362C79.482 46.8362 79.482 45.773 79.482 45.0097V42.2017H86.2476V44.6007C86.2476 45.4186 86.1101 46.3182 85.6975 47.1906C85.67 47.2724 85.6425 47.3269 85.615 47.3814C84.6525 49.2898 82.4523 50.9528 77.9144 50.9528Z" fill="white"></path> </svg>
+diff --git a/web/themes/custom/smt/smt.info.yml b/web/themes/custom/smt/smt.info.yml
+index eaf0c98..1c06164 100644
+--- a/web/themes/custom/smt/smt.info.yml
++++ b/web/themes/custom/smt/smt.info.yml
+@@ -20,6 +20,7 @@ regions:
+   footer_brand: 'Pied de page — Identité'
+   footer_first: 'Pied de page — Monétique Tunisie'
+   footer_second: 'Pied de page — Expertise'
+-  footer_third: 'Pied de page — Ressources'
+-  footer_fourth: 'Pied de page — Contact'
++  footer_third: 'Pied de page — Solutions bancaires'
++  footer_fourth: 'Pied de page — Ressources et actualités'
++  footer_fifth: 'Pied de page — Contact'
+   footer_bottom: 'Pied de page — Bas'
+diff --git a/web/themes/custom/smt/smt.theme b/web/themes/custom/smt/smt.theme
+index 862c320..91a3109 100644
+--- a/web/themes/custom/smt/smt.theme
++++ b/web/themes/custom/smt/smt.theme
+@@ -21,6 +21,22 @@ function smt_preprocess_html(array &$variables): void {
+   $variables['html_attributes']->setAttribute('dir', $language->getDirection());
+ }
+ 
++/**
++ * Implements hook_preprocess_page().
++ */
++function smt_preprocess_page(array &$variables): void {
++  $variables['smt_logo'] = '/' . \Drupal::service('extension.list.theme')->getPath('smt') . '/logo.svg';
++  $variables['smt_theme_path'] = '/' . \Drupal::service('extension.list.theme')->getPath('smt');
++  $variables['smt_year'] = date('Y');
++  // Page dont la première section est une bannière : en-tête transparent.
++  $node = \Drupal::routeMatch()->getParameter('node');
++  $variables['smt_has_hero'] = FALSE;
++  if ($node instanceof NodeInterface && $node->hasField('field_sections') && !$node->get('field_sections')->isEmpty()) {
++    $first = $node->get('field_sections')->first()->entity;
++    $variables['smt_has_hero'] = $first && $first->bundle() === 'hero';
++  }
++}
++
+ /**
+  * Implements hook_preprocess_paragraph().
+  *
+@@ -42,6 +58,11 @@ function smt_preprocess_paragraph(array &$variables): void {
+     'mots' => [],
+     'video' => NULL,
+   ];
++  // Ancre (ex. surtitre « Innovations » → #innovations) pour les liens internes.
++  $smt['anchor'] = $smt['surtitre'] ? \Drupal::service('transliteration')->transliterate(mb_strtolower($smt['surtitre']), 'fr') : NULL;
++  if ($smt['anchor']) {
++    $smt['anchor'] = trim(preg_replace('/[^a-z0-9]+/', '-', $smt['anchor']), '-');
++  }
+ 
+   if ($paragraph->hasField('field_mots_animes')) {
+     foreach ($paragraph->get('field_mots_animes') as $item) {
+@@ -52,7 +73,19 @@ function smt_preprocess_paragraph(array &$variables): void {
+   if ($paragraph->hasField('field_video') && !$paragraph->get('field_video')->isEmpty()) {
+     $url = $paragraph->get('field_video')->first()->getUrl()->toString();
+     if (preg_match('~(?:youtu\.be/|youtube\.com/(?:watch\?v=|embed/|shorts/))([\w-]{11})~', $url, $m)) {
+-      $smt['video'] = ['type' => 'youtube', 'src' => 'https://www.youtube-nocookie.com/embed/' . $m[1]];
++      $smt['video'] = [
++        'type' => 'youtube',
++        'src' => 'https://www.youtube-nocookie.com/embed/' . $m[1],
++        // Version « fond animé » (muet, en boucle, sans contrôles) pour la bannière.
++        'background' => 'https://www.youtube-nocookie.com/embed/' . $m[1] . '?autoplay=1&mute=1&loop=1&controls=0&playsinline=1&modestbranding=1&rel=0&playlist=' . $m[1],
++      ];
++    }
++    elseif (preg_match('~vimeo\.com/(?:video/)?(\d+)~', $url, $m)) {
++      $smt['video'] = [
++        'type' => 'youtube',
++        'src' => 'https://player.vimeo.com/video/' . $m[1] . '?dnt=1',
++        'background' => 'https://player.vimeo.com/video/' . $m[1] . '?background=1&dnt=1',
++      ];
+     }
+     else {
+       $smt['video'] = ['type' => 'file', 'src' => $url];
+diff --git a/web/themes/custom/smt/templates/layout/page.html.twig b/web/themes/custom/smt/templates/layout/page.html.twig
+index f0f5a2e..d3c4d11 100644
+--- a/web/themes/custom/smt/templates/layout/page.html.twig
++++ b/web/themes/custom/smt/templates/layout/page.html.twig
+@@ -7,14 +7,16 @@
+ #}
+ {{ attach_library('smt/fonts') }}
+ 
+-<header class="smt-header" role="banner">
++<header class="smt-header{{ smt_has_hero ? ' smt-header--overlay' }}" role="banner">
+   {% if page.topbar %}
+     <div class="smt-header__topbar">
+       <div class="smt-container">{{ page.topbar }}</div>
+     </div>
+   {% endif %}
+   <div class="smt-container smt-header__inner">
+-    <div class="smt-header__brand">{{ page.branding }}</div>
++    <a class="smt-header__brand" href="{{ path('<front>') }}" rel="home">
++      <img src="{{ smt_logo }}" alt="{{ 'Monétique Tunisie — accueil'|t }}" width="132" height="55">
++    </a>
+ 
+     <button class="smt-header__toggle" type="button" aria-expanded="false" aria-controls="smt-nav">
+       <span class="visually-hidden">{{ 'Menu'|t }}</span>
+@@ -33,11 +35,13 @@
+ 
+ {{ page.highlighted }}
+ 
+-<main id="main-content" class="smt-main" role="main">
++<main id="main-content" class="smt-main{{ smt_has_hero ? ' smt-main--hero' }}" role="main">
+   {{ page.hero }}
+ 
+-  {% if page.breadcrumb %}
+-    <div class="smt-container smt-breadcrumb">{{ page.breadcrumb }}</div>
++  {% if page.breadcrumb and not smt_has_hero and not is_front %}
++    <div class="smt-page-head">
++      <div class="smt-container">{{ page.breadcrumb }}</div>
++    </div>
+   {% endif %}
+ 
+   {{ page.content }}
+@@ -46,13 +50,23 @@
+ <footer class="smt-footer" role="contentinfo">
+   <div class="smt-container">
+     <div class="smt-footer__grid">
+-      <div class="smt-footer__brand">{{ page.footer_brand }}</div>
+-      <div>{{ page.footer_first }}</div>
+-      <div>{{ page.footer_second }}</div>
+-      <div>{{ page.footer_third }}</div>
+-      <div>{{ page.footer_fourth }}</div>
++      <div class="smt-footer__brand">
++        <img src="{{ smt_logo }}" alt="Monétique Tunisie" width="150" height="63" loading="lazy">
++        <p>{{ 'Monétique Tunisie est une société anonyme de droit privé tunisien spécialisée dans les solutions de paiement digital en Tunisie. Pionnière dans le secteur des solutions de paiement, Monétique Tunisie est le switch national monétique et Mobile.'|t }}</p>
++        <div class="smt-footer__badges">
++          <img src="{{ smt_theme_path }}/images/pci-dss.svg" alt="PCI DSS" height="40" loading="lazy" onerror="this.remove()">
++          <img src="{{ smt_theme_path }}/images/ServiceProviderBadge-1.png" alt="Visa — Service Provider" height="40" loading="lazy" onerror="this.remove()">
++        </div>
++        {{ page.footer_brand }}
++      </div>
++      <div class="smt-footer__col">{{ page.footer_first }}</div>
++      <div class="smt-footer__col">{{ page.footer_second }}</div>
++      <div class="smt-footer__col">{{ page.footer_third }}</div>
++      <div class="smt-footer__col">{{ page.footer_fourth }}</div>
++      <div class="smt-footer__col">{{ page.footer_fifth }}</div>
+     </div>
+     <div class="smt-footer__bottom">
++      <p>© {{ smt_year }} – Monétique Tunisie</p>
+       {{ page.footer_bottom }}
+     </div>
+   </div>
+diff --git a/web/themes/custom/smt/templates/paragraphs/paragraph--cards.html.twig b/web/themes/custom/smt/templates/paragraphs/paragraph--cards.html.twig
+index 62b22d7..bf288e8 100644
+--- a/web/themes/custom/smt/templates/paragraphs/paragraph--cards.html.twig
++++ b/web/themes/custom/smt/templates/paragraphs/paragraph--cards.html.twig
+@@ -1,4 +1,4 @@
+-<section class="smt-section smt-bg--{{ smt.fond }} smt-cards">
++<section{% if smt.anchor %} id="{{ smt.anchor }}"{% endif %} class="smt-section smt-bg--{{ smt.fond }} smt-cards">
+   <div class="smt-container">
+     {% include '@smt/includes/section-head.html.twig' with { align: 'center' } %}
+     <div class="smt-grid smt-grid--3">
+diff --git a/web/themes/custom/smt/templates/paragraphs/paragraph--cta.html.twig b/web/themes/custom/smt/templates/paragraphs/paragraph--cta.html.twig
+index 4e912e6..2916f69 100644
+--- a/web/themes/custom/smt/templates/paragraphs/paragraph--cta.html.twig
++++ b/web/themes/custom/smt/templates/paragraphs/paragraph--cta.html.twig
+@@ -1,4 +1,4 @@
+-<section class="smt-section smt-cta-wrap">
++<section{% if smt.anchor %} id="{{ smt.anchor }}"{% endif %} class="smt-section smt-cta-wrap">
+   <div class="smt-container">
+     <div class="smt-cta smt-bg--{{ smt.fond == 'blanc' ? 'clair' : smt.fond }}">
+       <div class="smt-cta__text">
+diff --git a/web/themes/custom/smt/templates/paragraphs/paragraph--hero.html.twig b/web/themes/custom/smt/templates/paragraphs/paragraph--hero.html.twig
+index 1e8b11e..07bd741 100644
+--- a/web/themes/custom/smt/templates/paragraphs/paragraph--hero.html.twig
++++ b/web/themes/custom/smt/templates/paragraphs/paragraph--hero.html.twig
+@@ -1,5 +1,12 @@
+-{# Bannière d'accueil — titre avec mots animés, boutons, points forts. #}
+-<section class="smt-hero" data-smt-section="hero">
++{# Bannière d'accueil — fond bleu nuit ou vidéo, titre avec mots animés, boutons, points forts. #}
++<section class="smt-hero{{ smt.video ? ' smt-hero--video' }}" data-smt-section="hero">
++  {% if smt.video %}
++    <div class="smt-hero__bg" aria-hidden="true">
++      <iframe src="{{ smt.video.background }}" title="" tabindex="-1" allow="autoplay; encrypted-media" loading="eager"></iframe>
++    </div>
++  {% elseif smt.image %}
++    <div class="smt-hero__bg" aria-hidden="true"><img src="{{ smt.image.url }}" alt=""></div>
++  {% endif %}
+   <div class="smt-container smt-hero__inner">
+     <div class="smt-hero__content">
+       {% if smt.surtitre %}<p class="smt-eyebrow">{{ smt.surtitre }}</p>{% endif %}
+@@ -16,24 +23,17 @@
+       {% if content.field_texte|render|striptags|trim %}
+         <div class="smt-hero__text">{{ content.field_texte }}</div>
+       {% endif %}
+-      {% include '@smt/includes/buttons.html.twig' with { buttons: smt.buttons } only %}
++      {% include '@smt/includes/buttons.html.twig' with { buttons: smt.buttons, variant: 'light' } only %}
+     </div>
+-    {% if smt.image %}
+-      <div class="smt-hero__media">
+-        <img src="{{ smt.image.url }}" alt="{{ smt.image.alt }}" width="{{ smt.image.width }}" height="{{ smt.image.height }}" fetchpriority="high">
+-      </div>
+-    {% endif %}
+-  </div>
+-  {% if smt.elements %}
+-    <div class="smt-container">
+-      <ul class="smt-hero__features">
++    {% if smt.elements %}
++      <aside class="smt-hero__aside">
+         {% for el in smt.elements %}
+-          <li class="smt-feature">
+-            {% if el.icone %}<img class="smt-feature__icon" src="{{ el.icone.url }}" alt="" width="40" height="40">{% endif %}
+-            <span>{{ el.titre }}</span>
+-          </li>
++          <div class="smt-hero__card">
++            {% if el.icone %}<img src="{{ el.icone.url }}" alt="" width="40" height="40">{% endif %}
++            <p class="smt-hero__card-title">{{ el.titre }}</p>
++          </div>
+         {% endfor %}
+-      </ul>
+-    </div>
+-  {% endif %}
++      </aside>
++    {% endif %}
++  </div>
+ </section>
+diff --git a/web/themes/custom/smt/templates/paragraphs/paragraph--international.html.twig b/web/themes/custom/smt/templates/paragraphs/paragraph--international.html.twig
+index 113ba4f..253f85b 100644
+--- a/web/themes/custom/smt/templates/paragraphs/paragraph--international.html.twig
++++ b/web/themes/custom/smt/templates/paragraphs/paragraph--international.html.twig
+@@ -1,4 +1,4 @@
+-<section class="smt-section smt-bg--sombre smt-international">
++<section{% if smt.anchor %} id="{{ smt.anchor }}"{% endif %} class="smt-section smt-bg--sombre smt-international">
+   <div class="smt-container smt-split">
+     <div class="smt-split__text">
+       {% include '@smt/includes/section-head.html.twig' %}
+diff --git a/web/themes/custom/smt/templates/paragraphs/paragraph--key-figures.html.twig b/web/themes/custom/smt/templates/paragraphs/paragraph--key-figures.html.twig
+index 67508e5..56dd871 100644
+--- a/web/themes/custom/smt/templates/paragraphs/paragraph--key-figures.html.twig
++++ b/web/themes/custom/smt/templates/paragraphs/paragraph--key-figures.html.twig
+@@ -1,4 +1,4 @@
+-<section class="smt-section smt-bg--{{ smt.fond }} smt-figures">
++<section{% if smt.anchor %} id="{{ smt.anchor }}"{% endif %} class="smt-section smt-bg--{{ smt.fond }} smt-figures">
+   <div class="smt-container">
+     {% include '@smt/includes/section-head.html.twig' with { align: 'center' } %}
+     {% if smt.elements %}
+diff --git a/web/themes/custom/smt/templates/paragraphs/paragraph--media-text.html.twig b/web/themes/custom/smt/templates/paragraphs/paragraph--media-text.html.twig
+index 532810f..884ecc1 100644
+--- a/web/themes/custom/smt/templates/paragraphs/paragraph--media-text.html.twig
++++ b/web/themes/custom/smt/templates/paragraphs/paragraph--media-text.html.twig
+@@ -1,4 +1,4 @@
+-<section class="smt-section smt-bg--{{ smt.fond }} smt-media-text">
++<section{% if smt.anchor %} id="{{ smt.anchor }}"{% endif %} class="smt-section smt-bg--{{ smt.fond }} smt-media-text">
+   <div class="smt-container smt-split smt-split--media-{{ smt.position }}">
+     <div class="smt-split__text">
+       {% include '@smt/includes/section-head.html.twig' %}
+-- 
+2.43.0
+

@@ -1,0 +1,25 @@
+uuid: 9ef279cd-2f20-4ade-b31a-5bce4b2eb9fc
+langcode: fr
+status: true
+dependencies:
+  config:
+    - system.menu.footer-ressources
+  module:
+    - system
+  theme:
+    - smt
+id: smt_menu_footer_ressources
+theme: smt
+region: footer_fourth
+weight: 0
+provider: null
+plugin: 'system_menu_block:footer-ressources'
+settings:
+  id: 'system_menu_block:footer-ressources'
+  label: Actualités
+  label_display: visible
+  provider: system
+  level: 1
+  depth: 1
+  expand_all_items: false
+visibility: {  }

@@ -4,11 +4,11 @@ langcode: fr
 uuid: b0b2eaf0-3b6d-4089-98ee-497bc62b01fd
 name: 'Monétique Tunisie'
 mail: admin@example.com
-slogan: ''
+slogan: 'Solutions de paiement digital innovantes, fiables, sécurisées'
 page:
   403: ''
   404: ''
-  front: /node
+  front: /node/90
 admin_compact_mode: false
 weight_select_max: 100
 default_langcode: fr

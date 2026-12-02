@@ -62,7 +62,10 @@ echo "→ Téléchargement des fichiers de wp-content/uploads"
 # Dés-échappement JSON (\/ et \") avant extraction des URLs.
 cat "$OUT"/*.json | sed 's#\\/#/#g; s#\\"#"#g' \
   | grep -oE "https?://(www\.)?$HOST/wp-content/uploads/[^\"'<> )]+" \
-  | sed 's/[?#].*//' | sort -u > "$WORK/files.txt"
+  | sed 's/[?#].*//' > "$WORK/files-raw.txt"
+# + fichiers de la page d'accueil, des icônes et du pied de page.
+grep -E '^https?://' scripts/assets-extra.txt >> "$WORK/files-raw.txt" || true
+sort -u "$WORK/files-raw.txt" > "$WORK/files.txt"
 total=$(wc -l < "$WORK/files.txt" | tr -d ' ')
 # Pour les fichiers : pas de réessai sur 404 (fichier réellement absent).
 FILE_CURL="curl -fsS --retry 3 --retry-delay 3 --cacert $BUNDLE"
