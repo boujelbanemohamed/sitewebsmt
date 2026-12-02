@@ -4,10 +4,11 @@ migration_tags:
   - smt
 source:
   plugin: url
-  data_fetcher_plugin: http
+  data_fetcher_plugin: file
   data_parser_plugin: json
   urls:
-    - 'https://monetiquetunisie.com/wp-json/wp/v2/posts?per_page=100&_embed=wp:featuredmedia'
+    # Export produit par scripts/export-wordpress.sh
+    - '/var/www/html/private/wp-export/posts.json'
   item_selector: ''
   constants:
     slash: '/'

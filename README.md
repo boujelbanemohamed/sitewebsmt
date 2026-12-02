@@ -69,11 +69,12 @@ La racine web du domaine doit pointer vers le dossier `web/`.
 
 ## Migration du contenu WordPress
 
-Le module `smt_migrate` reprend le contenu du site actuel via son API REST publique
+Le module `smt_migrate` reprend le contenu du site actuel, exporté depuis son API REST publique
 (solutions, partenaires, actualités / appels d'offres, catégories, images et documents).
 Les URLs du site actuel sont conservées (`/solutions/…`, articles à la racine).
 
 ```bash
+bash scripts/export-wordpress.sh          # sur le Mac : exporte données + fichiers dans private/wp-export
 ddev drush en smt_migrate -y
 ddev drush migrate:status --tag=smt       # état des migrations
 ddev drush migrate:import --tag=smt       # importer (relançable sans doublons)

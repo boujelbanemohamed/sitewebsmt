@@ -63,13 +63,23 @@ class RemoteFile extends ProcessPluginBase {
       return (int) reset($existing)->id();
     }
 
-    try {
-      $response = \Drupal::httpClient()->get($url, ['timeout' => 60]);
-      $data = (string) $response->getBody();
+    // Copie locale produite par scripts/export-wordpress.sh, sinon téléchargement.
+    $data = NULL;
+    if (preg_match('~/wp-content/uploads/(.+)$~', $url, $m)) {
+      $local = DRUPAL_ROOT . '/../private/wp-export/uploads/' . rawurldecode($m[1]);
+      if (is_file($local)) {
+        $data = file_get_contents($local);
+      }
     }
-    catch (\Throwable $e) {
-      \Drupal::logger('smt_migrate')->warning('Téléchargement impossible : @url (@msg)', ['@url' => $url, '@msg' => $e->getMessage()]);
-      return NULL;
+    if ($data === NULL) {
+      try {
+        $response = \Drupal::httpClient()->get($url, ['timeout' => 60]);
+        $data = (string) $response->getBody();
+      }
+      catch (\Throwable $e) {
+        \Drupal::logger('smt_migrate')->warning('Fichier introuvable : @url (@msg)', ['@url' => $url, '@msg' => $e->getMessage()]);
+        return NULL;
+      }
     }
 
     $file_system->prepareDirectory($directory, FileSystemInterface::CREATE_DIRECTORY | FileSystemInterface::MODIFY_PERMISSIONS);

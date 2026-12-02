@@ -4,10 +4,11 @@ migration_tags:
   - smt
 source:
   plugin: url
-  data_fetcher_plugin: http
+  data_fetcher_plugin: file
   data_parser_plugin: json
   urls:
-    - 'https://monetiquetunisie.com/wp-json/wp/v2/pays-partenaire?per_page=100'
+    # Export produit par scripts/export-wordpress.sh
+    - '/var/www/html/private/wp-export/pays-partenaire.json'
   item_selector: ''
   fields:
     - { name: id, label: 'ID WordPress', selector: id }
