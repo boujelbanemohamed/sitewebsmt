@@ -1,0 +1,62 @@
+uuid: 12a17505-0f15-4b28-942c-a6953b4c36c9
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.cards.field_elements
+    - field.field.paragraph.cards.field_fond
+    - field.field.paragraph.cards.field_surtitre
+    - field.field.paragraph.cards.field_texte
+    - field.field.paragraph.cards.field_titre
+    - paragraphs.paragraphs_type.cards
+  module:
+    - entity_reference_revisions
+    - options
+    - text
+_core:
+  default_config_hash: Pu7a-O1iY1oXLmciNs6Qv627YOWkuFC54bf-N9IBjgE
+id: paragraph.cards.default
+targetEntityType: paragraph
+bundle: cards
+mode: default
+content:
+  field_elements:
+    type: entity_reference_revisions_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_fond:
+    type: list_key
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_surtitre:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_texte:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_titre:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden: {  }

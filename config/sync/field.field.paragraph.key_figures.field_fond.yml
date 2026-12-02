@@ -1,0 +1,25 @@
+uuid: 3e2111d6-decb-4c37-8028-af604b06413a
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_fond
+    - paragraphs.paragraphs_type.key_figures
+  module:
+    - options
+_core:
+  default_config_hash: XYeW6_w6phGvkXhJu-u68kqtUGyqBHdIxfA4JSsPPjo
+id: paragraph.key_figures.field_fond
+field_name: field_fond
+entity_type: paragraph
+bundle: key_figures
+label: 'Couleur de fond'
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: blanc
+default_value_callback: ''
+settings: {  }
+field_type: list_string

@@ -1,0 +1,12 @@
+uuid: 0a4e9e74-3f0a-4554-b4af-7060b1696410
+langcode: fr
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: SP2KcWsm5tl8aJNfynw4sykNePJfmbTUvy4WhDC2rYY
+id: point_fort
+label: 'Élément — Point fort'
+icon_uuid: null
+icon_default: null
+description: 'Icône et libellé court (sous la bannière).'
+behavior_plugins: {  }

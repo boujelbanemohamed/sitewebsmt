@@ -1,0 +1,24 @@
+uuid: 23fbe474-8abe-46ef-8a28-3c9d548fe3cc
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_texte
+    - paragraphs.paragraphs_type.media_text
+  module:
+    - text
+_core:
+  default_config_hash: se5bkVC5kxo2z81_ykHXyTxgeKbmxdvt_3Bbv9fR42c
+id: paragraph.media_text.field_texte
+field_name: field_texte
+entity_type: paragraph
+bundle: media_text
+label: Texte
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

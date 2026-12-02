@@ -1,0 +1,33 @@
+uuid: 88e1d815-358d-4af6-b83e-1e27af1dd762
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.text.field_texte
+    - field.field.paragraph.text.field_titre
+    - paragraphs.paragraphs_type.text
+  module:
+    - text
+_core:
+  default_config_hash: '-zMqtipy4RqVLSEWKJHb7tu3WU1GLnC-fK5hhoivxiE'
+id: paragraph.text.default
+targetEntityType: paragraph
+bundle: text
+mode: default
+content:
+  field_texte:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_titre:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden: {  }

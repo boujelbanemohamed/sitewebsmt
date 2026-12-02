@@ -1,0 +1,51 @@
+uuid: 29d32a25-51a9-4751-8267-6ac5dce8791b
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.news_tabs.field_categories_article
+    - field.field.paragraph.news_tabs.field_liens
+    - field.field.paragraph.news_tabs.field_nombre
+    - field.field.paragraph.news_tabs.field_titre
+    - paragraphs.paragraphs_type.news_tabs
+  module:
+    - link
+_core:
+  default_config_hash: msl82MCcIri3_L3MOW1a_8NtZa0uyxB8-YmUn8gGHKU
+id: paragraph.news_tabs.default
+targetEntityType: paragraph
+bundle: news_tabs
+mode: default
+content:
+  field_categories_article:
+    type: options_buttons
+    weight: 1
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_liens:
+    type: link_default
+    weight: 3
+    region: content
+    settings:
+      placeholder_url: ''
+      placeholder_title: ''
+    third_party_settings: {  }
+  field_nombre:
+    type: number
+    weight: 2
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
+  field_titre:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

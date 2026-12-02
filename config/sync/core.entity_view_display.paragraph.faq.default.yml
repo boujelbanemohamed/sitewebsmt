@@ -1,0 +1,35 @@
+uuid: f2a18633-1337-4bfc-b933-40fca4e1bf85
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.faq.field_elements
+    - field.field.paragraph.faq.field_titre
+    - paragraphs.paragraphs_type.faq
+  module:
+    - entity_reference_revisions
+_core:
+  default_config_hash: uwH-nppJc3Ec2xcXxAlB5M5zYVKkM9FVqS543zxdY2o
+id: paragraph.faq.default
+targetEntityType: paragraph
+bundle: faq
+mode: default
+content:
+  field_elements:
+    type: entity_reference_revisions_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_titre:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden: {  }

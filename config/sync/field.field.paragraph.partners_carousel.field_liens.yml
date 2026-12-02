@@ -1,0 +1,25 @@
+uuid: 4fcdcfdd-e022-49f3-a34b-4cbb194d74cd
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_liens
+    - paragraphs.paragraphs_type.partners_carousel
+  module:
+    - link
+_core:
+  default_config_hash: 0vMrqMImAAe6NgbCKSPfgyu1ylSGAJMRpR9Lbmcwyfo
+id: paragraph.partners_carousel.field_liens
+field_name: field_liens
+entity_type: paragraph
+bundle: partners_carousel
+label: Boutons
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  title: 2
+  link_type: 17
+field_type: link

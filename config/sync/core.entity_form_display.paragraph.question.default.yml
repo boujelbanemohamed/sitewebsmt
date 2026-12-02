@@ -1,0 +1,36 @@
+uuid: df3655ef-577e-4129-b88a-0582c2d67a7b
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.question.field_texte
+    - field.field.paragraph.question.field_titre
+    - paragraphs.paragraphs_type.question
+  module:
+    - text
+_core:
+  default_config_hash: Ew_rrWpqRMyD3hWDcjNu0qWFm6ToC19d4slgT8CVJuA
+id: paragraph.question.default
+targetEntityType: paragraph
+bundle: question
+mode: default
+content:
+  field_texte:
+    type: text_textarea
+    weight: 1
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  field_titre:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

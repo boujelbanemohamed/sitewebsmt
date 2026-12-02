@@ -1,0 +1,21 @@
+uuid: bce55dc4-6c03-488c-93bc-70aedde898a0
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_titre
+    - paragraphs.paragraphs_type.point_fort
+_core:
+  default_config_hash: SKRlxR7tFHa8vXgUumaCaz5zV7pMRiE6zQjMSM-MFcA
+id: paragraph.point_fort.field_titre
+field_name: field_titre
+entity_type: paragraph
+bundle: point_fort
+label: Libellé
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

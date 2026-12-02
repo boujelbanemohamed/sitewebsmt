@@ -1,0 +1,25 @@
+uuid: b1aa9463-2f80-4e24-9af3-429f33abd336
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_position_media
+    - paragraphs.paragraphs_type.media_text
+  module:
+    - options
+_core:
+  default_config_hash: dl1RAAYlgn8dobcQQ83Vi_rDcwJ50SZ3Yj6a6MTcEfk
+id: paragraph.media_text.field_position_media
+field_name: field_position_media
+entity_type: paragraph
+bundle: media_text
+label: 'Position du média'
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: droite
+default_value_callback: ''
+settings: {  }
+field_type: list_string

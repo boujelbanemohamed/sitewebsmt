@@ -1,0 +1,33 @@
+uuid: 437e7cd4-9aa0-452f-9299-1dd1626c0656
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_elements
+    - paragraphs.paragraphs_type.international
+    - paragraphs.paragraphs_type.slide
+  module:
+    - entity_reference_revisions
+_core:
+  default_config_hash: HYwQ5xkiTijdJsqptVCr6ii2cWmhjrDBCCxy--bJRxg
+id: paragraph.international.field_elements
+field_name: field_elements
+entity_type: paragraph
+bundle: international
+label: Diapositives
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      slide: slide
+    negate: 0
+    target_bundles_drag_drop:
+      slide:
+        weight: 0
+        enabled: true
+field_type: entity_reference_revisions

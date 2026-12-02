@@ -1,0 +1,89 @@
+uuid: baa35756-8e69-43f1-a576-6fb0a0cc4ea8
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.hero.field_elements
+    - field.field.paragraph.hero.field_image
+    - field.field.paragraph.hero.field_liens
+    - field.field.paragraph.hero.field_mots_animes
+    - field.field.paragraph.hero.field_surtitre
+    - field.field.paragraph.hero.field_texte
+    - field.field.paragraph.hero.field_titre
+    - paragraphs.paragraphs_type.hero
+  module:
+    - entity_reference_revisions
+    - link
+    - svg_image
+    - text
+_core:
+  default_config_hash: IkMcgtl5mYlzO5EiSeOJ4GHHHbPdEPojR22TPt6l9NI
+id: paragraph.hero.default
+targetEntityType: paragraph
+bundle: hero
+mode: default
+content:
+  field_elements:
+    type: entity_reference_revisions_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {  }
+    weight: 5
+    region: content
+  field_image:
+    type: image
+    label: hidden
+    settings:
+      image_link: ''
+      image_style: ''
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 6
+    region: content
+  field_liens:
+    type: link
+    label: hidden
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_mots_animes:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_surtitre:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_texte:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_titre:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden: {  }

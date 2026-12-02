@@ -1,0 +1,21 @@
+uuid: d3cad901-c899-44ba-83d7-768972aec316
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_titre
+    - paragraphs.paragraphs_type.carte
+_core:
+  default_config_hash: 006GxXvrQl1Lrod-P3hVpUHh2w1oifSsqpgbKpYZZxc
+id: paragraph.carte.field_titre
+field_name: field_titre
+entity_type: paragraph
+bundle: carte
+label: Titre
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

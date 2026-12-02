@@ -1,0 +1,21 @@
+uuid: dffce9fe-0947-4c7d-9cdf-fa7913f15fe1
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_surtitre
+    - paragraphs.paragraphs_type.solutions_carousel
+_core:
+  default_config_hash: 4AVfWpCiz_HrjwfszpcQ-O1m3Q1oX3QxEwu1FnMr1Y0
+id: paragraph.solutions_carousel.field_surtitre
+field_name: field_surtitre
+entity_type: paragraph
+bundle: solutions_carousel
+label: Surtitre
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

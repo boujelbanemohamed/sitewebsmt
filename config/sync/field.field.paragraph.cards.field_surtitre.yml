@@ -1,0 +1,21 @@
+uuid: 7a40b716-36d5-4213-a660-47e39deca0c3
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_surtitre
+    - paragraphs.paragraphs_type.cards
+_core:
+  default_config_hash: gey0wZ0PAcxjQvh3BFqcEu1uO3mXi2xyqKBy712nFX8
+id: paragraph.cards.field_surtitre
+field_name: field_surtitre
+entity_type: paragraph
+bundle: cards
+label: Surtitre
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,12 @@
+uuid: ccf0d2ac-5dfb-495a-82a7-be018d079986
+langcode: fr
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: soA_6hevErllfRQ3qukDuW8RhIyve8QyntrrqrqLEZI
+id: solutions_carousel
+label: 'Carrousel des solutions'
+icon_uuid: null
+icon_default: null
+description: 'Affiche automatiquement les solutions publiées.'
+behavior_plugins: {  }

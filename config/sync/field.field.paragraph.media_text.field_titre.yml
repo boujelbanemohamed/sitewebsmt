@@ -1,0 +1,21 @@
+uuid: 7f972956-9c57-4e0a-bad6-19754bd9ed0b
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_titre
+    - paragraphs.paragraphs_type.media_text
+_core:
+  default_config_hash: DMGizwrUb_rks3WN4BrpI_bg9-qxWCJ_In4WhgzKQWM
+id: paragraph.media_text.field_titre
+field_name: field_titre
+entity_type: paragraph
+bundle: media_text
+label: Titre
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

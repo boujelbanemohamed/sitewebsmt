@@ -1,0 +1,33 @@
+uuid: 6ad2daf9-7d02-4d0b-a7ba-22804ac2a935
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_elements
+    - paragraphs.paragraphs_type.cards
+    - paragraphs.paragraphs_type.carte
+  module:
+    - entity_reference_revisions
+_core:
+  default_config_hash: 2CkmurgnMho7gLkYGDkHNIMwhsbyKMw76C_w1P-vSmA
+id: paragraph.cards.field_elements
+field_name: field_elements
+entity_type: paragraph
+bundle: cards
+label: Cartes
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      carte: carte
+    negate: 0
+    target_bundles_drag_drop:
+      carte:
+        weight: 0
+        enabled: true
+field_type: entity_reference_revisions

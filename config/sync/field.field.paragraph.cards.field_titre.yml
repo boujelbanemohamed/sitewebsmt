@@ -1,0 +1,21 @@
+uuid: ac26e26e-cb4c-4e6e-84fa-28eb37faa60d
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_titre
+    - paragraphs.paragraphs_type.cards
+_core:
+  default_config_hash: 3CkPoFhmr3LrweTsWWVIgib33r7qmKWGTTIl0FnbtXo
+id: paragraph.cards.field_titre
+field_name: field_titre
+entity_type: paragraph
+bundle: cards
+label: Titre
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

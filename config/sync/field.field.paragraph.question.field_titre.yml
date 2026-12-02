@@ -1,0 +1,21 @@
+uuid: 7677ea54-c15a-4945-bfda-cbb0b0661d97
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_titre
+    - paragraphs.paragraphs_type.question
+_core:
+  default_config_hash: o9J743_lYLhgZMnQdq55TY2jenjhPWhvmcHvRh54TCs
+id: paragraph.question.field_titre
+field_name: field_titre
+entity_type: paragraph
+bundle: question
+label: Question
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

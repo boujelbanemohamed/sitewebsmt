@@ -1,0 +1,12 @@
+uuid: 2a6ce6b2-3e59-4642-b4d6-c437eef6ba76
+langcode: fr
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: cE8Fmf5V-lYib94KrDBUL9sV9_tStNU5tyf0VpNFlWE
+id: international
+label: "Expertise à l'international"
+icon_uuid: null
+icon_default: null
+description: 'Présence internationale avec diaporama.'
+behavior_plugins: {  }

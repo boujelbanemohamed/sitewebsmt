@@ -1,0 +1,12 @@
+uuid: 4bca56e5-84d5-4b37-bb53-c2d05681d387
+langcode: fr
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: a3yVmrK0se0nfkL3CNGG_LMSx3xva7Q1b43LDM0RrJ0
+id: news_tabs
+label: Actualités
+icon_uuid: null
+icon_default: null
+description: 'Dernières actualités, en onglets par catégorie.'
+behavior_plugins: {  }

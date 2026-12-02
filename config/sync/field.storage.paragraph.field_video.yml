@@ -1,0 +1,21 @@
+uuid: 2f282d3c-43bf-4fe0-b529-780aab6e6a78
+langcode: fr
+status: true
+dependencies:
+  module:
+    - link
+    - paragraphs
+_core:
+  default_config_hash: '-Ebv7_9Ri2XX2A76-RHz7hjpH3P75wMX5pQLVd_dROQ'
+id: paragraph.field_video
+field_name: field_video
+entity_type: paragraph
+type: link
+settings: {  }
+module: link
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

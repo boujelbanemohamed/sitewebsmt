@@ -1,0 +1,24 @@
+uuid: a9b83930-ec0c-42ab-8278-a4c4773a9c66
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_texte
+    - paragraphs.paragraphs_type.hero
+  module:
+    - text
+_core:
+  default_config_hash: yXZFLrtT_jWcvK94iWr4nnWI5Bx_y4ywlfoc2wlo1q8
+id: paragraph.hero.field_texte
+field_name: field_texte
+entity_type: paragraph
+bundle: hero
+label: Texte
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

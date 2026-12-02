@@ -1,0 +1,21 @@
+uuid: e00fe9f7-1bd4-41b9-8dd6-9d29f5a41f1f
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_titre
+    - paragraphs.paragraphs_type.key_figures
+_core:
+  default_config_hash: lrIybhJw2gNAGwc0qFAfnBAP-HnPWCvmiJ_4BpOxxMY
+id: paragraph.key_figures.field_titre
+field_name: field_titre
+entity_type: paragraph
+bundle: key_figures
+label: Titre
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,25 @@
+uuid: 9a779e7c-4e96-4c61-8378-a71ec73bb147
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_video
+    - paragraphs.paragraphs_type.media_text
+  module:
+    - link
+_core:
+  default_config_hash: hNpZNa8aFBa_anY2_JpZDzFcPfJWUqasJeXgJuSGgSc
+id: paragraph.media_text.field_video
+field_name: field_video
+entity_type: paragraph
+bundle: media_text
+label: 'Vidéo (lien YouTube ou fichier)'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  title: 0
+  link_type: 17
+field_type: link

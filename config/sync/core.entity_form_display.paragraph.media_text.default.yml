@@ -1,0 +1,89 @@
+uuid: 15d30a43-b8f1-431f-8adf-7c64bdb4b9a3
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.media_text.field_fond
+    - field.field.paragraph.media_text.field_image
+    - field.field.paragraph.media_text.field_liens
+    - field.field.paragraph.media_text.field_position_media
+    - field.field.paragraph.media_text.field_surtitre
+    - field.field.paragraph.media_text.field_texte
+    - field.field.paragraph.media_text.field_titre
+    - field.field.paragraph.media_text.field_video
+    - image.style.thumbnail
+    - paragraphs.paragraphs_type.media_text
+  module:
+    - link
+    - svg_image
+    - text
+_core:
+  default_config_hash: nVq6ynNHt2ZAZueJawkrPtMjQl_hAjIr4dgosSCrELU
+id: paragraph.media_text.default
+targetEntityType: paragraph
+bundle: media_text
+mode: default
+content:
+  field_fond:
+    type: options_select
+    weight: 7
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_image:
+    type: image_image
+    weight: 4
+    region: content
+    settings:
+      progress_indicator: throbber
+      preview_image_style: thumbnail
+    third_party_settings: {  }
+  field_liens:
+    type: link_default
+    weight: 3
+    region: content
+    settings:
+      placeholder_url: ''
+      placeholder_title: ''
+    third_party_settings: {  }
+  field_position_media:
+    type: options_select
+    weight: 6
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_surtitre:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_texte:
+    type: text_textarea
+    weight: 2
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  field_titre:
+    type: string_textfield
+    weight: 1
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_video:
+    type: link_default
+    weight: 5
+    region: content
+    settings:
+      placeholder_url: ''
+      placeholder_title: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

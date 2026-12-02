@@ -1,0 +1,21 @@
+uuid: cfb16c3a-d5e3-4252-8e15-83a254a5ee2d
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_titre
+    - paragraphs.paragraphs_type.news_tabs
+_core:
+  default_config_hash: GNcoYFEFTydSBJaXZqMeJ1HzSaGc1is_x2wJ8TwfnCw
+id: paragraph.news_tabs.field_titre
+field_name: field_titre
+entity_type: paragraph
+bundle: news_tabs
+label: Titre
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

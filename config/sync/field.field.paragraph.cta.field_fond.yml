@@ -1,0 +1,25 @@
+uuid: 8ca20fab-3e14-4ec6-907f-e3558c99b30f
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_fond
+    - paragraphs.paragraphs_type.cta
+  module:
+    - options
+_core:
+  default_config_hash: XMu1VarnE66iJXuYVevDHa-bNYVEPym-mn-6j8roOfw
+id: paragraph.cta.field_fond
+field_name: field_fond
+entity_type: paragraph
+bundle: cta
+label: 'Couleur de fond'
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: blanc
+default_value_callback: ''
+settings: {  }
+field_type: list_string

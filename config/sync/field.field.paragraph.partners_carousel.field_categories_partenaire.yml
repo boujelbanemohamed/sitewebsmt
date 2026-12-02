@@ -1,0 +1,31 @@
+uuid: 87b1e3e6-1576-42cd-88d1-ccea7b32d42c
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_categories_partenaire
+    - paragraphs.paragraphs_type.partners_carousel
+    - taxonomy.vocabulary.categorie_partenaire
+_core:
+  default_config_hash: yPoIW_RwJLNXjYPZq-qeWH2sw15MEu7ETuGlh6taPxg
+id: paragraph.partners_carousel.field_categories_partenaire
+field_name: field_categories_partenaire
+entity_type: paragraph
+bundle: partners_carousel
+label: 'Catégories affichées'
+description: 'Laisser vide pour afficher tous les partenaires.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      categorie_partenaire: categorie_partenaire
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

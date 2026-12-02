@@ -1,0 +1,23 @@
+uuid: 7baffa42-3415-4884-90c7-030af914e5c8
+langcode: fr
+status: true
+dependencies:
+  module:
+    - paragraphs
+_core:
+  default_config_hash: B8k_srZc58ZvpNpVl6Lmhliv23nw_k9KVifTGkmtot4
+id: paragraph.field_mots_animes
+field_name: field_mots_animes
+entity_type: paragraph
+type: string
+settings:
+  max_length: 120
+  case_sensitive: false
+  is_ascii: false
+module: core
+locked: false
+cardinality: -1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

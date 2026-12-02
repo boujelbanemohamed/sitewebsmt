@@ -1,0 +1,32 @@
+uuid: 3b87624d-1147-4a5c-9ded-b098cd4010c7
+langcode: fr
+status: true
+dependencies:
+  module:
+    - options
+    - paragraphs
+_core:
+  default_config_hash: 6Kh8mZMk_13z37d3vNhnawvwQR7P_tza0brDasa4djA
+id: paragraph.field_fond
+field_name: field_fond
+entity_type: paragraph
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: blanc
+      label: Blanc
+    -
+      value: clair
+      label: 'Bleu clair'
+    -
+      value: sombre
+      label: 'Bleu nuit'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

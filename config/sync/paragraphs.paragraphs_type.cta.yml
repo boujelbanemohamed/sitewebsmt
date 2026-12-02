@@ -1,0 +1,12 @@
+uuid: 7bc91ffa-3bae-43b5-8864-1986b0799381
+langcode: fr
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: QwYx9cAx9D4j8ErVNQE9vsanko7PgLhfPAtWaCVVmZo
+id: cta
+label: "Appel à l'action"
+icon_uuid: null
+icon_default: null
+description: 'Bloc de mise en avant avec bouton (ex. « Votre assistance à portée de main »).'
+behavior_plugins: {  }

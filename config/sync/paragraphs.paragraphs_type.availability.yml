@@ -1,0 +1,12 @@
+uuid: ab390412-41b1-4a88-8730-128c929e1613
+langcode: fr
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: toyWcLB3cskMQ7ta0vN7vH512sEvFc5PqvAkn_0G2fU
+id: availability
+label: 'Taux de disponibilité'
+icon_uuid: null
+icon_default: null
+description: 'Mise en avant du taux de disponibilité du switch national.'
+behavior_plugins: {  }

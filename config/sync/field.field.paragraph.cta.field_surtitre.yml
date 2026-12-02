@@ -1,0 +1,21 @@
+uuid: 9a5d7651-e550-4379-93c5-b2fd2cc36e0f
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_surtitre
+    - paragraphs.paragraphs_type.cta
+_core:
+  default_config_hash: OND7FTxy0RYLXC-XUlDUhwfmnyuLTKMw6zOOMlEc0Pg
+id: paragraph.cta.field_surtitre
+field_name: field_surtitre
+entity_type: paragraph
+bundle: cta
+label: Surtitre
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,12 @@
+uuid: 7afbce4a-2390-44c0-99bb-4e011241d9b8
+langcode: fr
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: NFe7o1-jktHELrTKFwkLG7kfGCEA1lBrztj29s5z0vQ
+id: key_figures
+label: 'Chiffres clés'
+icon_uuid: null
+icon_default: null
+description: 'Bandeau de chiffres clés.'
+behavior_plugins: {  }

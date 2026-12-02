@@ -1,0 +1,56 @@
+uuid: ea5c6a2b-fa19-418d-a91f-6152d8f111cc
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.availability.field_image
+    - field.field.paragraph.availability.field_texte
+    - field.field.paragraph.availability.field_titre
+    - field.field.paragraph.availability.field_valeur
+    - image.style.thumbnail
+    - paragraphs.paragraphs_type.availability
+  module:
+    - svg_image
+    - text
+_core:
+  default_config_hash: K5UraCsxiRMegLsX92eipdEP_l8f62gxGkHD0W_aDSc
+id: paragraph.availability.default
+targetEntityType: paragraph
+bundle: availability
+mode: default
+content:
+  field_image:
+    type: image_image
+    weight: 3
+    region: content
+    settings:
+      progress_indicator: throbber
+      preview_image_style: thumbnail
+    third_party_settings: {  }
+  field_texte:
+    type: text_textarea
+    weight: 2
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  field_titre:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_valeur:
+    type: string_textfield
+    weight: 1
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

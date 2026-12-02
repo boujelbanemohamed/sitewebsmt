@@ -1,0 +1,40 @@
+uuid: b449d4b8-f1aa-41ee-9ad1-ee5933bb4c08
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_icone
+    - paragraphs.paragraphs_type.chiffre
+  module:
+    - image
+_core:
+  default_config_hash: dJboAP2EkmWb_Zv4Cyt7dXG3EFeE9WTomBwPfG7s2sg
+id: paragraph.chiffre.field_icone
+field_name: field_icone
+entity_type: paragraph
+bundle: chiffre
+label: Icône
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:file'
+  handler_settings: {  }
+  file_directory: sections/icones
+  file_extensions: 'svg png webp'
+  max_filesize: ''
+  max_resolution: ''
+  min_resolution: ''
+  alt_field: true
+  alt_field_required: false
+  title_field: false
+  title_field_required: false
+  default_image:
+    uuid: null
+    alt: ''
+    title: ''
+    width: null
+    height: null
+field_type: image

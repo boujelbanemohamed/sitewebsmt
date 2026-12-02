@@ -1,0 +1,60 @@
+uuid: 2ad4d4ec-550f-4a1b-81bc-1e787179cbaa
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.carte.field_icone
+    - field.field.paragraph.carte.field_liens
+    - field.field.paragraph.carte.field_texte
+    - field.field.paragraph.carte.field_titre
+    - paragraphs.paragraphs_type.carte
+  module:
+    - link
+    - svg_image
+    - text
+_core:
+  default_config_hash: LE20lxA_kLprd6-hmaG8_ykBA7Prq2QU45j9Ds_GsDE
+id: paragraph.carte.default
+targetEntityType: paragraph
+bundle: carte
+mode: default
+content:
+  field_icone:
+    type: image
+    label: hidden
+    settings:
+      image_link: ''
+      image_style: ''
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_liens:
+    type: link
+    label: hidden
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_texte:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_titre:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden: {  }

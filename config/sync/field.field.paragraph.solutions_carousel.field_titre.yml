@@ -1,0 +1,21 @@
+uuid: 2fb7d036-3fca-4a44-a33a-13e19014b569
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_titre
+    - paragraphs.paragraphs_type.solutions_carousel
+_core:
+  default_config_hash: 28SPw9t_dZEwv6zaVrsH988Phc-jRpv2tbezMZKeR8g
+id: paragraph.solutions_carousel.field_titre
+field_name: field_titre
+entity_type: paragraph
+bundle: solutions_carousel
+label: Titre
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

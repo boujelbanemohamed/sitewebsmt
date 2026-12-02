@@ -1,0 +1,31 @@
+uuid: 6b8b0a84-60fc-4299-8553-7a8d9fcaf060
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_categories_article
+    - paragraphs.paragraphs_type.news_tabs
+    - taxonomy.vocabulary.categorie_article
+_core:
+  default_config_hash: G7FLJNqh_48fRgPzXtz5XnlYUsjwfCdYPeVN60FWNyw
+id: paragraph.news_tabs.field_categories_article
+field_name: field_categories_article
+entity_type: paragraph
+bundle: news_tabs
+label: 'Catégories (onglets)'
+description: 'Laisser vide pour afficher toutes les actualités dans un seul onglet.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      categorie_article: categorie_article
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

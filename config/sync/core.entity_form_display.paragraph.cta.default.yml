@@ -1,0 +1,73 @@
+uuid: 957f728e-3fb5-4ac9-9bd0-fcd2f58d4b5c
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.cta.field_fond
+    - field.field.paragraph.cta.field_image
+    - field.field.paragraph.cta.field_liens
+    - field.field.paragraph.cta.field_surtitre
+    - field.field.paragraph.cta.field_texte
+    - field.field.paragraph.cta.field_titre
+    - image.style.thumbnail
+    - paragraphs.paragraphs_type.cta
+  module:
+    - link
+    - svg_image
+    - text
+_core:
+  default_config_hash: Puof4X7lD0AVyN51bDQXjQP0UCaaZ6wKCqowFzqMUvA
+id: paragraph.cta.default
+targetEntityType: paragraph
+bundle: cta
+mode: default
+content:
+  field_fond:
+    type: options_select
+    weight: 5
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_image:
+    type: image_image
+    weight: 4
+    region: content
+    settings:
+      progress_indicator: throbber
+      preview_image_style: thumbnail
+    third_party_settings: {  }
+  field_liens:
+    type: link_default
+    weight: 3
+    region: content
+    settings:
+      placeholder_url: ''
+      placeholder_title: ''
+    third_party_settings: {  }
+  field_surtitre:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_texte:
+    type: text_textarea
+    weight: 2
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  field_titre:
+    type: string_textfield
+    weight: 1
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

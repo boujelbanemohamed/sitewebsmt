@@ -1,0 +1,46 @@
+uuid: 841195d8-5656-41ac-a170-9a520b1008cb
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.chiffre.field_icone
+    - field.field.paragraph.chiffre.field_titre
+    - field.field.paragraph.chiffre.field_valeur
+    - paragraphs.paragraphs_type.chiffre
+  module:
+    - svg_image
+_core:
+  default_config_hash: 6ePg81vSqR9gYOJcaAThGbKDGTpqtxoPu8hKOuNSLpo
+id: paragraph.chiffre.default
+targetEntityType: paragraph
+bundle: chiffre
+mode: default
+content:
+  field_icone:
+    type: image
+    label: hidden
+    settings:
+      image_link: ''
+      image_style: ''
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_titre:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_valeur:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden: {  }

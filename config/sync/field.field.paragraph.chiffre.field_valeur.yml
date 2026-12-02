@@ -1,0 +1,21 @@
+uuid: 8336c5e8-b309-4822-824c-2f74710e81c6
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_valeur
+    - paragraphs.paragraphs_type.chiffre
+_core:
+  default_config_hash: nibTbFiXCW36UM99BkVLW4pULQA4q735ZVh4a5hl7v0
+id: paragraph.chiffre.field_valeur
+field_name: field_valeur
+entity_type: paragraph
+bundle: chiffre
+label: Valeur
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

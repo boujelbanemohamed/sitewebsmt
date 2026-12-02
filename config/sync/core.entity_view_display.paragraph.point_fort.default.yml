@@ -1,0 +1,37 @@
+uuid: 5475e702-d8d7-4e0b-8a41-d3a3be9f5485
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.point_fort.field_icone
+    - field.field.paragraph.point_fort.field_titre
+    - paragraphs.paragraphs_type.point_fort
+  module:
+    - svg_image
+_core:
+  default_config_hash: y7yeMiIW1Gjo39d7imLiEqMq5yt0ql59c8SG66LiZPc
+id: paragraph.point_fort.default
+targetEntityType: paragraph
+bundle: point_fort
+mode: default
+content:
+  field_icone:
+    type: image
+    label: hidden
+    settings:
+      image_link: ''
+      image_style: ''
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_titre:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden: {  }

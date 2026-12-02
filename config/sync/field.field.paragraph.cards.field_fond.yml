@@ -1,0 +1,25 @@
+uuid: 136bf637-449c-4fa3-a8f0-c3ae542d1cb2
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_fond
+    - paragraphs.paragraphs_type.cards
+  module:
+    - options
+_core:
+  default_config_hash: jL26-cGlDwPecZdhuQCPBeMhANgsVipM53FuBCnJD_c
+id: paragraph.cards.field_fond
+field_name: field_fond
+entity_type: paragraph
+bundle: cards
+label: 'Couleur de fond'
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: blanc
+default_value_callback: ''
+settings: {  }
+field_type: list_string

@@ -1,0 +1,99 @@
+uuid: 38db056a-3e25-4e6e-bb84-62cc139d4f61
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.media_text.field_fond
+    - field.field.paragraph.media_text.field_image
+    - field.field.paragraph.media_text.field_liens
+    - field.field.paragraph.media_text.field_position_media
+    - field.field.paragraph.media_text.field_surtitre
+    - field.field.paragraph.media_text.field_texte
+    - field.field.paragraph.media_text.field_titre
+    - field.field.paragraph.media_text.field_video
+    - paragraphs.paragraphs_type.media_text
+  module:
+    - link
+    - options
+    - svg_image
+    - text
+_core:
+  default_config_hash: dVNlulYPWEmNRjCRTcZ_PRnC3PLb0S-aN1k6FHw_IFM
+id: paragraph.media_text.default
+targetEntityType: paragraph
+bundle: media_text
+mode: default
+content:
+  field_fond:
+    type: list_key
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 7
+    region: content
+  field_image:
+    type: image
+    label: hidden
+    settings:
+      image_link: ''
+      image_style: ''
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_liens:
+    type: link
+    label: hidden
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_position_media:
+    type: list_key
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 6
+    region: content
+  field_surtitre:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_texte:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_titre:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_video:
+    type: link
+    label: hidden
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings: {  }
+    weight: 5
+    region: content
+hidden: {  }

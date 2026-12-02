@@ -1,0 +1,24 @@
+uuid: ce3f2bd0-ee3f-48ea-8075-d9ffcae7cc9a
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_texte
+    - paragraphs.paragraphs_type.carte
+  module:
+    - text
+_core:
+  default_config_hash: JwJMbqbulLP8i1YT3Rv7l2aZLi3uDyx-nn6vyHvitTU
+id: paragraph.carte.field_texte
+field_name: field_texte
+entity_type: paragraph
+bundle: carte
+label: Texte
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

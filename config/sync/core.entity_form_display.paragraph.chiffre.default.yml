@@ -1,0 +1,46 @@
+uuid: af60da58-d800-4bac-8e5c-05884daf0955
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.chiffre.field_icone
+    - field.field.paragraph.chiffre.field_titre
+    - field.field.paragraph.chiffre.field_valeur
+    - image.style.thumbnail
+    - paragraphs.paragraphs_type.chiffre
+  module:
+    - svg_image
+_core:
+  default_config_hash: SPQAXd6eHlIKQInS-geyhdsYrBnP6LaxjH-Hlfbf_ZA
+id: paragraph.chiffre.default
+targetEntityType: paragraph
+bundle: chiffre
+mode: default
+content:
+  field_icone:
+    type: image_image
+    weight: 2
+    region: content
+    settings:
+      progress_indicator: throbber
+      preview_image_style: thumbnail
+    third_party_settings: {  }
+  field_titre:
+    type: string_textfield
+    weight: 1
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_valeur:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

@@ -1,0 +1,12 @@
+uuid: 0dfe08c9-aef5-4ee1-bb28-dc0009747bc4
+langcode: fr
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: QiClpofuli_EIKVboI9wP1TiuGSm5cXQ_SVMxmJDBLA
+id: hero
+label: Bannière
+icon_uuid: null
+icon_default: null
+description: "Grand bandeau d'accueil avec titre animé, boutons et points forts."
+behavior_plugins: {  }

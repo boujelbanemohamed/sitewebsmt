@@ -1,0 +1,21 @@
+uuid: 36d68f3b-04de-4094-ba5f-bf0b87638c34
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_valeur
+    - paragraphs.paragraphs_type.availability
+_core:
+  default_config_hash: 8kK6PSRsvx6bBe35_h9jcwJcoOPdVDeW-Ee-w5ifbXM
+id: paragraph.availability.field_valeur
+field_name: field_valeur
+entity_type: paragraph
+bundle: availability
+label: Taux
+description: 'ex. 99,98 %'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

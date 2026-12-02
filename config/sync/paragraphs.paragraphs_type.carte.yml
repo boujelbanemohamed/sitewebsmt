@@ -1,0 +1,12 @@
+uuid: 46114810-efae-4ac0-8921-580aa9e16d89
+langcode: fr
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: Mu4n1xb5Ve_AxKdnLvt2nYI2SgjU_teMlsQHb9CXhAo
+id: carte
+label: 'Élément — Carte'
+icon_uuid: null
+icon_default: null
+description: 'Carte avec icône, titre, texte et lien.'
+behavior_plugins: {  }

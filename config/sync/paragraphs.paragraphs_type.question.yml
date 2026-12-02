@@ -1,0 +1,12 @@
+uuid: 66883b44-6a68-41e8-8f0b-db99cfe65ef3
+langcode: fr
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: 1aC13NiAPgy1P4EtpisA-3m0Yejy2JUgtOt_crwKfDE
+id: question
+label: 'Élément — Question / réponse'
+icon_uuid: null
+icon_default: null
+description: 'Une entrée de FAQ.'
+behavior_plugins: {  }

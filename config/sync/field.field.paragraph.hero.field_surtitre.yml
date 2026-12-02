@@ -1,0 +1,21 @@
+uuid: 2c474a1e-d3f3-4e7d-8db7-e553f9fa531e
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_surtitre
+    - paragraphs.paragraphs_type.hero
+_core:
+  default_config_hash: K_IN89FGQXie_10S2XCgt1xy5R-dg4ziJ8-xPDbOxuI
+id: paragraph.hero.field_surtitre
+field_name: field_surtitre
+entity_type: paragraph
+bundle: hero
+label: Surtitre
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,67 @@
+uuid: 67da283c-0ab9-4b57-8d76-ae4c9f810dc3
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.key_figures.field_elements
+    - field.field.paragraph.key_figures.field_fond
+    - field.field.paragraph.key_figures.field_liens
+    - field.field.paragraph.key_figures.field_texte
+    - field.field.paragraph.key_figures.field_titre
+    - paragraphs.paragraphs_type.key_figures
+  module:
+    - entity_reference_revisions
+    - link
+    - options
+    - text
+_core:
+  default_config_hash: cO4yu2Ejw513D-tTAuxn2LsNweoLTFrfyYXt9e9RGxA
+id: paragraph.key_figures.default
+targetEntityType: paragraph
+bundle: key_figures
+mode: default
+content:
+  field_elements:
+    type: entity_reference_revisions_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_fond:
+    type: list_key
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_liens:
+    type: link
+    label: hidden
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_texte:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_titre:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden: {  }

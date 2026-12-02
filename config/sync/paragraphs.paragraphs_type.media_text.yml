@@ -1,0 +1,12 @@
+uuid: c3c0cef1-c4a8-4328-acca-9bff09391595
+langcode: fr
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: nsVidhmu1S53puTuE83hILbDnV7az_3OWaAiUWAiu2g
+id: media_text
+label: 'Texte et média'
+icon_uuid: null
+icon_default: null
+description: "Texte accompagné d'une image ou d'une vidéo (Wallet, PIN Sender…)."
+behavior_plugins: {  }

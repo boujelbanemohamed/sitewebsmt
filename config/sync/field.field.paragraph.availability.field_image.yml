@@ -1,0 +1,40 @@
+uuid: fc9befda-94ee-422c-bcf1-2e47f0f7c38f
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_image
+    - paragraphs.paragraphs_type.availability
+  module:
+    - image
+_core:
+  default_config_hash: OzlgGJlZeU25D_jlCNlwI98LQtFfRyr0HbO5aUa3KkA
+id: paragraph.availability.field_image
+field_name: field_image
+entity_type: paragraph
+bundle: availability
+label: Image
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:file'
+  handler_settings: {  }
+  file_directory: sections
+  file_extensions: 'png gif jpg jpeg webp svg'
+  max_filesize: ''
+  max_resolution: ''
+  min_resolution: ''
+  alt_field: true
+  alt_field_required: false
+  title_field: false
+  title_field_required: false
+  default_image:
+    uuid: null
+    alt: ''
+    title: ''
+    width: null
+    height: null
+field_type: image

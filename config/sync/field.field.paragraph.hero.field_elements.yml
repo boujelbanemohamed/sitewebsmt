@@ -1,0 +1,33 @@
+uuid: c37cd453-13ff-49c5-aad6-cf6ea35963f8
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_elements
+    - paragraphs.paragraphs_type.hero
+    - paragraphs.paragraphs_type.point_fort
+  module:
+    - entity_reference_revisions
+_core:
+  default_config_hash: JBAPM11FoOeGEw-1VK8lcxQz2x2ME9J4CqU0-W120e8
+id: paragraph.hero.field_elements
+field_name: field_elements
+entity_type: paragraph
+bundle: hero
+label: 'Points forts'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      point_fort: point_fort
+    negate: 0
+    target_bundles_drag_drop:
+      point_fort:
+        weight: 0
+        enabled: true
+field_type: entity_reference_revisions

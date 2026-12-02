@@ -1,0 +1,21 @@
+uuid: f0d2638e-0951-43dc-bec6-a45e40d135ff
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_titre
+    - paragraphs.paragraphs_type.international
+_core:
+  default_config_hash: DHJ7w4oEhaglycCnafCOKSqB7jZ6l2xaMAwpfEu-aZk
+id: paragraph.international.field_titre
+field_name: field_titre
+entity_type: paragraph
+bundle: international
+label: Titre
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

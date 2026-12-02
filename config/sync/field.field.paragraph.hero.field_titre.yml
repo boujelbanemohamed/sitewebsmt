@@ -1,0 +1,21 @@
+uuid: 988df907-2f12-4af9-88df-290c77c15ba2
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_titre
+    - paragraphs.paragraphs_type.hero
+_core:
+  default_config_hash: dRHKbatLB2x-fT6PdpLWtDg9SEVEA5Q-JoUFH1gdPBA
+id: paragraph.hero.field_titre
+field_name: field_titre
+entity_type: paragraph
+bundle: hero
+label: Titre
+description: 'Début du titre, ex. « Solutions de paiement digital ».'
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

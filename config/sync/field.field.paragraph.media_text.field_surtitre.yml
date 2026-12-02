@@ -1,0 +1,21 @@
+uuid: 6255fd0a-b8f2-4d0a-814f-b11ecb97a998
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_surtitre
+    - paragraphs.paragraphs_type.media_text
+_core:
+  default_config_hash: cR3KJHVmvFlNFkVMGaZFGn82RnRYjldrm5xqcqU4mWc
+id: paragraph.media_text.field_surtitre
+field_name: field_surtitre
+entity_type: paragraph
+bundle: media_text
+label: Surtitre
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

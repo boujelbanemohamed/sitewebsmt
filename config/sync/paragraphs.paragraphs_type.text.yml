@@ -1,0 +1,12 @@
+uuid: c9466de2-83fa-4060-acd3-dd898fa26915
+langcode: fr
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: YmsOOwGVD5ozzyIkgmV9aG9U6whNA63Ec7SJpiIlXEg
+id: text
+label: Texte
+icon_uuid: null
+icon_default: null
+description: 'Texte libre mis en forme.'
+behavior_plugins: {  }

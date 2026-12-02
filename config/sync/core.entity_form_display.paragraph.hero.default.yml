@@ -1,0 +1,96 @@
+uuid: b4907f73-fc4b-41a2-9fc2-85efbbb762f1
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.hero.field_elements
+    - field.field.paragraph.hero.field_image
+    - field.field.paragraph.hero.field_liens
+    - field.field.paragraph.hero.field_mots_animes
+    - field.field.paragraph.hero.field_surtitre
+    - field.field.paragraph.hero.field_texte
+    - field.field.paragraph.hero.field_titre
+    - image.style.thumbnail
+    - paragraphs.paragraphs_type.hero
+  module:
+    - link
+    - paragraphs
+    - svg_image
+    - text
+_core:
+  default_config_hash: IkCzoszf7gcPKlR6I_YRDY0fgB3FdcgALoVgVTMm-yg
+id: paragraph.hero.default
+targetEntityType: paragraph
+bundle: hero
+mode: default
+content:
+  field_elements:
+    type: paragraphs
+    weight: 5
+    region: content
+    settings:
+      title: Élément
+      title_plural: Éléments
+      edit_mode: open
+      closed_mode: summary
+      autocollapse: none
+      closed_mode_threshold: 0
+      add_mode: button
+      form_display_mode: default
+      default_paragraph_type: _none
+      features:
+        add_above: '0'
+        collapse_edit_all: collapse_edit_all
+        duplicate: duplicate
+    third_party_settings: {  }
+  field_image:
+    type: image_image
+    weight: 6
+    region: content
+    settings:
+      progress_indicator: throbber
+      preview_image_style: thumbnail
+    third_party_settings: {  }
+  field_liens:
+    type: link_default
+    weight: 4
+    region: content
+    settings:
+      placeholder_url: ''
+      placeholder_title: ''
+    third_party_settings: {  }
+  field_mots_animes:
+    type: string_textfield
+    weight: 2
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_surtitre:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_texte:
+    type: text_textarea
+    weight: 3
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  field_titre:
+    type: string_textfield
+    weight: 1
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

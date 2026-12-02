@@ -1,0 +1,12 @@
+uuid: a88b53eb-30eb-4d04-bef8-1945836a0eff
+langcode: fr
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: Z2soZyee3Tmp86mFxUS40IUoTgmYxl-BHiHZgs3S49Q
+id: partners_carousel
+label: 'Carrousel des partenaires'
+icon_uuid: null
+icon_default: null
+description: 'Logos des partenaires publiés, filtrés par catégorie.'
+behavior_plugins: {  }

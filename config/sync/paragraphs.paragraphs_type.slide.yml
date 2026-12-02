@@ -1,0 +1,12 @@
+uuid: c658d10b-aa58-402a-b4c2-547c51a103a8
+langcode: fr
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: 5AzNFBNrqtAfFj90CUh2CSVAnaK2N0zkAZv0YWvN34o
+id: slide
+label: 'Élément — Diapositive'
+icon_uuid: null
+icon_default: null
+description: 'Une diapositive (image, titre, texte, lien).'
+behavior_plugins: {  }

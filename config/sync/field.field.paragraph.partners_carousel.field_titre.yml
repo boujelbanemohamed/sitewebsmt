@@ -1,0 +1,21 @@
+uuid: 59745436-eb32-44f9-bb0e-2caa6cb60f66
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_titre
+    - paragraphs.paragraphs_type.partners_carousel
+_core:
+  default_config_hash: DJk8-ZXQ2ildlkNy4I6oFqGn7JlwGl6v7LRVdNDISQQ
+id: paragraph.partners_carousel.field_titre
+field_name: field_titre
+entity_type: paragraph
+bundle: partners_carousel
+label: Titre
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

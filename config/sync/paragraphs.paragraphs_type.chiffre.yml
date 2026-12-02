@@ -1,0 +1,12 @@
+uuid: 636cba97-5c11-43ab-a732-9c0499f30948
+langcode: fr
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: 2FDNmnfpDej69Wr2X8F1vCJfsoloXGTi8ySR8WgjAzE
+id: chiffre
+label: 'Élément — Chiffre clé'
+icon_uuid: null
+icon_default: null
+description: 'Une valeur et son libellé (ex. « 99,99 % » / « disponibilité »).'
+behavior_plugins: {  }

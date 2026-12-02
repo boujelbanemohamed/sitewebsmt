@@ -1,0 +1,21 @@
+uuid: 981d6cd7-f81d-419f-81ac-cf36a2819501
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_surtitre
+    - paragraphs.paragraphs_type.international
+_core:
+  default_config_hash: zz8gEqv6ZWG0mc_iBvER7IttNGOWlsoRpsVAyKrP9Uc
+id: paragraph.international.field_surtitre
+field_name: field_surtitre
+entity_type: paragraph
+bundle: international
+label: Surtitre
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

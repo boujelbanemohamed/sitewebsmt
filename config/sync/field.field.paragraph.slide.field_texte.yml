@@ -1,0 +1,24 @@
+uuid: af728f60-8082-49db-9ac6-a0d852ca8bb2
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_texte
+    - paragraphs.paragraphs_type.slide
+  module:
+    - text
+_core:
+  default_config_hash: k8a9mXfqsn80Ah3wFrbwt_aExdrFj2v3STUmSb1cF7o
+id: paragraph.slide.field_texte
+field_name: field_texte
+entity_type: paragraph
+bundle: slide
+label: Texte
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

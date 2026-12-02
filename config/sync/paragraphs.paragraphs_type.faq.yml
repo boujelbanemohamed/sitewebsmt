@@ -1,0 +1,12 @@
+uuid: 34dce844-7d98-4824-bcd3-7c1f2a19630e
+langcode: fr
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: XVTzXnzja9dcccek9ZZRC60iIowb2pRuZq_hr-wAyDI
+id: faq
+label: FAQ
+icon_uuid: null
+icon_default: null
+description: 'Questions / réponses en accordéon.'
+behavior_plugins: {  }

@@ -1,0 +1,56 @@
+uuid: 7e144d1a-6658-4668-9c21-50f67c8ec723
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.solutions_carousel.field_liens
+    - field.field.paragraph.solutions_carousel.field_surtitre
+    - field.field.paragraph.solutions_carousel.field_texte
+    - field.field.paragraph.solutions_carousel.field_titre
+    - paragraphs.paragraphs_type.solutions_carousel
+  module:
+    - link
+    - text
+_core:
+  default_config_hash: CeRFc7Efk8CKkqWNMyUVU7M1NDgLwfD5gr5GyKKq-zc
+id: paragraph.solutions_carousel.default
+targetEntityType: paragraph
+bundle: solutions_carousel
+mode: default
+content:
+  field_liens:
+    type: link
+    label: hidden
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_surtitre:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_texte:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_titre:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden: {  }

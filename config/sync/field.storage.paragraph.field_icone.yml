@@ -1,0 +1,32 @@
+uuid: 38e76a11-30b5-4adb-b0b9-73ed486d849e
+langcode: fr
+status: true
+dependencies:
+  module:
+    - file
+    - image
+    - paragraphs
+_core:
+  default_config_hash: RSmJjdxJYrH62HoPI2G5iN8C2BAR5Q0CgMGXiEet9OA
+id: paragraph.field_icone
+field_name: field_icone
+entity_type: paragraph
+type: image
+settings:
+  target_type: file
+  display_field: false
+  display_default: false
+  uri_scheme: public
+  default_image:
+    uuid: null
+    alt: ''
+    title: ''
+    width: null
+    height: null
+module: image
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

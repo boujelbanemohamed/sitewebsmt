@@ -5,6 +5,18 @@ dependencies:
   config:
     - field.storage.node.field_sections
     - node.type.page
+    - paragraphs.paragraphs_type.availability
+    - paragraphs.paragraphs_type.cards
+    - paragraphs.paragraphs_type.cta
+    - paragraphs.paragraphs_type.faq
+    - paragraphs.paragraphs_type.hero
+    - paragraphs.paragraphs_type.international
+    - paragraphs.paragraphs_type.key_figures
+    - paragraphs.paragraphs_type.media_text
+    - paragraphs.paragraphs_type.news_tabs
+    - paragraphs.paragraphs_type.partners_carousel
+    - paragraphs.paragraphs_type.solutions_carousel
+    - paragraphs.paragraphs_type.text
   module:
     - entity_reference_revisions
 _core:
@@ -22,7 +34,55 @@ default_value_callback: ''
 settings:
   handler: 'default:paragraph'
   handler_settings:
-    target_bundles: null
+    target_bundles:
+      hero: hero
+      key_figures: key_figures
+      availability: availability
+      solutions_carousel: solutions_carousel
+      media_text: media_text
+      international: international
+      news_tabs: news_tabs
+      cta: cta
+      partners_carousel: partners_carousel
+      faq: faq
+      text: text
+      cards: cards
     negate: 0
-    target_bundles_drag_drop: {  }
+    target_bundles_drag_drop:
+      availability:
+        weight: 2
+        enabled: true
+      cards:
+        weight: 11
+        enabled: true
+      cta:
+        weight: 7
+        enabled: true
+      faq:
+        weight: 9
+        enabled: true
+      hero:
+        weight: 0
+        enabled: true
+      international:
+        weight: 5
+        enabled: true
+      key_figures:
+        weight: 1
+        enabled: true
+      media_text:
+        weight: 4
+        enabled: true
+      news_tabs:
+        weight: 6
+        enabled: true
+      partners_carousel:
+        weight: 8
+        enabled: true
+      solutions_carousel:
+        weight: 3
+        enabled: true
+      text:
+        weight: 10
+        enabled: true
 field_type: entity_reference_revisions

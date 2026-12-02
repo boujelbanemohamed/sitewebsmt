@@ -1,0 +1,12 @@
+uuid: 8a931fa6-56a8-401a-9126-3c2c79e56a72
+langcode: fr
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: V3pr6nH5MzPBFj2iLKVAH33BKyXg8ctSV1Gkj6h4Kdc
+id: cards
+label: 'Grille de cartes'
+icon_uuid: null
+icon_default: null
+description: "Grille de cartes (ex. domaines d'expertise)."
+behavior_plugins: {  }

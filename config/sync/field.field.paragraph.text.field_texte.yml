@@ -1,0 +1,24 @@
+uuid: fe70c2ed-d4f1-4e80-aaa1-ceb7127b7f2f
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_texte
+    - paragraphs.paragraphs_type.text
+  module:
+    - text
+_core:
+  default_config_hash: YkiutsWTA1F7COXiM2QB9XBen-qIHmyjpPYJxneRvTg
+id: paragraph.text.field_texte
+field_name: field_texte
+entity_type: paragraph
+bundle: text
+label: Texte
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

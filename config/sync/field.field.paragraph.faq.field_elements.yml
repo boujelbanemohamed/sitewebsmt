@@ -1,0 +1,33 @@
+uuid: 65d5527c-0898-4035-bec7-833d6fcc0428
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_elements
+    - paragraphs.paragraphs_type.faq
+    - paragraphs.paragraphs_type.question
+  module:
+    - entity_reference_revisions
+_core:
+  default_config_hash: y2YIxDY6WFXS2zDdz-jjNWAm3nuAIDsSmTF81fGBqW4
+id: paragraph.faq.field_elements
+field_name: field_elements
+entity_type: paragraph
+bundle: faq
+label: Questions
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      question: question
+    negate: 0
+    target_bundles_drag_drop:
+      question:
+        weight: 0
+        enabled: true
+field_type: entity_reference_revisions

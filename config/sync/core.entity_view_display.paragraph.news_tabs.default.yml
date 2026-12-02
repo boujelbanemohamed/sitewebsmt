@@ -1,0 +1,57 @@
+uuid: 771446f6-3013-4bbe-8cc2-97430b61d98b
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.news_tabs.field_categories_article
+    - field.field.paragraph.news_tabs.field_liens
+    - field.field.paragraph.news_tabs.field_nombre
+    - field.field.paragraph.news_tabs.field_titre
+    - paragraphs.paragraphs_type.news_tabs
+  module:
+    - link
+_core:
+  default_config_hash: mkLK54DA9Z06gSDlzZlRob9J_M_iiqE5--pW5yD25gI
+id: paragraph.news_tabs.default
+targetEntityType: paragraph
+bundle: news_tabs
+mode: default
+content:
+  field_categories_article:
+    type: entity_reference_label
+    label: hidden
+    settings:
+      link: false
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_liens:
+    type: link
+    label: hidden
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_nombre:
+    type: number_integer
+    label: hidden
+    settings:
+      thousand_separator: ''
+      prefix_suffix: false
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_titre:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden: {  }

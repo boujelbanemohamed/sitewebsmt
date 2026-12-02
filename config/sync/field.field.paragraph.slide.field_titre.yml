@@ -1,0 +1,21 @@
+uuid: 75b2d758-76ee-4d5d-93fd-685905eae687
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_titre
+    - paragraphs.paragraphs_type.slide
+_core:
+  default_config_hash: eZyF_hB31YRV7UiRJ11ucuqnmErloxUTU1OLzxVTTAk
+id: paragraph.slide.field_titre
+field_name: field_titre
+entity_type: paragraph
+bundle: slide
+label: Titre
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string
