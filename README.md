@@ -1,0 +1,55 @@
+# Site web Monétique Tunisie — Drupal 11
+
+Reconstruction sous Drupal du site [monetiquetunisie.com](https://monetiquetunisie.com/) (actuellement WordPress + Elementor), visuellement identique au site actuel.
+
+- `docs/inventaire.md` — inventaire du site WordPress actuel
+- `docs/modele-contenu.md` — modèle de contenu Drupal cible
+- `web/themes/custom/smt` — thème du site
+- `config/sync` — configuration Drupal exportée
+
+## Prérequis (poste de développement)
+
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/) ou [OrbStack](https://orbstack.dev/)
+- [DDEV](https://ddev.readthedocs.io/) : `brew install ddev/ddev/ddev`
+
+## Installation locale
+
+```bash
+git clone https://github.com/boujelbanemohamed/sitewebsmt.git
+cd sitewebsmt
+ddev start
+ddev composer install
+ddev drush site:install standard --account-name=admin --site-name="Monétique Tunisie" --locale=fr -y
+ddev drush theme:enable smt
+ddev drush config:set system.theme default smt -y
+ddev drush en admin_toolbar paragraphs pathauto redirect metatag webform -y
+ddev launch
+```
+
+Le mot de passe admin est affiché à la fin de `site:install`.
+Pour obtenir un lien de connexion : `ddev drush user:login`.
+
+## Travail quotidien
+
+```bash
+ddev drush config:export -y   # après une modification de configuration dans l'admin
+git add . && git commit -m "…"
+```
+
+## Mise en production (résumé)
+
+Sur le serveur (Plesk / cPanel avec SSH) :
+
+```bash
+git pull
+composer install --no-dev --optimize-autoloader
+vendor/bin/drush deploy
+```
+
+La racine web du domaine doit pointer vers le dossier `web/`.
+
+## Hébergement cible
+
+- PHP 8.3 minimum
+- MySQL 8.0+ ou MariaDB 10.6+
+- Accès SSH avec Composer

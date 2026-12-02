@@ -1,0 +1,17 @@
+<?php
+
+/**
+ * @file
+ * Fonctions du thème SMT.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_preprocess_html().
+ */
+function smt_preprocess_html(array &$variables): void {
+  // Sens d'écriture pour la version arabe (/ar) — prévu pour le site trilingue.
+  $language = \Drupal::languageManager()->getCurrentLanguage();
+  $variables['attributes']['dir'] = $language->getDirection();
+}

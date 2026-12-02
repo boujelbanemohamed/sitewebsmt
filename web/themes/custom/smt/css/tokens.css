@@ -1,0 +1,31 @@
+/**
+ * Jetons de design — repris du kit global Elementor (« Default Kit », #33)
+ * du site WordPress actuel, relevés le 02/12/2026.
+ */
+:root {
+  /* Couleurs globales Elementor */
+  --smt-primary: #04437d;     /* --e-global-color-primary */
+  --smt-secondary: #f3bc51;   /* --e-global-color-secondary (jaune) */
+  --smt-text: #063867;        /* --e-global-color-text */
+  --smt-accent: #1bb2e8;      /* --e-global-color-accent (cyan) */
+  --smt-night: #0a244e;       /* bleu nuit (fonds sombres, pied de page) */
+  --smt-success: #15a05e;
+  --smt-danger: #f24747;
+  --smt-white: #ffffff;
+  --smt-surface: #f5f8fc;
+
+  /* Typographies globales Elementor */
+  --smt-font-heading: "Inter Tight", system-ui, sans-serif; /* primary, 600 */
+  --smt-font-body: "Inter Tight", system-ui, sans-serif;    /* text, 400 */
+  --smt-font-alt: "Inter", system-ui, sans-serif;           /* secondary/accent */
+
+  /* Mise en page */
+  --smt-container: 1240px;
+  --smt-gutter: clamp(1rem, 3vw, 2rem);
+  --smt-radius: 12px;
+  --smt-radius-lg: 24px;
+  --smt-section-y: clamp(3rem, 8vw, 6.5rem);
+  --smt-shadow: 0 10px 30px rgba(4, 67, 125, 0.08);
+
+  /* Points de rupture Elementor par défaut : 1024px (tablette), 767px (mobile) */
+}

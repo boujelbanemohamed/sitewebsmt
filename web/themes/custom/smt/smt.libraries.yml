@@ -1,0 +1,22 @@
+global:
+  version: VERSION
+  css:
+    base:
+      css/tokens.css: {}
+      css/base.css: {}
+    layout:
+      css/layout.css: {}
+  js:
+    js/smt.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+
+# Polices Inter / Inter Tight.
+# TODO avant la mise en production : auto-héberger les polices dans fonts/
+# (évite l'appel à Google et facilite la conformité RGPD / INPDP).
+fonts:
+  version: VERSION
+  css:
+    base:
+      'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@400;500;600;700&display=swap': { type: external, minified: true }

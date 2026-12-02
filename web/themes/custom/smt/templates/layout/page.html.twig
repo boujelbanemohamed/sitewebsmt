@@ -1,0 +1,59 @@
+{#
+/**
+ * @file
+ * Gabarit de page du thème SMT — reprend la structure en-tête / contenu /
+ * pied de page du site WordPress actuel (thème Hub + Elementor).
+ */
+#}
+{{ attach_library('smt/fonts') }}
+
+<header class="smt-header" role="banner">
+  {% if page.topbar %}
+    <div class="smt-header__topbar">
+      <div class="smt-container">{{ page.topbar }}</div>
+    </div>
+  {% endif %}
+  <div class="smt-container smt-header__inner">
+    <div class="smt-header__brand">{{ page.branding }}</div>
+
+    <button class="smt-header__toggle" type="button" aria-expanded="false" aria-controls="smt-nav">
+      <span class="visually-hidden">{{ 'Menu'|t }}</span>
+      <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </button>
+
+    <nav id="smt-nav" class="smt-header__nav" aria-label="{{ 'Navigation principale'|t }}">
+      {{ page.primary_menu }}
+    </nav>
+
+    {% if page.header_actions %}
+      <div class="smt-header__actions">{{ page.header_actions }}</div>
+    {% endif %}
+  </div>
+</header>
+
+{{ page.highlighted }}
+
+<main id="main-content" class="smt-main" role="main">
+  {{ page.hero }}
+
+  {% if page.breadcrumb %}
+    <div class="smt-container smt-breadcrumb">{{ page.breadcrumb }}</div>
+  {% endif %}
+
+  {{ page.content }}
+</main>
+
+<footer class="smt-footer" role="contentinfo">
+  <div class="smt-container">
+    <div class="smt-footer__grid">
+      <div class="smt-footer__brand">{{ page.footer_brand }}</div>
+      <div>{{ page.footer_first }}</div>
+      <div>{{ page.footer_second }}</div>
+      <div>{{ page.footer_third }}</div>
+      <div>{{ page.footer_fourth }}</div>
+    </div>
+    <div class="smt-footer__bottom">
+      {{ page.footer_bottom }}
+    </div>
+  </div>
+</footer>

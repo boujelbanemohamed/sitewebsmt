@@ -1,0 +1,25 @@
+name: SMT
+type: theme
+description: 'Thème Monétique Tunisie — reproduction du site actuel (Hub/Elementor).'
+package: Custom
+core_version_requirement: ^11
+base theme: false
+
+libraries:
+  - smt/global
+
+regions:
+  topbar: 'Barre supérieure'
+  branding: 'Logo'
+  primary_menu: 'Menu principal'
+  header_actions: 'Actions en-tête'
+  breadcrumb: "Fil d'Ariane"
+  highlighted: 'Messages'
+  hero: 'Bannière'
+  content: 'Contenu'
+  footer_brand: 'Pied de page — Identité'
+  footer_first: 'Pied de page — Monétique Tunisie'
+  footer_second: 'Pied de page — Expertise'
+  footer_third: 'Pied de page — Ressources'
+  footer_fourth: 'Pied de page — Contact'
+  footer_bottom: 'Pied de page — Bas'
