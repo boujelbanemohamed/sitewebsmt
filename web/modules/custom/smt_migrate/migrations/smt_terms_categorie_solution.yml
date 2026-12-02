@@ -1,5 +1,5 @@
 id: smt_terms_categorie_solution
-label: 'Catégories de solution'
+label: "Catégories de solution"
 migration_tags:
   - smt
 source:

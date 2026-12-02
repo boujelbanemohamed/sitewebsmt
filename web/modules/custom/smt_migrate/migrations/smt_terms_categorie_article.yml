@@ -1,5 +1,5 @@
 id: smt_terms_categorie_article
-label: 'Catégories d'actualité'
+label: "Catégories d'actualité"
 migration_tags:
   - smt
 source:

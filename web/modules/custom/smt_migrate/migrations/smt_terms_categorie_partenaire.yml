@@ -1,5 +1,5 @@
 id: smt_terms_categorie_partenaire
-label: 'Catégories de partenaire'
+label: "Catégories de partenaire"
 migration_tags:
   - smt
 source:

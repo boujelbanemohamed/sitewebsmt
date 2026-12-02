@@ -66,3 +66,20 @@ La racine web du domaine doit pointer vers le dossier `web/`.
 - PHP 8.3 minimum
 - MySQL 8.0+ ou MariaDB 10.6+
 - Accès SSH avec Composer
+
+## Migration du contenu WordPress
+
+Le module `smt_migrate` reprend le contenu du site actuel via son API REST publique
+(solutions, partenaires, actualités / appels d'offres, catégories, images et documents).
+Les URLs du site actuel sont conservées (`/solutions/…`, articles à la racine).
+
+```bash
+ddev drush en smt_migrate -y
+ddev drush migrate:status --tag=smt       # état des migrations
+ddev drush migrate:import --tag=smt       # importer (relançable sans doublons)
+ddev drush migrate:messages smt_articles  # voir les éventuels avertissements
+ddev drush migrate:rollback --tag=smt     # tout annuler si besoin
+```
+
+Les pages construites avec Elementor (Accueil, Monétique Tunisie, Expertise…) ne sont pas
+récupérables automatiquement : elles sont reconstruites avec les composants de page.
